@@ -1,5 +1,28 @@
 # Delay-Aware Runtime Assurance Lab
 
+**Cyber-physical security and control systems**  |  Ravi Bajaj
+
+When a command goes through but its acknowledgement disappears, can the
+controller safely give the same landing pad to another drone?
+
+[**Read the case study**](case_studies/command_integrity/README.md)  |
+[Watch the narrated flight replay](experiments/20261027_gpu_fleet_scaleup/README.md)  |
+[Inspect the Python audit](case_studies/command_integrity/audit.py)  |
+[Registered research](course_study/README.md)
+
+[![The second clearance arrives at 1.36 s under timeout and 19.90 s under queue-aware control. Matched altitude and occupancy traces.](case_studies/command_integrity/landing.png)](case_studies/command_integrity/README.md)
+
+In a simulated fleet of **16 drones sharing four pads**, a timeout led to
+overlapping pad occupancy in **8 of 8** lost-acknowledgement trials. Holding
+reservations until verified completion produced **0 of 8** on the same inputs.
+With telemetry also lost, that controller finished only **4 of 16 missions**
+per trial. This is a fault-injection study, not hardware or adversarial validation.
+
+[48 episode records](case_studies/command_integrity/episodes.csv) ·
+[Audit tests](case_studies/command_integrity/test_audit.py) ·
+[Protocol tests](experiments/20261027_gpu_fleet_scaleup/test_protocol.py) ·
+[Security and availability across projects](case_studies/command_integrity/README.md#related-projects)
+
 ## New: Neural Hanzi, Memory Terms in Drone Landings
 
 [![Neural Hanzi: landing close-ups with the complete fleet below](experiments/20261027_gpu_fleet_scaleup/neural_hanzi/delivery/preview_0.jpg)](https://github.com/rbajaj5/delay-aware-runtime-assurance-lab/releases/download/neural-hanzi-landings-2026-10-27/neural_hanzi_drone_landings.mp4)
