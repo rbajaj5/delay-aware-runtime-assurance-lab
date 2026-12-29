@@ -1,0 +1,89 @@
+{
+  "seeds": [
+    71001,
+    71256
+  ],
+  "N": 24,
+  "T": 112,
+  "dt": 0.1,
+  "lags": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "layouts": [
+    "split",
+    "interleave",
+    "forward",
+    "reverse"
+  ],
+  "arms": [
+    "0000",
+    "0001",
+    "0010",
+    "0011",
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111",
+    "backup",
+    "frobenius"
+  ],
+  "faults": [
+    "intact",
+    "gain",
+    "shift",
+    "local"
+  ],
+  "fault_window": [
+    22,
+    70
+  ],
+  "chord_m": 1.0,
+  "forecast_m": 1.25,
+  "coast_s": 0.5,
+  "latch": 10,
+  "spectral_ratio": 1.25,
+  "effort_cap": 6.0,
+  "drag": 0.4,
+  "step_m": 2.0,
+  "runs": 368640,
+  "torch": "2.12.0.dev20260408+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "allocated_bytes": 6998878208,
+  "seconds": 4.670061599928886,
+  "replay_seed": 71001,
+  "frames": [
+    "2/intact/split/0000",
+    "2/intact/interleave/0000",
+    "2/intact/forward/0000",
+    "2/intact/reverse/0000",
+    "2/local/split/0000",
+    "2/local/split/1000",
+    "2/local/split/frobenius",
+    "2/local/split/0010",
+    "2/local/split/1010",
+    "2/shift/forward/1000",
+    "2/shift/forward/0001",
+    "2/shift/forward/0010",
+    "2/shift/forward/1010",
+    "4/intact/split/0100",
+    "4/intact/split/0010",
+    "4/intact/split/1111",
+    "4/intact/split/backup",
+    "8/intact/split/0010",
+    "8/intact/split/1111",
+    "8/intact/split/backup"
+  ]
+}

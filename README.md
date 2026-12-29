@@ -2,6 +2,15 @@
 
 **Cyber-physical security and control systems**  |  Ravi Bajaj
 
+**[New film: Can one more check make a swarm less safe? (3:11)](case_studies/swarm_rta/README.md)**
+
+In one 24-drone stress test, adding an identity check prevented 17
+spacing violations and introduced one across 256 matched trials.
+Follow the two replays, the Hasse diagram, and the smooth sensitivity
+of a rare-failure score. [Watch the narrated MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/swarm_rta/one-more-check.mp4).
+
+## Landing clearance under delay
+
 When a command goes through but its acknowledgement disappears, can the
 controller safely give the same landing pad to another drone?
 

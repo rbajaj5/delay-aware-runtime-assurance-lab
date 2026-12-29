@@ -1,0 +1,124 @@
+1
+00:00:00,000 --> 00:00:07,833
+If a swarm has two safety checks, will adding a third
+always make it safer? Watch what changes on just one edge.
+
+2
+00:00:07,833 --> 00:00:15,875
+Each of these twenty four simulated drones moves along a ring.
+We flag a run if any pair comes closer than one meter.
+
+3
+00:00:15,875 --> 00:00:23,583
+Inspired by Lurie's dynamic materials, we moved twelve strong links
+around the ring, either with the gust or against it.
+
+4
+00:00:23,583 --> 00:00:31,583
+Same instantaneous spectrum. Different history. With no monitor,
+the forward wave had more violations in this test.
+
+5
+00:00:31,583 --> 00:00:38,542
+Charles Martin studies the spectra of neural network weights.
+Here we inspect the matrix that steers the swarm.
+
+6
+00:00:38,542 --> 00:00:47,042
+Amplify one slot and the largest singular value jumps.
+But shift every input by one slot, and the whole spectrum stays put.
+
+7
+00:00:47,042 --> 00:00:54,917
+The determinant changes sign for one slot, but not for two.
+Checking which input belongs to which drone caught both shifts.
+
+8
+00:00:54,917 --> 00:01:02,667
+Each dot in this Hasse diagram represents a set of monitors.
+Moving up one edge switches on exactly one more check.
+
+9
+00:01:02,667 --> 00:01:09,417
+Start with two forecasts. One uses today's state.
+The other first applies the commands already in the queue.
+
+10
+00:01:09,417 --> 00:01:16,750
+Now add the identity check. If a monitor trips, the swarm
+queues a backup command. It cannot skip the line.
+
+11
+00:01:16,750 --> 00:01:24,042
+Here the inputs shift at tick twenty two.
+The right side orders backup immediately. Both sides face the same gust.
+
+12
+00:01:24,042 --> 00:01:31,375
+On the left, the forecasts call for backup four ticks later.
+The right side's earlier command is already taking effect.
+
+13
+00:01:31,375 --> 00:01:37,875
+Watch the closest pair. On the left they cross the one meter limit.
+On the right they stay just above it.
+
+14
+00:01:37,875 --> 00:01:44,542
+Now change only the seed. The outcome flips.
+The extra check brings this pair just under the limit.
+
+15
+00:01:44,542 --> 00:01:52,833
+Across two hundred and fifty six matched trials, seventeen improved.
+One got worse. Violations fell from twenty two to six.
+
+16
+00:01:52,833 --> 00:02:01,167
+With twice the delay, the count rose by one instead.
+A single changed outcome is weak evidence about the direction of risk.
+
+17
+00:02:01,167 --> 00:02:09,167
+Now keep the controller fixed. What if one trial changed?
+The raw failure rate moves by one over two hundred and fifty six.
+
+18
+00:02:09,167 --> 00:02:17,167
+For a log score, changing one result matters much more
+when failures are rare. We add one to avoid taking the log of zero.
+
+19
+00:02:17,167 --> 00:02:25,417
+Smooth sensitivity also looks at nearby datasets.
+It keeps the largest local change after discounting it by distance.
+
+20
+00:02:25,417 --> 00:02:34,167
+At six failures, the local change is about point one five.
+The smooth bound is point four two. A nearby count of one drives it.
+
+21
+00:02:34,167 --> 00:02:41,458
+What do we get for the risk? Reward time on primary control,
+then subtract the share of drone time spent off target.
+
+22
+00:02:41,458 --> 00:02:49,292
+At the same twenty percent risk, two mixes score very differently.
+Each flight uses one policy, picked before it starts.
+
+23
+00:02:49,292 --> 00:02:56,000
+Only the rising green boundary is efficient.
+On the gray stretch, extra risk buys a worse score.
+
+24
+00:02:56,000 --> 00:03:03,875
+A neighboring controller and a neighboring dataset answer
+different questions. Neither calculation certifies a real flight.
+
+25
+00:03:03,875 --> 00:03:10,708
+The diagram tells us which check changed.
+The paired flights tell us who benefited, and who did not.
