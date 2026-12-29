@@ -1,0 +1,33 @@
+{
+  "seconds": 32.40742490021512,
+  "device": "cuda",
+  "torch": "2.12.0.dev20260408+cu128",
+  "k": [
+    3,
+    4,
+    8
+  ],
+  "arms": [
+    "current",
+    "queue",
+    "blocks",
+    "pair_only",
+    "no_halo"
+  ],
+  "scores_m": [
+    3.2,
+    4.800000000000001,
+    11.200000000000001
+  ],
+  "alarm_m_per_interval": 1.7,
+  "shared_design": "settings.json",
+  "max_errors": [
+    3.2612801348363973e-15,
+    5.329070518200751e-15,
+    2.9004576518332215e-15,
+    2.423061751244404e-14,
+    3.552713678800501e-15
+  ],
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "peak_bytes": 1925210624
+}

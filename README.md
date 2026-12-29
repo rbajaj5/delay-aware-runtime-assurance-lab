@@ -2,7 +2,16 @@
 
 **Cyber-physical security and control systems**  |  Ravi Bajaj
 
-**[New film: Can one more check make a swarm less safe? (3:11)](case_studies/swarm_rta/README.md)**
+**[New film: Beyond pairs, 16,384 simulated drones (3:37)](case_studies/swarm_scale/README.md)**
+
+Can 512 block reports preserve the full queue monitor? They matched every
+decision in two GPU sweeps, but matching the monitor did not prevent
+crowding. At 1:24, a categorial grammar example motivates a test of which
+alarms change when reports are regrouped.
+[Watch the MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/swarm_scale/beyond-pairs.mp4)
+| [Results and replay data](case_studies/swarm_scale/README.md)
+
+**[Earlier film: Can one more check make a swarm less safe? (3:11)](case_studies/swarm_rta/README.md)**
 
 In one 24-drone stress test, adding an identity check prevented 17
 spacing violations and introduced one across 256 matched trials.

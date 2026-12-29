@@ -1,0 +1,16 @@
+lang,edit,controlled_tokens,complete,agent,action,pad,queue
+zh,exact,D01 预留 P1 停机坪,True,D01,reserve,P1,accept
+zh,action,D01 释放 P1 停机坪,True,D01,release,P1,mismatch
+zh,agent,D03 预留 P1 停机坪,True,D03,reserve,P1,mismatch
+zh,resource,D01 预留 P3 停机坪,True,D01,reserve,P3,mismatch
+zh,implicit_agent,预留 P1 停机坪,False,,,,clarify
+ja,exact,D01が 発着場 P1 を確保する,True,D01,reserve,P1,accept
+ja,action,D01が 発着場 P1 を解放する,True,D01,release,P1,mismatch
+ja,agent,D03が 発着場 P1 を確保する,True,D03,reserve,P1,mismatch
+ja,resource,D01が 発着場 P3 を確保する,True,D01,reserve,P3,mismatch
+ja,implicit_agent,発着場 P1 を確保する,False,,,,clarify
+ko,exact,D01이 착륙장(着陸場) P1 을 확보한다,True,D01,reserve,P1,accept
+ko,action,D01이 착륙장(着陸場) P1 을 해제한다,True,D01,release,P1,mismatch
+ko,agent,D03이 착륙장(着陸場) P1 을 확보한다,True,D03,reserve,P1,mismatch
+ko,resource,D01이 착륙장(着陸場) P3 을 확보한다,True,D01,reserve,P3,mismatch
+ko,implicit_agent,착륙장(着陸場) P1 을 확보한다,False,,,,clarify

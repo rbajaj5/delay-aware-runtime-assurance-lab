@@ -1,0 +1,149 @@
+1
+00:00:00,000 --> 00:00:07,125
+Can we catch a crowd without checking every possible group?
+These simulated drones share one circular route.
+
+2
+00:00:07,125 --> 00:00:15,375
+We went from twenty four drones to more than sixteen thousand.
+The dots around this ring each represent thirty two drones.
+
+3
+00:00:15,375 --> 00:00:21,125
+Imagine sending a correction now. Four earlier commands
+are still waiting to move the drones.
+
+4
+00:00:21,125 --> 00:00:28,167
+One monitor looks at today's positions and speeds.
+The other predicts where those four commands will leave the fleet.
+
+5
+00:00:28,167 --> 00:00:34,458
+Here is the same patch of the ring in both runs.
+The lower monitor calls for backup six ticks earlier.
+
+6
+00:00:34,458 --> 00:00:42,000
+Each correction still waits its turn. As the drones move,
+the lines below track the closest pair anywhere on the ring.
+
+7
+00:00:42,000 --> 00:00:49,333
+Watch the two highlighted drones above. They finish less than
+a meter apart. The lower run never crosses that limit.
+
+8
+00:00:49,333 --> 00:00:55,833
+That was one example. Out of thirty two matched runs,
+fifteen breached the limit using current state alone.
+
+9
+00:00:55,833 --> 00:01:02,792
+The queue forecast had none, but used backup more often.
+It spent almost three quarters of the time on backup.
+
+10
+00:01:02,792 --> 00:01:10,000
+Now look beyond pairs. We check short arcs containing
+three, four, or eight drones, as well as the closest pair.
+
+11
+00:01:10,000 --> 00:01:16,833
+Each block borrows seven positions from its neighbor.
+That keeps a group of eight visible even across the boundary.
+
+12
+00:01:16,833 --> 00:01:23,917
+Send just the smallest margin from each block.
+On both tests, every alarm matched the full queue forecast.
+
+13
+00:01:23,917 --> 00:01:32,458
+Can grouping alone change the answer? In this grammar example,
+each symbol gets just one category. The order of symbols stays fixed.
+
+14
+00:01:32,458 --> 00:01:38,875
+Start on the left, or start on the right.
+Each step combines two neighbors. Look at the final slashes.
+
+15
+00:01:38,875 --> 00:01:46,958
+One result needs a partner on its left. The other needs one
+on its right. A unique label did not give us a unique result.
+
+16
+00:01:46,958 --> 00:01:55,000
+That suggests a test, not a theorem about drones.
+Here are four actual block reports. A negative margin means alarm.
+
+17
+00:01:55,000 --> 00:02:01,833
+Average two numbers at a time. Starting from the left
+gives an alarm. Starting from the right gives the all clear.
+
+18
+00:02:01,833 --> 00:02:08,250
+The last number added gets half the weight.
+Taking the minimum instead keeps the same warning either way.
+
+19
+00:02:08,250 --> 00:02:16,583
+Regrouping changed six hundred sixty six fleet decisions with
+that averaging rule. With minimums, not one alarm changed.
+
+20
+00:02:16,583 --> 00:02:22,958
+But matching a decision does not make it right.
+Here we double the disturbances and follow a group of three.
+
+21
+00:02:22,958 --> 00:02:30,542
+The group now fits inside three point two meters.
+Even the closest pair on the entire ring is over a meter apart.
+
+22
+00:02:30,542 --> 00:02:37,292
+This happened in nineteen of thirty two runs.
+None broke the pair limit. All nineteen broke the group limit.
+
+23
+00:02:37,292 --> 00:02:44,708
+With twice the delay, all thirty two runs had crowding.
+Preserving the full monitor also preserves its failures.
+
+24
+00:02:44,708 --> 00:02:52,292
+What if one block stops reporting? Its drones are still moving.
+We keep them in the score, even when their report is missing.
+
+25
+00:02:52,292 --> 00:03:00,625
+On smaller rings we learned how quickly the safety margin
+could shrink. We froze those estimates before testing on larger rings.
+
+26
+00:03:00,625 --> 00:03:08,083
+Ignoring the missing block missed over two thousand alarms.
+Reusing its last report cut that count roughly in half.
+
+27
+00:03:08,083 --> 00:03:15,417
+The rule learned from pairs missed none. The catch?
+It called for backup on every missing tick, just like a blanket rule.
+
+28
+00:03:15,417 --> 00:03:23,292
+Training on groups instead saved some extra alarms,
+but missed fifteen. Neither rule reduced the number of failed runs.
+
+29
+00:03:23,292 --> 00:03:29,625
+So keep the commands in order and the groups intact.
+We compressed the reports, not the drones themselves.
+
+30
+00:03:29,625 --> 00:03:37,292
+This is a simulation on a ring, not a flight test.
+On a different route, we would need a new way to find the groups.
