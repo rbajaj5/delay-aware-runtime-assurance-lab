@@ -1,0 +1,4 @@
+policy,sessions,write_attempts,error_receipts,no_receipt,both_returned_success,loss_despite_two_successes,old_claim_fresh_base,old_claim_accepted,lost_edits,review,blocked,total_capped_wait
+fenced,13,25,4,4,4,0,3,0,0,6,0,48
+proof_only,13,19,0,4,7,0,0,0,0,0,5,103
+timeout,13,25,0,4,8,4,3,6,6,0,0,48

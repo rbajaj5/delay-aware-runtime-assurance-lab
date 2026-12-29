@@ -25,6 +25,7 @@ per trial. This is a fault-injection study, not hardware or adversarial validati
 
 **[What happens when two coding agents claim the same file?](case_studies/coding_agent_claims/README.md)**
 | [Watch the narrated replay (2:52)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)
+| [Inspect the ATIF v2.0 trajectories](case_studies/coding_agent_claims/observability/README.md)
 
 In 13 synthetic schedules, checking ownership and revision at publication
 turned six silent overwrites into six patches awaiting review. The second agent

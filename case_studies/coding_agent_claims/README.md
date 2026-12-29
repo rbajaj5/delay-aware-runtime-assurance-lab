@@ -5,6 +5,10 @@
 **[Watch the narrated MP4 · 2:52](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)**
 | [Captions](coding-agent-claims.srt) | [Trace data](results.json) | [Replay code](replay.py)
 
+**[ATIF v2.0: both agents got success responses. Which edit survived?](observability/README.md)**
+Inspect the two trajectories and the destination's write history. In four
+timeout runs, both write calls reported success but one accepted line vanished.
+
 At **0:28**, watch the retry setting disappear. At **1:26**, the same late
 write meets a queue-aware guard. At **2:16**, compare the testing work that
 could follow each outcome. The six review requests are measured; the time
