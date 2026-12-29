@@ -1,5 +1,15 @@
 # When both coding agents report success, did both changes survive?
 
+[![Watch the narrated ATIF replay: two coding agents report success while the cache setting disappears.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+
+**[Watch: Two green checks, one lost edit (2:40)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [English captions](two-green-checks.srt) · [Video source](trajectory_film.py)
+
+See the first overwrite at **0:50**, match the two ATIF actions to the
+file history at **1:02**, then replay the same handoff with an ownership
+and revision check at **1:30**. Each agent reports what its own tool
+returned. The lower strip shows the destination's recorded state.
+
 **Four of the eight timeout runs with two successful write responses lost an
 edit.** An error counter would miss all four. The queue-aware guard returned
 more visible errors, yet lost no accepted edits. It still left six patches
@@ -125,3 +135,23 @@ additional trials. Validation of the file format is not verification of a
 controller. This is a single-file snapshot model without Git merges, real
 latencies, or review service. Missing lines are losses only because neither
 writer was meant to delete a line. The schedules are not a prevalence estimate.
+
+### Reproduce the narrated replay
+
+The [film](trajectory_film.py) reads the consolidated case files and audits
+the full batch for the count comparison. It reuses the first video's drawing
+and local speech helpers. Each case pauses the simulated clock for narration.
+The film is an illustration of these records, not a recording from a live
+observability service. The agent names and voice are synthetic.
+
+With the [original film dependencies](../README.md#rebuild-the-video),
+run from this directory:
+
+```sh
+python trajectory_film.py --voice PATH_TO_KOKORO_ASSETS
+python trajectory_film.py --preview
+python trajectory_film.py --render
+```
+
+Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
+captions, a separate SRT, and a PNG poster.

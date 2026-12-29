@@ -1,0 +1,114 @@
+1
+00:00:00,000 --> 00:00:05,667
+Both coding agents got a success message.
+So why is one of their changes missing?
+
+2
+00:00:05,667 --> 00:00:13,292
+These are two simulated agents editing the same file.
+Each saves its entire copy, not just the line it adds.
+
+3
+00:00:13,292 --> 00:00:22,208
+The two columns are agent trajectories in the A T I F format.
+Each shows a tool call and the response the agent received.
+
+4
+00:00:22,208 --> 00:00:28,542
+Agent A claims the file to enable caching.
+On the right, Agent B wants to enable retries.
+
+5
+00:00:28,542 --> 00:00:35,750
+At tick five, the timer runs out. Agent B gets claim two.
+Both agents started from the same empty file.
+
+6
+00:00:35,750 --> 00:00:42,375
+Agent A writes first. The tool reports success.
+Watch the cache line appear in the shared file below.
+
+7
+00:00:42,375 --> 00:00:49,542
+Here's the subtle part. Agent A had the right file revision,
+but the wrong claim. Agent B already owned the file.
+
+8
+00:00:49,542 --> 00:00:56,083
+Now Agent B saves its own copy. That succeeds too.
+The retry line replaces the cache line.
+
+9
+00:00:56,083 --> 00:01:01,792
+Both agents see success. Neither sees the lost edit.
+How would you find it in a trace?
+
+10
+00:01:01,792 --> 00:01:09,083
+We linked each tool call to a record from the shared file,
+using the session, trajectory and action identifiers.
+
+11
+00:01:09,083 --> 00:01:16,042
+These extra records show what the file actually stored.
+We added them to the trace. They aren't automatic.
+
+12
+00:01:16,042 --> 00:01:22,125
+Reverse the write order. This time Agent B publishes first.
+Its retry setting is in the file.
+
+13
+00:01:22,125 --> 00:01:30,250
+Agent A's late write removes it. The same two success messages,
+but now it's the other agent's change that disappears.
+
+14
+00:01:30,250 --> 00:01:36,375
+Return to the first schedule. Keep the timer,
+but check ownership and revision together at the file.
+
+15
+00:01:36,375 --> 00:01:44,125
+Agent A tries to write with claim one. Claim two is current.
+The guard rejects the write and saves the patch for review.
+
+16
+00:01:44,125 --> 00:01:51,667
+Agent B can still publish. Agent A sees an error,
+but the system hasn't silently erased an accepted edit.
+
+17
+00:01:51,667 --> 00:01:59,167
+We tested thirteen timing cases per policy.
+In eight timeout cases, both writers got success responses.
+
+18
+00:01:59,167 --> 00:02:05,917
+Four of those eight still lost a change.
+These are selected stress tests, not real world failure rates.
+
+19
+00:02:05,917 --> 00:02:13,333
+Across all thirteen cases, timeout alone returned no write errors.
+Yet six accepted edits disappeared.
+
+20
+00:02:13,333 --> 00:02:20,417
+The guard sent six patches to review. Only four rejections
+reached the agents. Two replies never arrived.
+
+21
+00:02:20,417 --> 00:02:27,750
+No accepted edits were lost with the guard.
+We counted review requests, not the hours needed to resolve them.
+
+22
+00:02:27,750 --> 00:02:33,125
+For a dashboard, track what each agent heard
+alongside what changed at the shared resource.
+
+23
+00:02:33,125 --> 00:02:39,792
+A successful write tells you what happened at that moment.
+It doesn't tell you what survived the next write.
