@@ -24,6 +24,8 @@ per trial. This is a fault-injection study, not hardware or adversarial validati
 [Security and availability across projects](case_studies/command_integrity/README.md#related-projects)
 
 **[What happens when two coding agents claim the same file?](case_studies/coding_agent_claims/README.md)**
+| [Watch the narrated replay (2:52)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)
+
 In 13 synthetic schedules, checking ownership and revision at publication
 turned six silent overwrites into six patches awaiting review. The second agent
 waited the same total time as with timeout alone. Review time was not measured.

@@ -1,5 +1,15 @@
 # Two coding agents, one file: when should a claim expire?
 
+[![Watch the two agents edit settings.py under three claim policies](coding-agent-claims.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)
+
+**[Watch the narrated MP4 · 2:52](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)**
+| [Captions](coding-agent-claims.srt) | [Trace data](results.json) | [Replay code](replay.py)
+
+At **0:28**, watch the retry setting disappear. At **1:26**, the same late
+write meets a queue-aware guard. At **2:16**, compare the testing work that
+could follow each outcome. The six review requests are measured; the time
+needed to resolve them is not.
+
 A timer can tell a waiting agent when to start. It cannot tell the system
 whether an earlier writer has stopped. **Can we let the next agent start
 without giving two agents permission to overwrite each other?**
@@ -88,3 +98,28 @@ The same missing-receipt question motivated our
 experiment stands on its own. To estimate actual cost, replay anonymized
 claim, renewal, write, receipt and handoff times, then measure patch review,
 test reruns, recovery effort and unfinished work under each policy.
+
+### Rebuild the video
+
+The film uses the saved traces, with A and B illustrated by two lines in
+`settings.py`. The simulation clock pauses and slows for narration. The
+comparison uses the schedule with A writing at tick 8 and no receipt delay;
+the missing-receipt example uses a tick-4 write. The full grid follows the
+order of [results.json](results.json) within each policy. It does not model a
+Git merge or test execution.
+
+Run from this folder. The standard-library simulation above needs no film
+dependencies. The film used Python 3.12, Pillow 12.1.1, NumPy, FFmpeg 8.1.1
+with libx264 and AAC, and Windows Segoe UI and Consolas fonts. Local synthetic
+English narration uses kokoro-onnx 0.7.0 with the af_heart voice. Supply the
+directory containing kokoro-v1.0.onnx and voices-v1.0.bin. No speech service,
+API key or recordings of people are needed.
+
+```sh
+python film.py --voice PATH_TO_KOKORO_ASSETS
+python film.py --preview
+python film.py --render
+```
+
+The preview is in `.film/preview.jpg`. The [renderer](film.py) produces an
+MP4 with burned-in English captions, an SRT transcript and a PNG poster.

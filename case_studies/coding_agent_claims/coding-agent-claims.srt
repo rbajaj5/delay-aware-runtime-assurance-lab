@@ -1,0 +1,124 @@
+1
+00:00:00,000 --> 00:00:07,208
+Two coding agents edit the same file.
+Both get a success message. So why does one change disappear?
+
+2
+00:00:07,208 --> 00:00:15,125
+The first agent starts with an empty file and adds a line to enable caching.
+The second agent wants to turn on retries.
+
+3
+00:00:15,125 --> 00:00:22,625
+The first agent goes quiet. At tick five, its claim expires.
+The second agent starts from the same empty file.
+
+4
+00:00:22,625 --> 00:00:27,583
+At tick seven, the second agent saves.
+Look at the retry setting on the right.
+
+5
+00:00:27,583 --> 00:00:33,792
+One tick later, the first agent saves its old copy over the entire file.
+Retries are gone.
+
+6
+00:00:33,792 --> 00:00:39,500
+A tester might find the missing change later.
+Neither writer was told there was a conflict.
+
+7
+00:00:39,500 --> 00:00:45,875
+Rewind. What if we wait for confirmation instead?
+At tick five, the second agent stays in line.
+
+8
+00:00:45,875 --> 00:00:51,375
+At tick eight, the first write is confirmed.
+Now the second agent can read the new file.
+
+9
+00:00:51,375 --> 00:00:57,292
+Both lines survive.
+But the second agent waited seven ticks to start, instead of four.
+
+10
+00:00:57,292 --> 00:01:03,208
+Now change the timing. The first write succeeds at tick four,
+but its receipt never arrives.
+
+11
+00:01:03,208 --> 00:01:11,458
+The file has changed. The coordinator still has no confirmation.
+At the end of the replay, the second agent is still waiting.
+
+12
+00:01:11,458 --> 00:01:19,292
+Let's try queue-aware coordination on the original schedule.
+Keep the timeout, but give each new owner a higher claim number.
+
+13
+00:01:19,292 --> 00:01:26,333
+The shared file accepts a write only if the claim number
+and the file revision both match, in one operation.
+
+14
+00:01:26,333 --> 00:01:32,292
+Here comes the late write. Claim one is no longer current.
+The file keeps the retry setting.
+
+15
+00:01:32,292 --> 00:01:39,250
+The cache patch goes to review.
+We stopped an overwrite, but the patch still needs to be reconciled and tested.
+
+16
+00:01:39,250 --> 00:01:46,708
+We ran thirteen synthetic schedules per policy.
+Each column is the same timing case across all three rows.
+
+17
+00:01:46,708 --> 00:01:54,542
+Timeout alone lost six accepted edits.
+Waiting for confirmation left the second agent blocked in five cases.
+
+18
+00:01:54,542 --> 00:02:01,917
+With the guard, those six overwrites became six patches awaiting review.
+No accepted edits were lost in this set.
+
+19
+00:02:01,917 --> 00:02:09,333
+The two timeout policies both totaled forty eight ticks of waiting.
+Waiting for confirmation totaled a hundred and three.
+
+20
+00:02:09,333 --> 00:02:15,917
+That clock stops at the start of work, or at tick twelve.
+It doesn't count time spent reviewing a patch.
+
+21
+00:02:15,917 --> 00:02:23,208
+Without a guard, a test may expose the missing line after the fact.
+Someone has to trace the failure back to the overwrite.
+
+22
+00:02:23,208 --> 00:02:30,833
+With a guard, the conflict is visible before publication.
+Someone still has to merge the patch and run the relevant tests.
+
+23
+00:02:30,833 --> 00:02:38,417
+The risk shifts from a hidden bug to a backlog of patches.
+We counted review requests, not testing hours or dollars.
+
+24
+00:02:38,417 --> 00:02:44,917
+One test to keep: after a handoff, try writing with the old claim.
+Can it still change the shared file?
+
+25
+00:02:44,917 --> 00:02:51,958
+A timeout can let another agent start.
+The destination must decide whose work can be published.
