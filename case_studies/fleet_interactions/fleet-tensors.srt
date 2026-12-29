@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:07,625
+What do forty eight independent personal agents have in common?
+They all want a ride, and there are only four pickup bays.
+
+2
+00:00:07,625 --> 00:00:14,792
+This is a synthetic San Francisco example.
+No live tracking or private dispatch data is involved.
+
+3
+00:00:14,792 --> 00:00:22,375
+One row per vehicle. One column per pickup zone.
+A colored mark means the request is waiting or being served.
+
+4
+00:00:22,375 --> 00:00:30,417
+Stack these rectangles over time, and we have a tensor.
+A group can be as large as the number of active requests in a column.
+
+5
+00:00:30,417 --> 00:00:37,583
+Which vehicles use the same zone at the same time?
+Multiplying the matrix by its transpose gives us the pairs.
+
+6
+00:00:37,583 --> 00:00:43,125
+But three pairs can meet at different times.
+Did all three vehicles ever share a group at once?
+
+7
+00:00:43,125 --> 00:00:49,917
+A third order tensor counts those joint appearances.
+It keeps a distinction that the pair totals can lose.
+
+8
+00:00:49,917 --> 00:00:57,333
+Let's follow the Market pickup. Vehicle twenty four holds the bay.
+Both policies have exactly the same information.
+
+9
+00:00:57,333 --> 00:01:04,333
+At tick nine, every occupancy report goes missing.
+A missing report is not a report of an empty bay.
+
+10
+00:01:04,333 --> 00:01:12,167
+On the left, missing means zero. Three vehicles now share one bay.
+On the right, the queue remembers the first reservation.
+
+11
+00:01:12,167 --> 00:01:17,958
+Now the bay really is empty on the right.
+But without confirmation, nobody else gets in.
+
+12
+00:01:17,958 --> 00:01:23,958
+Each waiting agent acts independently.
+They form a group because they need the same resource.
+
+13
+00:01:23,958 --> 00:01:30,000
+At tick twenty four, reports return.
+The next vehicle can finally use the reserved bay.
+
+14
+00:01:30,000 --> 00:01:37,750
+Look at the same request in both agent traces.
+Vehicle thirty three gets the bay at tick nine, or at tick twenty four.
+
+15
+00:01:37,750 --> 00:01:44,667
+We added separate simulator records for true occupancy.
+The controller cannot see those hidden labels.
+
+16
+00:01:44,667 --> 00:01:52,042
+In this replay, the left side finished all forty eight pickups,
+but logged forty six instances of overlapping bay use.
+
+17
+00:01:52,042 --> 00:01:58,500
+The queue finished thirty one, with no overlaps.
+Its biggest group had ten vehicles. Most were waiting.
+
+18
+00:01:58,500 --> 00:02:05,208
+We ran a hundred and twenty eight matched schedules per condition.
+With complete reports, the policies agreed.
+
+19
+00:02:05,208 --> 00:02:11,833
+When reports went missing, the queue avoided overlaps here,
+but completed fewer pickups by the deadline.
+
+20
+00:02:11,833 --> 00:02:19,792
+A busy group is not necessarily an unsafe one.
+Track who is waiting, who is admitted, and what is still unknown.

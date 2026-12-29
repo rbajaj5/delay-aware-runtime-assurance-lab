@@ -20,6 +20,7 @@ import film as art  # shared drawing, voice and caption helpers from the first r
 
 CACHE = HERE / ".film"
 STEM = HERE / "two-green-checks"
+MOVIE_TITLE = "Two green checks, one lost edit | ATIF v2.0"
 FPS = art.FPS
 T, G, R = "q07-timeout", "q07-fenced", "q10-timeout"
 # In the trace scenes a cue advances to the indicated tick, then pauses.
@@ -460,7 +461,7 @@ def produce(preview):
          "-crf","17","-g","48","-c:a","aac","-b:a","144k","-af",
          f"loudnorm=I=-16:LRA=8:TP=-1.5,aresample=48000,atrim=end_sample={total*48000//FPS}",
          "-ar","48000","-t",f"{total/FPS:.8f}","-movflags","+faststart","-metadata",
-         "title=Two green checks, one lost edit | ATIF v2.0",str(STEM.with_suffix(".mp4"))]
+         "title="+MOVIE_TITLE,str(STEM.with_suffix(".mp4"))]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for i,(a,b) in enumerate(spans):
             for f in range(a,b):
