@@ -23,6 +23,11 @@ per trial. This is a fault-injection study, not hardware or adversarial validati
 [Protocol tests](experiments/20261027_gpu_fleet_scaleup/test_protocol.py) ·
 [Security and availability across projects](case_studies/command_integrity/README.md#related-projects)
 
+**[What happens when two coding agents claim the same file?](case_studies/coding_agent_claims/README.md)**
+In 13 synthetic schedules, checking ownership and revision at publication
+turned six silent overwrites into six patches awaiting review. The second agent
+waited the same total time as with timeout alone. Review time was not measured.
+
 ## New: Neural Hanzi, Memory Terms in Drone Landings
 
 [![Neural Hanzi: landing close-ups with the complete fleet below](experiments/20261027_gpu_fleet_scaleup/neural_hanzi/delivery/preview_0.jpg)](https://github.com/rbajaj5/delay-aware-runtime-assurance-lab/releases/download/neural-hanzi-landings-2026-10-27/neural_hanzi_drone_landings.mp4)

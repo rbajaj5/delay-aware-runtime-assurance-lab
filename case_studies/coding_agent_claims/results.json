@@ -1,0 +1,1925 @@
+{
+  "scope": "Synthetic stress cases, not measured workloads or failure rates.",
+  "expiry": 5,
+  "horizon": 12,
+  "b_arrival": 1,
+  "b_service": 2,
+  "summary": {
+    "timeout": {
+      "schedules": 13,
+      "lost_accepted_edits": 6,
+      "blocked_at_horizon": 0,
+      "rejected_for_review": 0,
+      "total_b_wait_ticks_capped": 48
+    },
+    "proof_only": {
+      "schedules": 13,
+      "lost_accepted_edits": 0,
+      "blocked_at_horizon": 5,
+      "rejected_for_review": 0,
+      "total_b_wait_ticks_capped": 103
+    },
+    "fenced": {
+      "schedules": 13,
+      "lost_accepted_edits": 0,
+      "blocked_at_horizon": 0,
+      "rejected_for_review": 6,
+      "total_b_wait_ticks_capped": 48
+    }
+  },
+  "runs": [
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 2,
+      "b_wait_ticks": 1,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          2,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          2,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          4,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 2,
+      "b_wait_ticks": 1,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          2,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          2,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          4,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 2,
+      "b_wait_ticks": 1,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          2,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          2,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          4,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 6,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 6,
+      "b_wait_ticks": 5,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          6,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          8,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": 6,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": null,
+      "b_wait_ticks": 11,
+      "b_blocked": true,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 2,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          2,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 4,
+      "b_wait_ticks": 3,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          4,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          4,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          6,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 4,
+      "b_wait_ticks": 3,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          4,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          4,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          6,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 4,
+      "b_wait_ticks": 3,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          4,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          4,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          6,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 8,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: published"
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 8,
+      "b_wait_ticks": 7,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          8,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          10,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": 8,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: published"
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": null,
+      "b_wait_ticks": 11,
+      "b_blocked": true,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 4,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          4,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 6,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "A"
+      ],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 6,
+      "b_wait_ticks": 5,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          6,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          8,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 6,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "rejected; preserve patch for review"
+        ],
+        [
+          6,
+          "A",
+          "epoch 1 response: rejected"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 10,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "A"
+      ],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          10,
+          "A",
+          "epoch 1 response: published"
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 10,
+      "b_wait_ticks": 9,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          10,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          10,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          12,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": 10,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "rejected; preserve patch for review"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          10,
+          "A",
+          "epoch 1 response: rejected"
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "A"
+      ],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": null,
+      "b_wait_ticks": 11,
+      "b_blocked": true,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          6,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 6,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          6,
+          "A",
+          "rejected; preserve patch for review"
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 8,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "B"
+      ],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: published"
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 8,
+      "b_wait_ticks": 7,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A",
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          8,
+          "B",
+          "granted epoch 2",
+          1
+        ],
+        [
+          10,
+          "B",
+          "published",
+          [
+            "A",
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 8,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "rejected; preserve patch for review"
+        ],
+        [
+          8,
+          "A",
+          "epoch 1 response: rejected"
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 12,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "B"
+      ],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          12,
+          "A",
+          "epoch 1 response: published"
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 12,
+      "b_wait_ticks": 11,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ],
+        [
+          12,
+          "A",
+          "epoch 1 response: published"
+        ],
+        [
+          12,
+          "B",
+          "granted epoch 2",
+          1
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": 12,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "rejected; preserve patch for review"
+        ],
+        [
+          12,
+          "A",
+          "epoch 1 response: rejected"
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [
+        "B"
+      ],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": null,
+      "b_wait_ticks": 11,
+      "b_blocked": true,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "A"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          8,
+          "A",
+          "published",
+          [
+            "A"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": 8,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [
+        "A"
+      ],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ],
+        [
+          8,
+          "A",
+          "rejected; preserve patch for review"
+        ]
+      ]
+    },
+    {
+      "policy": "timeout",
+      "a_write_attempt_tick": null,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    },
+    {
+      "policy": "proof_only",
+      "a_write_attempt_tick": null,
+      "a_response_tick": null,
+      "b_wait_ticks": 11,
+      "b_blocked": true,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ]
+      ]
+    },
+    {
+      "policy": "fenced",
+      "a_write_attempt_tick": null,
+      "a_response_tick": null,
+      "b_wait_ticks": 4,
+      "b_blocked": false,
+      "review": [],
+      "accepted_but_overwritten": [],
+      "final_lines": [
+        "B"
+      ],
+      "trace": [
+        [
+          0,
+          "A",
+          "granted epoch 1",
+          0
+        ],
+        [
+          1,
+          "B",
+          "queued"
+        ],
+        [
+          5,
+          "B",
+          "granted epoch 2",
+          0
+        ],
+        [
+          7,
+          "B",
+          "published",
+          [
+            "B"
+          ]
+        ]
+      ]
+    }
+  ]
+}
