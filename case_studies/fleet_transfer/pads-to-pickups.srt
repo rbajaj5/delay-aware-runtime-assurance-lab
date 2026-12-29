@@ -1,0 +1,109 @@
+1
+00:00:00,000 --> 00:00:05,750
+Can a robotaxi learn when to take a parking spot
+from a drone waiting for a landing pad?
+
+2
+00:00:05,750 --> 00:00:11,458
+We tested that idea with simulated flights and pickups.
+These are not Waymo records.
+
+3
+00:00:11,458 --> 00:00:18,250
+We took the time from clearance to finish for a hundred
+and twenty eight flights, then put both clocks on the same scale.
+
+4
+00:00:18,250 --> 00:00:26,208
+How likely is the bay still busy? The model uses the service wave,
+time since admission, and the last time we saw the owner.
+
+5
+00:00:26,208 --> 00:00:33,833
+We transferred two learned timing patterns and adapted them
+on four pickup schedules. We also trained without drones.
+
+6
+00:00:33,833 --> 00:00:39,833
+Watch vehicle twenty four at Market.
+Both dispatchers see it take the only bay at tick eight.
+
+7
+00:00:39,833 --> 00:00:46,292
+At tick nine the normal reports stop.
+On the right, a separate check at tick ten says it's still busy.
+
+8
+00:00:46,292 --> 00:00:53,750
+Now the car has left. We can see the empty bay in the replay.
+Neither dispatcher gets that information automatically.
+
+9
+00:00:53,750 --> 00:01:00,958
+The model on the right picks Market for a fresh check.
+It confirms the bay is empty. Vehicle thirty three gets in.
+
+10
+00:01:00,958 --> 00:01:07,792
+On the left, the dispatcher waits until reports return.
+Same request. Ten extra ticks of waiting.
+
+11
+00:01:07,792 --> 00:01:14,708
+We tried five hundred and twelve new schedules.
+Waiting alone completed about thirty two pickups out of forty eight.
+
+12
+00:01:14,708 --> 00:01:22,292
+The transferred model with one check per tick finished almost forty.
+Neither policy had overlapping vehicles in a bay.
+
+13
+00:01:22,292 --> 00:01:30,125
+But keep the checks and remove drone training.
+The result is almost identical. Even a simple age rule competes.
+
+14
+00:01:30,125 --> 00:01:36,042
+What about groups? With four waiting cars, there are six ways
+to group two of them with the current owner.
+
+15
+00:01:36,042 --> 00:01:42,458
+Giving extra weight to those triples increased total waiting.
+It did not show a clear gain in pickups.
+
+16
+00:01:42,458 --> 00:01:50,792
+We also tried a portfolio approach. Split the weight across bays,
+penalize uncertain choices, then draw one bay to check.
+
+17
+00:01:50,792 --> 00:01:58,667
+That allocation came close to simply picking the top score.
+Only a verified vacancy can clear the reservation here.
+
+18
+00:01:58,667 --> 00:02:04,708
+Now let the prediction alone release a bay.
+It looks good when every visit ends within six ticks.
+
+19
+00:02:04,708 --> 00:02:12,250
+Then we added four ticks to about one visit in ten.
+The same rule produced overlaps in three hundred and one schedules.
+
+20
+00:02:12,250 --> 00:02:19,542
+Using the prediction to choose a check instead had no overlaps here.
+The check is assumed instant and accurate.
+
+21
+00:02:19,542 --> 00:02:27,375
+In this simulation the useful change was getting fresh evidence.
+We found no clear advantage from the drone training itself.
+
+22
+00:02:27,375 --> 00:02:33,667
+A model can suggest where to look.
+The monitor still needs a reason to let the next car in.

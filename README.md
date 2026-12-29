@@ -23,6 +23,13 @@ per trial. This is a fault-injection study, not hardware or adversarial validati
 [Protocol tests](experiments/20261027_gpu_fleet_scaleup/test_protocol.py) ·
 [Security and availability across projects](case_studies/command_integrity/README.md#related-projects)
 
+**[From drone landing pads to robotaxi pickups: watch the narrated GPU study (2:34)](case_studies/fleet_transfer/README.md)**
+
+Across 512 synthetic outages, adding one fresh check per tick raised mean
+completions from 32.04 to 39.85 without observed overlap. Training on cars
+alone with the same checks reached 39.86. The study also tests longer stops
+and delayed replies that arrive after a bay changes hands.
+
 **[What happens when two coding agents claim the same file?](case_studies/coding_agent_claims/README.md)**
 | [Watch the narrated replay (2:52)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)
 | [ATIF v2.0: side-by-side trajectories and narrated film (2:40)](case_studies/coding_agent_claims/observability/README.md)
