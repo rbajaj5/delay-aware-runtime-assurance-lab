@@ -136,6 +136,13 @@ exercise does not authorize any level of risk.
   all four failed on 3,585 cases and always-backup on 3,440. The fallback
   is not a certificate of invariance.
 
+## Follow-up: what can a dashboard forget?
+
+The [paired telemetry audit](telemetry/README.md) finds six schedules where
+both added checks were needed. All six pairwise tables together only narrow
+that count to **0 through 8**. See the exact witnesses, an offline privacy
+experiment and a contrasting case where two counts plus a queue suffice.
+
 ## Reproduction
 
 Python 3.12, NumPy and CUDA PyTorch. Run from this directory. The main

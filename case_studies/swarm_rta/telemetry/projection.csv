@@ -1,0 +1,4 @@
+dim,trials,true_count,mean_absolute_error,mean_disagreements,exactly_correct
+2,512,6,63.7578125,67.859375,0
+3,512,6,59.62890625,65.59375,0
+4,512,6,58.18359375,62.93359375,0
