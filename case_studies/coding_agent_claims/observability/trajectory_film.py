@@ -1,5 +1,6 @@
 """Film the retained ATIF v2.0 records, with a distinct lane for each writer."""
 import argparse
+import csv
 from datetime import datetime
 from functools import lru_cache
 import json
@@ -20,14 +21,14 @@ import film as art  # shared drawing, voice and caption helpers from the first r
 
 CACHE = HERE / ".film"
 STEM = HERE / "two-green-checks"
-MOVIE_TITLE = "Two green checks, one lost edit | ATIF v2.0"
+MOVIE_TITLE = "Two goroutines, one shared file | Queue-aware coding agents"
 FPS = art.FPS
 T, G, R = "q07-timeout", "q07-fenced", "q10-timeout"
 # In the trace scenes a cue advances to the indicated tick, then pauses.
 CUES = [
-    ("hook", 0, "Both coding agents got a success message. | So why is one of their changes missing?"),
-    ("intro", 0, "These are two simulated agents editing the same file. | Each saves its entire copy, not just the line it adds."),
-    ("intro", 1, "The two columns are agent trajectories in the A T I F format. | Each shows a tool call and the response the agent received."),
+    ("hook", 0, "Two coding agents, two successful saves. | Why did one edit disappear, even with a lock on the file?"),
+    ("intro", 0, "We ran each simulated agent in its own goroutine. | Both edit private copies of the same settings file."),
+    ("intro", 1, "A lock lets only one writer save at a time. | But it can still let an old copy replace a newer one."),
     (T, 1, "Agent A claims the file to enable caching. | On the right, Agent B wants to enable retries."),
     (T, 5, "At tick five, the timer runs out. Agent B gets claim two. | Both agents started from the same empty file."),
     (T, 6, "Agent A writes first. The tool reports success. | Watch the cache line appear in the shared file below."),
@@ -41,18 +42,25 @@ CUES = [
     (G, 5, "Return to the first schedule. Keep the timer, | but check ownership and revision together at the file."),
     (G, 6, "Agent A tries to write with claim one. Claim two is current. | The guard rejects the write and saves the patch for review."),
     (G, 7, "Agent B can still publish. Agent A sees an error, | but the system hasn't silently erased an accepted edit."),
-    ("cases", 0, "We tested thirteen timing cases per policy. | In eight timeout cases, both writers got success responses."),
-    ("cases", 1, "Four of those eight still lost a change. | These are selected stress tests, not real world failure rates."),
-    ("stats", 0, "Across all thirteen cases, timeout alone returned no write errors. | Yet six accepted edits disappeared."),
-    ("stats", 1, "The guard sent six patches to review. Only four rejections | reached the agents. Two replies never arrived."),
-    ("stats", 2, "No accepted edits were lost with the guard. | We counted review requests, not the hours needed to resolve them."),
-    ("finish", 0, "For a dashboard, track what each agent heard | alongside what changed at the shared resource."),
-    ("finish", 1, "A successful write tells you what happened at that moment. | It doesn't tell you what survived the next write."),
+    ("matched", 0, "The two workers reproduced all thirty nine original traces. | With timeouts, six accepted edits disappeared."),
+    ("matched", 1, "Waiting for proof lost none, but left five writers blocked. | The guard kept the queue moving and sent six patches to review."),
+    ("contest", 0, "Now let Go choose the order. At tick seven, | both writers are ready to save. We release them together."),
+    ("contest", 1, "With just the timer, whoever writes second wins. | Watch the file change as each writer gets the lock."),
+    ("contest", 2, "Reverse the order and the other line survives. | Both histories occurred in the experiment."),
+    ("contest", 3, "With the guard, only the current owner can save. | The old patch goes to review, whichever writer gets the lock first."),
+    ("publish", 0, "In all four thousand ninety six simultaneous save trials, | timeout lost an edit. The guard lost none."),
+    ("publish", 1, "But every guarded trial needed review. Waiting for proof | kept both lines, at the cost of two extra ticks in the queue."),
+    ("handoff", 0, "What if the race happens earlier? At tick five, | a save competes with the transfer of ownership."),
+    ("handoff", 1, "If the save wins, the new owner copies the updated file. | Both edits survive, even with a simple timeout."),
+    ("handoff", 2, "If ownership changes first, both copies start empty. | The guard diverts the old owner's patch to review."),
+    ("rates", 0, "The scheduler favored one order on this machine. | Compare what happened within each order, not just the totals."),
+    ("finish", 0, "A clean race detector doesn't rule out a lost edit. | Check the claim and file version together when committing."),
+    ("finish", 1, "Track three outcomes: what disappeared, who waited, | and which patches still need a person to review them."),
 ]
 # Make the letter A audible as /eɪ/ rather than an unstressed article.
 # Only the synthetic voice uses this spelling; captions retain the IDs.
 art.CUES = [
-    (scene, tick, line.replace("Agent A", "Agent eigh").replace("A T I F", "eigh T I F"))
+    (scene, tick, line.replace("Agent A", "Agent eigh").replace("goroutine", "Go routine"))
     for scene, tick, line in CUES
 ]
 art.CACHE = CACHE
@@ -68,6 +76,9 @@ SOURCES = (T,R,G)
 BATCH = audit((HERE/"traces/all.atif.jsonl").read_bytes())
 REPORT = {r["policy"]:r for r in summary(BATCH)}
 SCORES = [r for r in BATCH if r["policy"]=="timeout" and r["two_successes"]]
+STUDY = json.loads((HERE/"contention/runs.json").read_bytes())
+ORDERS = {(r["test"],r["policy"],r["first"]):r for r in STUDY["orders"]}
+N = STUDY["repetitions_per_cell"]
 
 
 def second(ts):
@@ -141,8 +152,9 @@ def mark(x,y,c=GREEN):
 
 
 def hero(lesson=False):
-    title("Two success messages. One missing edit." if not lesson else
-          "Check what changed, not just what returned.", "AGENT TRAJECTORIES")
+    title("Two goroutines. One lost edit." if not lesson else
+          "Check what changed, not just what returned.", "GO    /    CONCURRENT WRITERS",
+          ("24,576 stress runs",BLUE,ICE) if not lesson else None)
     for j,k in enumerate("AB"):
         x=65+911*j
         c,shade=[(BLUE,ICE),(PLUM,VIOLET)][j]
@@ -251,7 +263,7 @@ def playback(ep,tick,idx):
 
 
 def explain(step):
-    title("Two writers, two snapshots" if not step else "Follow the two calls in each trajectory",
+    title("One Go goroutine per coding agent" if not step else "A mutex protects the save, not the snapshot",
           "AGENT TRAJECTORY INTERCHANGE FORMAT")
     for j,k in enumerate("AB"):
         x = 65+911*j
@@ -269,7 +281,7 @@ def explain(step):
             text(x+820,y,translation,30,GRAY,"r","rm")
     rect(65,693,1789,135,INK,15)
     text(960,760,"Each snapshot replaces the file. There is no automatic merge." if not step else
-         "One ATIF session    /    Two peer trajectories    /    One shared file",
+         "The lock serializes writes. It does not check which copy is current.",
          40,WHITE,"b","mm")
 
 
@@ -301,54 +313,158 @@ def join(step):
             rect(x+19,598,837,199,None,12,c,3)
 
 
-def cases(step):
-    title("What do two successful writes predict?","TIMEOUT ALONE    /    13 SCHEDULES")
-    text(66,245,"Eight runs returned success to both agents. Each column below is one of those runs.",33,GRAY)
-    y0=340
-    for i,t in enumerate(["Case","A’s write","B’s write","File check"]):
-        text(69,y0+i*114,t,33,INK,"b")
-    for j,r in enumerate(SCORES):
-        x=385+j*193
-        rect(x-81,301,162,447,WHITE,12,RULE)
-        text(x,340,f"{r['case']:02}",36,INK,"c","mm")
-        for n in [1,2]:
-            mark(x,340+n*114)
-        if step:
-            lost=bool(r["lost"])
-            rect(x-74,635,148,102,PINK if lost else MINT,9)
-            text(x,683,("Lost "+r["lost"]) if lost else "Both",31,RED if lost else GREEN,"b","mm")
+def comparison(scene,step):
+    fixed=scene=="matched"
+    title("All 39 original traces matched" if fixed else "Who paid for the safe handoff?",
+          "GO    /    CONTROLLED CLOCK" if fixed else "GO    /    PUBLISH TEST",
+          ("13 per policy" if fixed else f"{N:,} per policy",BLUE,ICE))
+    headers=["POLICY","LOST EDITS","FOR REVIEW","B BLOCKED" if fixed else "B WAIT"]
+    for i,(x,h) in enumerate(zip((100,910,1298,1680),headers)):
+        text(x,270,h,27,GRAY,"b","mm" if i else "lm")
+    for i,p in enumerate(("timeout","fenced","proof_only")):
+        if fixed:
+            m=REPORT[p]
+            vals=m["lost_edits"],m["review"],m["blocked"]
         else:
-            text(x,682,"?",41,GRAY,"b","mm")
-    text(69,822,"4 of 8 lost an accepted change. These are selected synthetic cases." if step else
-         "A green check means the writer received a success response.",35,RED if step else GRAY,"b")
+            cells=[r for r in STUDY["orders"] if r["policy"]==p and r["test"]=="publish"]
+            counts=[sum(len(r["example"][k])*r["count"] for r in cells)
+                    for k in ("accepted_but_overwritten","review")]
+            wait,={r["example"]["b_wait_ticks"] for r in cells}
+            vals=(*counts,wait)
+        y=370+139*i
+        rect(65,y-63,1789,126,WHITE,12,RULE)
+        text(100,y,art.NAMES[p],41,INK,"b")
+        for j,(x,val) in enumerate(zip((910,1298,1680),vals)):
+            color=(RED,ORANGE,BLUE)[j] if val else GREEN
+            if (j==0 and not step) or (j>0 and step):
+                rect(x-158,y-49,316,98,(PINK,GOLD,ICE)[j] if val else MINT,10)
+            text(x,y,f"{val:,}"+(" ticks" if not fixed and j==2 else ""),47,color,"h","mm")
+    text(67,786,("Every guard rejection kept a patch for review." if fixed else
+                "The guard preserved B's edit. Waiting for proof preserved both."),37,INK,"b")
+    text(67,848,"Modeled ticks, not wall time. Review effort and recovery were not simulated.",28,GRAY)
 
 
-def metrics(step):
-    title("More visible errors, fewer lost edits","ALL 13 SCHEDULES PER POLICY")
-    text(69,249,"Each policy below attempted 25 writes. Count the replies separately from the file outcomes.",33,GRAY)
-    cols=[("Error replies","error_receipts"),("Missing replies","no_receipt"),
-          ("Lost edits","lost_edits"),("To review","review")]
-    for j,(tag,_) in enumerate(cols):
-        text(754+301*j,357,tag,30,GRAY,"b","mm")
-    for i,(p,name) in enumerate([("timeout","Timeout alone"),("fenced","Queue-aware guard")]):
-        y=473+153*i
-        rect(67,y-65,1785,130,WHITE,14,RULE)
-        text(106,y,name,40,INK,"b")
-        for j,(_,key) in enumerate(cols):
-            val = REPORT[p][key]
-            x=754+301*j
-            if j==2:
-                rect(x-117,y-51,234,102,PINK if val else MINT,10)
-            if i and j in (0,3) and step==1:
-                rect(x-117,y-51,234,102,GOLD,10)
-            text(x,y-4,str(val),56,(RED if val else GREEN) if j==2 else INK,"h","mm")
-    text(66,786,["The error counter missed all six lost edits.",
-                  "Six rejections reached the file log. Four reached the agents.",
-                  "The review count does not measure effort or eventual recovery."][step],37,INK,"b")
-    text(67,849,"Synthetic replay    /    The wait-for-confirmation baseline is in the accompanying study.",26,GRAY)
+def race_log(step):
+    key="fenced" if step==3 else "timeout"
+    first="B" if step==2 else "A"
+    cell=ORDERS["publish",key,first]
+    events=[e for e in cell["example"]["trace"] if e[0]==7 and
+            (e[2]=="published" or e[2].startswith("rejected;"))]
+    return cell,events
+
+
+def contest(step,phase):
+    cell,events=race_log(step)
+    guard=step==3
+    title(["Both writers are ready at tick 7","A saves first. B replaces it.",
+           "B saves first. A replaces it.","The old claim goes to review."][step],
+          "GO    /    PUBLISH TEST    /    TICK 7",
+          ("Queue-aware guard",GREEN,MINT) if guard else ("Timeout alone",BLUE,ICE))
+    for j,k in enumerate("AB"):
+        y=330+226*j
+        c,shade=(BLUE,ICE) if j==0 else (PLUM,VIOLET)
+        rect(66,y-92,596,182,WHITE,14,RULE)
+        art.robot(148,y,k,.79)
+        text(236,y-36,"Worker "+k,34,INK,"b")
+        text(236,y+19,RUN[T].lines[k],32,c,"c")
+        text(236,y+62,"Claim "+str(j+1)+"   /   Base revision 0",24,GRAY)
+        line(662,y,1023,y,1075,443,1124,443,color=c,width=5)
+        idx=next(i for i,e in enumerate(events) if e[1]==k)
+        sent=phase>idx
+        rejected=sent and events[idx][2]!="published"
+        status="REVIEW" if rejected else "SAVED" if sent else "READY"
+        label(732,y-51,status,ORANGE if rejected else GREEN if sent else c,
+              GOLD if rejected else MINT if sent else shade,190)
+    rect(1125,238,729,407,INK,16)
+    text(1168,298,"settings.py",42,WHITE,"c")
+    text(1168,364,"Current owner: B    /    Claim 2",30,MUTE,"b")
+    line(1168,409,1811,409,color="#476074",width=2)
+    stored=[e for e in events[:phase] if e[2]=="published"]
+    incoming=RUN[T].lines[stored[-1][1]] if stored else "# empty"
+    text(1168,484,incoming,47,art.AQUA if stored else MUTE,"c")
+    text(1168,580,"Revision "+str(len(stored)),32,WHITE,"b")
+    notes=["Waiting at the start gate","First operation recorded","Both operations recorded"]
+    text(66,717,notes[phase],31,GRAY,"b")
+    if phase:
+        for i,e in enumerate(events[:phase]):
+            x=70+i*442
+            text(x,795,f"{i+1}.  {e[1]}   "+("saved" if e[2]=="published" else "rejected"),
+                 39,INK,"b")
+    else:
+        text(66,795,"One shared mutex. Two pending writes.",37,INK,"b")
+    result=cell["example"]
+    if phase==2:
+        msg="A is pending review" if guard else RUN[T].lines[result["accepted_but_overwritten"][0]].split()[0]+" was lost"
+        text(1850,788,msg,43,ORANGE if guard else RED,"h","rm")
+    text(1850,713,"Go chooses the order" if not step else
+         f"This order: {cell['count']:,} of {N:,} runs",31,GRAY,"b","rm")
+
+
+def handoff(step):
+    title(["Who wins the handoff at tick 5?","A saves before B takes ownership",
+           "B takes ownership before A saves"][step],"GO    /    HANDOFF TEST",
+          ("Receipt at tick 6",BLUE,ICE))
+    for j,k in enumerate("AB"):
+        y=328+242*j
+        active=step==j+1
+        shade=ICE if active else WHITE
+        rect(66,y-98,1788,200,shade,14,BLUE if active else RULE,3)
+        text(108,y-36,("A saves first","B claims first")[j],37,INK,"b")
+        text(108,y+31,("B inherits CACHE","B starts empty")[j],30,GRAY)
+        for i,p in enumerate(("timeout","fenced")):
+            r=ORDERS["handoff",p,k]["example"]
+            x=696+602*i
+            line(x-48,y-64,x-48,y+64,color=RULE,width=3)
+            text(x,y-38,art.NAMES[p],32,GRAY,"b")
+            lost=r["accepted_but_overwritten"]
+            review=r["review"]
+            msg="A overwritten" if lost else "A to review" if review else "Both edits saved"
+            text(x,y+34,msg,39,RED if lost else ORANGE if review else GREEN,"h")
+    text(66,766,["A's save and B's claim compete for the same lock.",
+                 "The newer snapshot includes A. No review is necessary.",
+                 "Only the guard refuses the expired claim."][step],39,INK,"b")
+    text(66,837,"Both orders observed under each policy. The comparison holds the order fixed.",28,GRAY)
+
+
+def order_counts():
+    title("The lock order matters more than the split","GO    /    HANDOFF TEST",
+          ("One machine",BLUE,ICE))
+    for i,p in enumerate(("timeout","fenced")):
+        y=324+i*216
+        a=ORDERS["handoff",p,"A"]["count"]
+        b=ORDERS["handoff",p,"B"]["count"]
+        text(67,y-50,art.NAMES[p],38,INK,"b")
+        text(1852,y-50,f"{a:,} saves first    /    {b:,} claims first",32,GRAY,"b","rm")
+        cut=1786*a/N
+        rect(67,y+4,cut,76,BLUE,4)
+        rect(69+cut,y+4,1784-cut,76,PLUM,4)
+        text(1840,y+42,f"{b:,} "+("edits lost" if i==0 else "patches to review"),34,WHITE,"b","rm")
+    for i,(c,msg) in enumerate([(BLUE,"A saves first"),(PLUM,"B claims first")]):
+        dot(86+403*i,701,13,c)
+        text(118+403*i,701,msg,30,INK,"b")
+    text(66,805,"The split can change on rerun. These counts are not production failure rates.",36,INK,"b")
 
 
 def verify():
+    assert STUDY["matched"]==art.DATA["runs"] and len(ORDERS)==10 and N==4096
+    with (HERE/"contention/orders.csv").open(encoding="utf8") as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==10
+    for row in rows:
+        cell=ORDERS[row["test"],row["policy"],row["first"]]
+        assert cell["count"]==int(row["runs"])>0
+        r=cell["example"]
+        for key,field in [("lost_edits","accepted_but_overwritten"),("review","review")]:
+            assert int(row[key])==cell["count"]*len(r[field])
+    for test in ("handoff","publish"):
+        for p in REPORT:
+            sub=[r for r in rows if r["test"]==test and r["policy"]==p]
+            assert sum(int(r["runs"]) for r in sub)==N
+            if test=="publish":
+                assert sum(int(r["lost_edits"]) for r in sub)==(N if p=="timeout" else 0)
+                assert sum(int(r["review"]) for r in sub)==(N if p=="fenced" else 0)
+                assert sum(int(r["total_wait_ticks"]) for r in sub)==N*(6 if p=="proof_only" else 4)
+    assert REPORT["proof_only"]["blocked"]==5
     assert len(BATCH)==39 and len(SCORES)==8
     assert [r["case"] for r in SCORES if r["lost"]]==[7,8,10,11]
     assert RUN[T].result["lost"]=="A" and RUN[R].result["lost"]=="B"
@@ -372,17 +488,22 @@ def base(idx,tick):
         hero(scene=="finish")
         if scene=="finish":
             rect(65,633,1789,209,INK,14)
-            text(961,696,"Reported result    +    Ordered file history",42,art.AQUA,"b","mm")
-            text(961,775,"Which changes survived the next write?" if step else
-                 "Compare tool replies with the final state.",44,WHITE,"b","mm")
+            text(961,696,"Lost edits    /    Queue wait    /    Pending review" if step else
+                 "go test -race   :   PASS",42,art.AQUA,"b","mm")
+            text(961,775,"Who still has work to do?" if step else
+                 "At commit: check ownership and revision together.",44,WHITE,"b","mm")
     elif scene=="intro":
         explain(step)
     elif scene=="join":
         join(step)
-    elif scene=="cases":
-        cases(step)
-    elif scene=="stats":
-        metrics(step)
+    elif scene in ("matched","publish"):
+        comparison(scene,step)
+    elif scene=="contest":
+        contest(step,tick)
+    elif scene=="handoff":
+        handoff(step)
+    elif scene=="rates":
+        order_counts()
     else:
         raise ValueError(scene)
     art.footer(caption)
@@ -416,6 +537,20 @@ def frame(idx,t,global_pos):
                     dot(x,602+(point-when+.96)*23,10,BLUE if not j else PLUM)
                 if tick==when and t<.55:
                     dot(x,613,10,ORANGE if action["errored"] else GREEN)
+    elif scene=="contest":
+        phase=0 if end==0 else int(t>=.28)+int(t>=.66)
+        img=art.canvas(base(idx,phase).copy())
+        if end:
+            _,events=race_log(end)
+            for n,at in enumerate((.28,.66)):
+                u=(t-at+.22)/.22
+                if 0<=u<=1:
+                    actor=events[n][1]
+                    y=330 if actor=="A" else 556
+                    x=662+462*art.smooth(u)
+                    y+=(443-y)*max(0,min(1,(x-1023)/52))
+                    dot(x,y,16,BLUE if actor=="A" else PLUM)
+                    dot(x,y,7,WHITE)
     else:
         img=art.canvas(base(idx,0).copy())
         if scene=="hook" or scene=="intro" and end==0:
@@ -426,9 +561,8 @@ def frame(idx,t,global_pos):
             for j in range(2):
                 x=65+911*j+470
                 dot(x,575+22*(t*3%1),8,BLUE if j==0 else PLUM)
-        if scene=="cases" and end==1 and t<.82:
-            j=4+int(4*t/.82)
-            rect(385+193*j-81,301,162,447,None,12,RED,4)
+        if scene in ("publish","matched"):
+            dot(80,370+139*min(2,int(art.smooth(t)*3)),9,BLUE)
     rect(0,1072,global_pos*1920,8,art.AQUA)
     return img
 

@@ -1,22 +1,60 @@
 # When both coding agents report success, did both changes survive?
 
-**[Run the Go replay](go/README.md)** · [One write or two?](#one-write-or-two)
+**[Run the goroutine experiment](go/README.md#concurrent-writers)** · [One write or two?](#one-write-or-two)
 · [Harbor ATIF adapter checks](evidence/README.md)
 
-[![Watch the narrated ATIF replay: two coding agents report success while the cache setting disappears.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Two goroutines, one shared file. Watch the narrated ATIF replay and Go contention tests.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: Two green checks, one lost edit (2:40)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+**[Watch: Two goroutines, one lost edit (3:28)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
 · [English captions](two-green-checks.srt) · [Video source](trajectory_film.py)
 
-See the first overwrite at **0:50**, match the two ATIF actions to the
-file history at **1:02**, then replay the same handoff with an ownership
-and revision check at **1:30**. Each agent reports what its own tool
-returned. The lower strip shows the destination's recorded state.
+**0:49** Watch the first overwrite. **1:01** Join the ATIF calls to the
+file history. **1:29** Replay with a guard. **2:06** Release two Go
+workers together. **2:47** Move the race to the ownership handoff.
 
-**Four of the eight timeout runs with two successful write responses lost an
-edit.** An error counter would miss all four. The queue-aware guard returned
-more visible errors, yet lost no accepted edits. It still left six patches
-to review.
+## Does the result survive concurrency?
+
+**Yes, in this synthetic model.** Two Go goroutines reproduced all 39
+original traces. In the timeout arm, four of eight runs with two success
+responses lost an edit. The queue-aware guard converted the six total
+overwrites into six patches for review at the same total wait for B.
+
+We then released both workers at a shared gate and let Go order their
+operations. Every policy uses a mutex. It prevents simultaneous access to the
+in-memory file but cannot tell whether a writer's private copy is stale.
+
+**Publish test:** A and B both try to save at tick 7 under timeout and the
+guard. Waiting for proof prevents that race: B does not get the file until
+A's receipt arrives at tick 7, then saves at tick 9.
+
+| Policy | Runs | Accepted edits lost | Patches awaiting review | Both edits in file | B's wait per run |
+|---|---:|---:|---:|---:|---:|
+| Timeout | 4,096 | 4,096 | 0 | 0 | 4 ticks |
+| Queue-aware guard | 4,096 | 0 | 4,096 | 0 | 4 ticks |
+| Wait for proof | 4,096 | 0 | 0 | 4,096 | 6 ticks |
+
+**Zero lost edits does not mean both changes shipped.** The guard rejects
+A's obsolete claim before committing. Waiting for proof is better here
+if keeping both changes matters more than the extra two ticks. It can
+also block indefinitely without a receipt; the original experiment stops
+at tick 12 and counts five blocked writers under that policy.
+
+**Handoff test:** at tick 5, A's save competes with B's acquisition.
+If A wins, B copies the new revision and both edits survive. If B wins,
+timeout loses A's edit and the guard diverts it to review. That second
+order occurred 3,859 times under timeout and 3,920 under the guard out
+of 4,096 each. The proof-only control serialized all 4,096 handoffs.
+Compare outcomes **within the same order**: scheduler frequencies vary
+between runs. These are stress cases, not production probabilities.
+
+[Counts by lock order](contention/orders.csv) · [Recorded traces and configuration](contention/runs.json)
+· [Worker source](go/workers.go) · [Method and limits](go/README.md#concurrent-writers)
+
+**Race detector cross-check.** In a [second saved run under `-race`](contention/race/orders.csv),
+B acquired the claim first in 2,410 timeout handoffs instead of 3,859.
+All ten [per-order example histories](contention/race/runs.json) still
+matched the uninstrumented run. Go reported no data race. A clean memory
+access check does not rule out the logical error of saving a stale copy.
 
 [Watch the original 2:52 replay](../README.md) · [Open case 07: timeout](traces/q07-timeout.atif.jsonl) · [Open case 07: guarded](traces/q07-fenced.atif.jsonl) · [All 39 sessions](sessions.csv)
 
@@ -198,9 +236,11 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [film](trajectory_film.py) reads the consolidated case files and audits
-the full batch for the count comparison. It reuses the first video's drawing
-and local speech helpers. Each case pauses the simulated clock for narration.
+The [film](trajectory_film.py) reads the consolidated case files, checks
+the original batch against the concurrent replay and uses the saved
+[contention results](contention/runs.json) for the two gate experiments.
+It reuses the first video's drawing and local speech helpers. Each case
+pauses the simulated clock for narration.
 The film is an illustration of these records, not a recording from a live
 observability service. The agent names and voice are synthetic.
 
@@ -214,4 +254,5 @@ python trajectory_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
-captions, a separate SRT, and a PNG poster.
+captions, a separate SRT, and a PNG poster. The retained cut has 4,987
+frames; rendering and muxing took 56.23 s excluding simulation and voice synthesis.

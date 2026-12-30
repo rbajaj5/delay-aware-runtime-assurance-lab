@@ -1,114 +1,149 @@
 1
-00:00:00,000 --> 00:00:05,667
-Both coding agents got a success message.
-So why is one of their changes missing?
+00:00:00,000 --> 00:00:07,250
+Two coding agents, two successful saves.
+Why did one edit disappear, even with a lock on the file?
 
 2
-00:00:05,667 --> 00:00:13,292
-These are two simulated agents editing the same file.
-Each saves its entire copy, not just the line it adds.
+00:00:07,250 --> 00:00:14,583
+We ran each simulated agent in its own goroutine.
+Both edit private copies of the same settings file.
 
 3
-00:00:13,292 --> 00:00:22,208
-The two columns are agent trajectories in the A T I F format.
-Each shows a tool call and the response the agent received.
+00:00:14,583 --> 00:00:21,208
+A lock lets only one writer save at a time.
+But it can still let an old copy replace a newer one.
 
 4
-00:00:22,208 --> 00:00:28,542
+00:00:21,208 --> 00:00:27,542
 Agent A claims the file to enable caching.
 On the right, Agent B wants to enable retries.
 
 5
-00:00:28,542 --> 00:00:35,750
+00:00:27,542 --> 00:00:34,750
 At tick five, the timer runs out. Agent B gets claim two.
 Both agents started from the same empty file.
 
 6
-00:00:35,750 --> 00:00:42,375
+00:00:34,750 --> 00:00:41,375
 Agent A writes first. The tool reports success.
 Watch the cache line appear in the shared file below.
 
 7
-00:00:42,375 --> 00:00:49,542
+00:00:41,375 --> 00:00:48,542
 Here's the subtle part. Agent A had the right file revision,
 but the wrong claim. Agent B already owned the file.
 
 8
-00:00:49,542 --> 00:00:56,083
+00:00:48,542 --> 00:00:55,083
 Now Agent B saves its own copy. That succeeds too.
 The retry line replaces the cache line.
 
 9
-00:00:56,083 --> 00:01:01,792
+00:00:55,083 --> 00:01:00,792
 Both agents see success. Neither sees the lost edit.
 How would you find it in a trace?
 
 10
-00:01:01,792 --> 00:01:09,083
+00:01:00,792 --> 00:01:08,083
 We linked each tool call to a record from the shared file,
 using the session, trajectory and action identifiers.
 
 11
-00:01:09,083 --> 00:01:16,042
+00:01:08,083 --> 00:01:15,042
 These extra records show what the file actually stored.
 We added them to the trace. They aren't automatic.
 
 12
-00:01:16,042 --> 00:01:22,125
+00:01:15,042 --> 00:01:21,125
 Reverse the write order. This time Agent B publishes first.
 Its retry setting is in the file.
 
 13
-00:01:22,125 --> 00:01:30,250
+00:01:21,125 --> 00:01:29,250
 Agent A's late write removes it. The same two success messages,
 but now it's the other agent's change that disappears.
 
 14
-00:01:30,250 --> 00:01:36,375
+00:01:29,250 --> 00:01:35,375
 Return to the first schedule. Keep the timer,
 but check ownership and revision together at the file.
 
 15
-00:01:36,375 --> 00:01:44,125
+00:01:35,375 --> 00:01:43,125
 Agent A tries to write with claim one. Claim two is current.
 The guard rejects the write and saves the patch for review.
 
 16
-00:01:44,125 --> 00:01:51,667
+00:01:43,125 --> 00:01:50,667
 Agent B can still publish. Agent A sees an error,
 but the system hasn't silently erased an accepted edit.
 
 17
-00:01:51,667 --> 00:01:59,167
-We tested thirteen timing cases per policy.
-In eight timeout cases, both writers got success responses.
+00:01:50,667 --> 00:01:58,083
+The two workers reproduced all thirty nine original traces.
+With timeouts, six accepted edits disappeared.
 
 18
-00:01:59,167 --> 00:02:05,917
-Four of those eight still lost a change.
-These are selected stress tests, not real world failure rates.
+00:01:58,083 --> 00:02:06,083
+Waiting for proof lost none, but left five writers blocked.
+The guard kept the queue moving and sent six patches to review.
 
 19
-00:02:05,917 --> 00:02:13,333
-Across all thirteen cases, timeout alone returned no write errors.
-Yet six accepted edits disappeared.
+00:02:06,083 --> 00:02:12,542
+Now let Go choose the order. At tick seven,
+both writers are ready to save. We release them together.
 
 20
-00:02:13,333 --> 00:02:20,417
-The guard sent six patches to review. Only four rejections
-reached the agents. Two replies never arrived.
+00:02:12,542 --> 00:02:18,958
+With just the timer, whoever writes second wins.
+Watch the file change as each writer gets the lock.
 
 21
-00:02:20,417 --> 00:02:27,750
-No accepted edits were lost with the guard.
-We counted review requests, not the hours needed to resolve them.
+00:02:18,958 --> 00:02:24,333
+Reverse the order and the other line survives.
+Both histories occurred in the experiment.
 
 22
-00:02:27,750 --> 00:02:33,125
-For a dashboard, track what each agent heard
-alongside what changed at the shared resource.
+00:02:24,333 --> 00:02:31,833
+With the guard, only the current owner can save.
+The old patch goes to review, whichever writer gets the lock first.
 
 23
-00:02:33,125 --> 00:02:39,792
-A successful write tells you what happened at that moment.
-It doesn't tell you what survived the next write.
+00:02:31,833 --> 00:02:38,833
+In all four thousand ninety six simultaneous save trials,
+timeout lost an edit. The guard lost none.
+
+24
+00:02:38,833 --> 00:02:46,625
+But every guarded trial needed review. Waiting for proof
+kept both lines, at the cost of two extra ticks in the queue.
+
+25
+00:02:46,625 --> 00:02:52,542
+What if the race happens earlier? At tick five,
+a save competes with the transfer of ownership.
+
+26
+00:02:52,542 --> 00:02:59,750
+If the save wins, the new owner copies the updated file.
+Both edits survive, even with a simple timeout.
+
+27
+00:02:59,750 --> 00:03:06,875
+If ownership changes first, both copies start empty.
+The guard diverts the old owner's patch to review.
+
+28
+00:03:06,875 --> 00:03:13,708
+The scheduler favored one order on this machine.
+Compare what happened within each order, not just the totals.
+
+29
+00:03:13,708 --> 00:03:20,667
+A clean race detector doesn't rule out a lost edit.
+Check the claim and file version together when committing.
+
+30
+00:03:20,667 --> 00:03:27,792
+Track three outcomes: what disappeared, who waited,
+and which patches still need a person to review them.

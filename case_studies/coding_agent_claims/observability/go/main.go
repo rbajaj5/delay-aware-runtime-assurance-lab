@@ -171,12 +171,19 @@ func runCLI(output, trace string) error {
 func main() {
 	out := flag.String("out", "", "write the simulation and audit to a new directory")
 	trace := flag.String("audit", "", "audit one lab event or consolidated JSONL file, without simulation")
+	trials := flag.Int("concurrent", 0, "run two goroutines; repetitions per contention test and policy")
 	flag.Parse()
-	if flag.NArg() != 0 {
+	if flag.NArg() != 0 || *trials < 0 || (*trials > 0 && *trace != "") {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if err := runCLI(*out, *trace); err != nil {
+	var err error
+	if *trials > 0 {
+		err = runConcurrent(*trials, *out)
+	} else {
+		err = runCLI(*out, *trace)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

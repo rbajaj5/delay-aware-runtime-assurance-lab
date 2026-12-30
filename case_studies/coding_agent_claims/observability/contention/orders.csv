@@ -1,0 +1,11 @@
+test,policy,first,runs,lost_edits,review,both_edits_present,blocked,total_wait_ticks
+handoff,timeout,A,237,0,0,237,0,948
+handoff,timeout,B,3859,3859,0,0,0,15436
+handoff,proof_only,serial,4096,0,0,4096,0,20480
+handoff,fenced,A,176,0,0,176,0,704
+handoff,fenced,B,3920,0,3920,0,0,15680
+publish,timeout,A,200,200,0,0,0,800
+publish,timeout,B,3896,3896,0,0,0,15584
+publish,proof_only,serial,4096,0,0,4096,0,24576
+publish,fenced,A,206,0,206,0,0,824
+publish,fenced,B,3890,0,3890,0,0,15560

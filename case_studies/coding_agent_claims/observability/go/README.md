@@ -13,8 +13,9 @@ go run . -out my-replay
 
 The default command runs in memory and prints the policy table. `-out`
 writes 20 files to a **new** directory, refusing to overwrite an earlier run.
-The two writers are simulated using an ordered event clock, not wall-clock
-goroutine scheduling. They propose snapshots of a fictional `settings.py`.
+The default simulator uses an ordered event clock. The separate
+`-concurrent` mode below uses two worker goroutines and a shared mutex.
+Both propose snapshots of a fictional `settings.py`.
 
 | Policy | Accepted edits lost | B blocked at tick 12 | Patches to review | Total wait for B (ticks, capped) |
 |---|---:|---:|---:|---:|
@@ -25,6 +26,49 @@ goroutine scheduling. They propose snapshots of a fictional `settings.py`.
 These are 13 deliberately selected schedules per policy. Review time is
 unmodeled. The guard changes who has to resolve a conflict; it does not
 make testing or recovery free.
+
+## Concurrent writers
+
+```sh
+go test -race -count=1 ./...
+go run . -concurrent 4096 -out my-contention
+go run -race . -concurrent 4096 -out my-instrumented-run
+```
+
+Run from this directory. The race detector needs a supported Go toolchain
+with cgo and a C compiler. The ordinary run needs no C compiler.
+[Workers](workers.go) own private snapshots. One goroutine per writer
+receives operations on a channel. The clock controls readiness, so ticks
+are simulated, not milliseconds. Claims and writes share a mutex; the
+guard checks both claim epoch and revision **inside** the write lock.
+The clock waits for both acknowledgments before reading the result.
+The agents are simulated editors, not live coding models or OS processes.
+
+1. [Check parity](workers_test.go) with every original trace and both ATIF
+   batch forms. The original schedules deliberately order operations.
+2. At tick 5, let A's save contend with B's claim. A's receipt comes one
+   tick later. If A saves before B takes ownership, B gets a fresh copy.
+3. In a separate experiment, give B ownership at 5 and release both saves
+   at 7. A's receipt follows the contested operations in that tick.
+   The proof-only control always waits for a receipt before granting B.
+
+For each boundary and policy, [the runner](contention.go) first forces
+each possible order and audits its ATIF reconstruction. Those reference
+runs are not counted. Then it alternates which worker reaches the gate
+first, waits until both are ready and closes a common channel. Go decides
+the lock order. The proof-only arm has no simultaneous contenders and
+runs as a serial control. Every full trace must match its reference order.
+
+[Saved run](../contention/runs.json): Go 1.27.5, Windows amd64,
+`GOMAXPROCS=24`. It retains 39 parity traces and counts plus one example
+per order, not 24,576 duplicate logs. If a rerun misses an order, its
+count is zero and its example is the forced reference. The film uses the
+published run, where all orders occurred. [CSV](../contention/orders.csv)
+reports totals, including summed wait ticks. Scheduling proportions are
+not reproducible rates. This is not a distributed file system, a throughput
+benchmark or evidence that a passing Go race check prevents lost updates.
+The [instrumented run](../contention/race/orders.csv) is a separate
+cross-check, not pooled with the [film's run](../contention/orders.csv).
 
 ## Inspect events without running the simulator
 
