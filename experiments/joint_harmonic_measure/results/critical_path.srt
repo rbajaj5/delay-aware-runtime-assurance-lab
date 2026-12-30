@@ -281,3 +281,75 @@ Noisy voting and the full forecast were almost tied.
 61
 00:05:06,500 --> 00:05:09,400
 Keep the full forecast when you can.
+
+62
+00:05:10,300 --> 00:05:14,450
+What if all thirty-two alarms see the same stale
+report?
+
+63
+00:05:14,700 --> 00:05:18,900
+They already did. We changed something else this time.
+
+64
+00:05:19,200 --> 00:05:24,000
+Watch what happens as the noise itself becomes shared.
+
+65
+00:05:24,300 --> 00:05:29,100
+On the right, every alarm now makes exactly the same
+decision.
+
+66
+00:05:30,300 --> 00:05:35,200
+We ran eight thousand one hundred and ninety-two new
+queues.
+
+67
+00:05:35,550 --> 00:05:40,100
+Each alarm saw the same forecast, with half the
+updates missing.
+
+68
+00:05:40,400 --> 00:05:45,000
+Independent signals made close calls easier to rank.
+
+69
+00:05:45,300 --> 00:05:49,550
+With more shared interference, that advantage faded.
+
+70
+00:05:53,050 --> 00:05:55,600
+Now look at how many batches finished late.
+
+71
+00:05:55,900 --> 00:06:01,150
+With moderate correlation, the voting system still
+beat a single alarm.
+
+72
+00:06:01,480 --> 00:06:05,150
+With almost perfect correlation, it did worse.
+
+73
+00:06:05,900 --> 00:06:10,500
+Keeping the old settings also caused more false
+alarms.
+
+74
+00:06:13,100 --> 00:06:16,300
+What helped more was changing the information.
+
+75
+00:06:16,600 --> 00:06:22,450
+We split the alarms into four groups, each receiving a
+different partial report.
+
+76
+00:06:23,100 --> 00:06:26,900
+Even without added noise, fewer batches finished late.
+
+77
+00:06:27,200 --> 00:06:31,600
+Check what your agents share before they count their
+votes.

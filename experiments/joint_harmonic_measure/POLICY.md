@@ -4,7 +4,7 @@
 
 [![Play: the critical path and the new pre-release controller](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
 
-[Download the narrated film (5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · [Captions](results/critical_path.srt) · [Paired outcomes](results/policy_pairs.csv) · [All scenarios](results/policy_summary.csv) · [CUDA run](results/policy_run.json)
+[Download the narrated film (6:32)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · [Captions](results/critical_path.srt) · [Paired outcomes](results/policy_pairs.csv) · [All scenarios](results/policy_summary.csv) · [CUDA run](results/policy_run.json) · [Shared telemetry](CORRELATION.md)
 
 **Skip to 2:02.5 for the controller.** The first part explains the [earlier observation](PASSAGE.md#when-would-the-old-path-give-the-wrong-answer): a small change in finish time can hide a large change in the chain of operations setting that finish. That replay alone could not establish whether intervening helped.
 

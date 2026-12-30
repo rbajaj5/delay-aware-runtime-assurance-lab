@@ -14,7 +14,9 @@ Using the fastest-moving gate instead of the mean gave no clear forecast gain on
 
 [![Watch the narrated replay: two critical paths, nearly the same finish](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
 
-**[Watch the narrated MP4 (5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [GPU policy test](POLICY.md) · [All 216 settings](results/policy_summary.csv) · [Stochastic resonance](RESONANCE.md)
+**[Watch the narrated MP4 (6:32)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [GPU policy test](POLICY.md) · [All 216 settings](results/policy_summary.csv) · [Stochastic resonance](RESONANCE.md) · [Shared telemetry](CORRELATION.md)
+
+**At 5:10: what if the noise is shared too?** On 8,192 different test queues, the 32 alarms used a single partly stale report. With the same calibration target, 24.36% finished late without added noise, 22.49% at noise correlation 0.50 and 25.17% at correlation 1. The improvement in ranking close calls at 0.50 was uncertain. [See the correlation sweep and four-report comparison](CORRELATION.md).
 
 **At 4:00: can noise help?** In a new CUDA comparison, 32 noisy votes detected more impending misses than a binary alarm under a similar false-alarm budget. A second test on 8,192 queues found no clear advantage over retaining the numerical forecast. [Read the independent check](RESONANCE.md#did-it-replicate).
 

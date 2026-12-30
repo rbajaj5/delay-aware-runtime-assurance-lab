@@ -2,7 +2,7 @@
 
 **Exploratory GPU follow-up.** Can one changing boundary dominate a learning signal? Can a queue look stable even after the critical path has changed? These are separate experiments. The first reuses the neural study's data. The second uses synthetic service times, not neural activations.
 
-**[Watch the narrated replay and policy test (MP4, 5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer) · [GPU intervention results](POLICY.md)
+**[Watch the narrated replay and policy test (MP4, 6:32)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer) · [GPU intervention results](POLICY.md) · [Shared telemetry](CORRELATION.md)
 
 ![Critical path overlap versus finish changes, variance explained by time blocks, and paired forecast gains](results/passage.png)
 

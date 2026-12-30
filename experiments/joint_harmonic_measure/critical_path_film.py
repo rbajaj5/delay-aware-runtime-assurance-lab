@@ -20,6 +20,7 @@ cache = Path("cache")
 out = ROOT / "critical_path.mp4"
 durations = [19.5, 20.5, 20.5, 21.5, 20.5, 20, 19, 12, 21.5, 21, 21.5, 22.5]
 durations.extend([18.5, 17.5, 15.5, 18.5])
+durations.extend([20, 20.5, 21, 21])
 starts = np.cumsum([0, *durations])
 script = [
     [
@@ -230,6 +231,50 @@ script.extend(
         ],
     ]
 )
+script.extend(
+    [
+        [
+            [0.3, 4.45, "What if all thirty-two alarms see the same stale report?"],
+            [4.7, 8.9, "They already did. We changed something else this time."],
+            [9.2, 14, "Watch what happens as the noise itself becomes shared."],
+            [
+                14.3,
+                19.1,
+                "On the right, every alarm now makes exactly the same decision.",
+            ],
+        ],
+        [
+            [0.3, 5.2, "We ran eight thousand one hundred and ninety-two new queues."],
+            [
+                5.55,
+                10.1,
+                "Each alarm saw the same forecast, with half the updates missing.",
+            ],
+            [10.4, 15, "Independent signals made close calls easier to rank."],
+            [15.3, 19.55, "With more shared interference, that advantage faded."],
+        ],
+        [
+            [2.55, 5.1, "Now look at how many batches finished late."],
+            [
+                5.4,
+                10.65,
+                "With moderate correlation, the voting system still beat a single alarm.",
+            ],
+            [10.98, 14.65, "With almost perfect correlation, it did worse."],
+            [15.4, 20, "Keeping the old settings also caused more false alarms."],
+        ],
+        [
+            [1.6, 4.8, "What helped more was changing the information."],
+            [
+                5.1,
+                10.95,
+                "We split the alarms into four groups, each receiving a different partial report.",
+            ],
+            [11.6, 15.4, "Even without added noise, fewer batches finished late."],
+            [15.7, 20.1, "Check what your agents share before they count their votes."],
+        ],
+    ]
+)
 ink = (19, 35, 53)
 muted = (76, 99, 121)
 rule = (206, 216, 222)
@@ -272,6 +317,10 @@ chapters = [
     "Noise sweep",
     "Alarm budget",
     "Independent check",
+    "Shared telemetry",
+    "Close calls",
+    "Deadline outcomes",
+    "Different reports",
 ]
 headings = [
     "Same finish? Look at the path.",
@@ -290,6 +339,10 @@ headings = [
     "A little noise helps when 32 alarms vote",
     "More warnings can mean fewer late batches",
     "Keep the full forecast when you can",
+    "When 32 votes become one",
+    "Shared noise erases the gain on close calls",
+    "When does voting beat the single alarm?",
+    "Give the alarms different observations",
 ]
 labels = [
     f"REPLAY   /   PAIR {case}",
@@ -308,6 +361,10 @@ labels = [
     "810 OF 4,096 QUEUES   /   WITHIN 5 TIME UNITS",
     "4,096 TEST QUEUES   /   AVERAGE OF 16 TRIALS",
     "8,192 NEW QUEUES   /   EXACT VOTE PROBABILITIES",
+    "SAME PARTIAL REPORT   /   32 ALARMS   /   NOISE SD 2",
+    "1,659 CLOSE CALLS AMONG 8,192 NEW QUEUES   /   50% UPDATE PROBABILITY",
+    "8,192 NEW QUEUES   /   TARGET FALSE ALARM RATE 10%   /   NOISE SD 2",
+    "SAME 8,192 QUEUES   /   ONLY THE ALARM INPUTS CHANGE",
 ]
 
 
@@ -1190,6 +1247,198 @@ def replication_scene(t):
         )
 
 
+run = json.loads((ROOT / "correlation_run.json").read_text())
+ballots = {e["rho"]: e for e in run["examples"]}
+with (ROOT / "correlation_sweep.csv").open() as f:
+    correlated = {
+        (r["scene"], float(r["rho"]), float(r["sd"])): r for r in csv.DictReader(f)
+    }
+assert len(correlated) == 320 and run["n_test"] == 8192 and run["votes"] == 32
+
+
+def metric(key, rho, sd=2, name="shared"):
+    return float(correlated[name, rho, sd][key])
+
+
+def shared_votes(t):
+    trial = min(15, int(t * 0.85))
+    margin = ballots[0]["margin"]
+    txt(
+        84,
+        342,
+        f"One batch forecast to finish {abs(margin):.2f} units early",
+        33,
+        ink,
+        True,
+    )
+    txt(1840, 342, f"Noise draw   {trial + 1:02} / 16", 30, muted, True, "right")
+    for x, rho, title in [
+        (380, 0, "Independent"),
+        (960, 0.5, "Partly shared"),
+        (1540, 1, "Identical"),
+    ]:
+        bits = ballots[rho]["bits"][trial]
+        txt(x, 435, title, 38, ink, True, "center")
+        txt(x, 488, f"Noise correlation {rho:g}", 28, muted, False, "center")
+        for j, bit in enumerate(bits):
+            dot(
+                x + 56 * (j % 8 - 3.5),
+                550 + 56 * (j // 8),
+                orange if bit else (177, 197, 211),
+                20,
+            )
+        txt(
+            x,
+            792,
+            f"{sum(bits)} / 32",
+            44,
+            orange if any(bits) else muted,
+            True,
+            "center",
+        )
+    dot(466, 867, orange, 12)
+    txt(494, 867, "Warn", 29, ink, True)
+    dot(683, 867, (177, 197, 211), 12)
+    txt(710, 867, "Quiet", 29, ink, True)
+    txt(946, 867, "Each dot is one threshold decision.", 29, muted)
+
+
+def shared_sweep(t):
+    txt(85, 343, "Ranking near the deadline", 32, ink, True)
+    txt(85, 392, "AUC   /   0.50 is chance", 27, muted)
+    xx = lambda j: 204 + j * 111
+    yy = lambda v: 777 - (v - 0.50) * 3850
+    for level in [0.5, 0.52, 0.54, 0.56, 0.58]:
+        y = yy(level)
+        line(171, y, 1240, y)
+        txt(149, y, f"{level:.2f}", 25, muted, False, "right")
+    for j, sd in enumerate(run["sds"]):
+        txt(xx(j), 816, f"{sd:g}", 25, muted, False, "center")
+    txt(
+        700,
+        875,
+        "Added noise SD in time units  /  tested levels",
+        28,
+        muted,
+        True,
+        "center",
+    )
+    txt(1320, 343, "Noise correlation", 31, ink, True)
+    txt(1320, 397, "AUC at SD 2", 27, muted)
+    for j, (rho, color) in enumerate([(0, teal), (0.5, blue), (1, orange)]):
+        pts = [
+            (xx(i), yy(metric("weak_auc", rho, sd))) for i, sd in enumerate(run["sds"])
+        ]
+        progress = 9 * ramp(t, 1 + j * 2, 8 + j * 3)
+        line(1320, 467 + j * 67, 1373, 467 + j * 67, color, 7)
+        txt(1404, 467 + j * 67, f"{rho:g}", 31, color, True)
+        txt(
+            1803,
+            467 + j * 67,
+            f"{metric('weak_auc', rho):.4f}",
+            32,
+            color,
+            True,
+            "right",
+        )
+        for i, (x, y) in enumerate(pts):
+            if i > progress:
+                break
+            if i < 9:
+                f = min(1, progress - i)
+                u, v = pts[i + 1]
+                line(x, y, x + f * (u - x), y + f * (v - y), color, 5)
+            dot(x, y, color, 10 if i == 4 else 6)
+    line(1320, 657, 1830, 657)
+    txt(1320, 715, "No noise", 29, ink, True)
+    txt(1803, 715, f"{metric('weak_auc', 0, 0):.4f}", 31, ink, True, "right")
+    if t > 10:
+        txt(1320, 803, "At 0.5 correlation, the gain", 27, muted)
+        txt(1320, 846, "at SD 2 is uncertain.", 27, muted)
+
+
+def shared_late(t):
+    base = metric("miss_pct", 0, 0)
+    txt(86, 345, "Correlation", 30, muted, True)
+    txt(610, 345, "Late batches", 30, muted, True, "right")
+    txt(733, 345, "Change vs. no noise  /  percentage points", 30, muted, True)
+    txt(1832, 345, f"Baseline   {base:.2f}%", 30, ink, True, "right")
+    x0 = 1325
+    line(x0, 385, x0, 765, ink, 3)
+    for j, rho in enumerate([0, 0.5, 0.9, 0.99, 1]):
+        y = 426 + j * 74
+        miss = metric("miss_pct", rho)
+        delta = miss - base
+        c = teal if delta < 0 else orange
+        txt(95, y, f"{rho:g}", 35, ink, True)
+        txt(605, y, f"{miss:.2f}%", 36, c, True, "right")
+        x = x0 + delta * 277 * ramp(t, 1.1 * j, 1.1 * j + 2)
+        box(min(x, x0), y - 15, max(x, x0), y + 15, c)
+        txt(1825, y, f"{delta:+.2f}", 35, c, True, "right")
+    line(80, 788, 1840, 788)
+    if t < 14.6:
+        txt(
+            86,
+            852,
+            "Each vote threshold was recalibrated on separate batches.",
+            32,
+            ink,
+            True,
+        )
+    else:
+        a, b = [metric("locked_fpr", rho) for rho in [0, 1]]
+        txt(
+            86,
+            852,
+            f"Fixed cutoff, correlation 0 to 1: false alarms rise from {a:.2%} to {b:.2%}.",
+            32,
+            red,
+            True,
+        )
+
+
+def shared_reports(t):
+    for x, scene, title in [
+        (485, "shared", "One shared feed"),
+        (1430, "four", "Four partial feeds"),
+    ]:
+        txt(x, 352, title, 38, ink, True, "center")
+        for j in range(4):
+            col = [blue, teal, orange, ink][j if scene == "four" else 0]
+            source = x - 240 + j * 160 if scene == "four" else x
+            target = x - 240 + j * 160
+            line(source, 427, target, 510, col, 4)
+            box(source - 46, 411, source + 46, 446, col)
+            for i in range(8):
+                dot(target - 45 + 30 * (i % 4), 529 + 32 * (i // 4), col, 11)
+        txt(x, 620, "Late batches", 28, muted, True, "center")
+        for j, (label, sd) in enumerate(
+            [("No added noise", 0), ("Correlation 0.5, SD 2", 2)]
+        ):
+            rate = metric("miss_pct", 0.5, sd, scene)
+            txt(x - 333, 683 + j * 72, label, 31, muted)
+            txt(
+                x + 330,
+                683 + j * 72,
+                f"{rate:.2f}%",
+                41,
+                teal if scene == "four" else ink,
+                True,
+                "right",
+            )
+    line(960, 333, 960, 790)
+    line(85, 812, 1840, 812)
+    txt(
+        960,
+        868,
+        "Four groups see more updates collectively. Dispatch still uses only the first feed.",
+        31,
+        ink,
+        True,
+        "center",
+    )
+
+
 def frame(i, t):
     base_frame(i)
     if i in (0, 2):
@@ -1210,6 +1459,10 @@ def frame(i, t):
             13: noise_curve,
             14: alarm_scene,
             15: replication_scene,
+            16: shared_votes,
+            17: shared_sweep,
+            18: shared_late,
+            19: shared_reports,
         }[i](t)
     captions(i, t)
     return im
@@ -1234,11 +1487,12 @@ def extras():
     cv2.fillConvexPoly(
         im, np.array([[78, 974], [78, 1022], [117, 998]], np.int32), white, cv2.LINE_AA
     )
-    txt(140, 997, "Watch   05:10", 33, white, True)
+    minutes, seconds = divmod(round(starts[-1]), 60)
+    txt(140, 997, f"Watch   {minutes:02}:{seconds:02}", 33, white, True)
     txt(
         1830,
         997,
-        "At 04:00   /   Can noise reveal a weak deadline warning?",
+        "At 05:10   /   What if 32 alarms share the same noise?",
         32,
         white,
         True,
@@ -1277,9 +1531,16 @@ def main():
         Image.fromarray(np.vstack([np.hstack(last[:2]), np.hstack(last[2:])])).save(
             cache / "noise_preview.png"
         )
+        last = [
+            cv2.resize(frame(i, t), (768, 432), interpolation=cv2.INTER_AREA)
+            for i, t in enumerate([16, 17, 18, 16], 16)
+        ]
+        Image.fromarray(np.vstack([np.hstack(last[:2]), np.hstack(last[2:])])).save(
+            cache / "shared_preview.png"
+        )
         return
     dest = cache / "critical_path.mp4"
-    narration = cache / "noise_mix.wav"
+    narration = cache / "shared_mix.wav"
     enc = (
         ["h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19", "-b:v", "0"]
         if args.nvenc

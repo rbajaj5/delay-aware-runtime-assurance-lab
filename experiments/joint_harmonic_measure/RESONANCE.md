@@ -4,7 +4,9 @@
 
 [![Critical paths, release control and stochastic resonance](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
 
-[Download the narrated MP4 (5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · **Skip to 4:00** · [Captions](results/critical_path.srt) · [Noise sweep](results/resonance.csv) · [Paired records](results/resonance_pairs.csv) · [Independent check](results/resonance_check.csv)
+[Download the narrated MP4 (6:32)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · **Skip to 4:00** · [Captions](results/critical_path.srt) · [Noise sweep](results/resonance.csv) · [Paired records](results/resonance_pairs.csv) · [Independent check](results/resonance_check.csv) · [Shared telemetry](CORRELATION.md)
+
+**At 5:10: what if the noise is shared too?** On 8,192 different test queues, the 32 alarms used a single partly stale report. With the same calibration target, 24.36% finished late without added noise, 22.49% at noise correlation 0.50 and 25.17% at correlation 1. The improvement in ranking close calls at 0.50 was uncertain. [See the correlation sweep and four-report comparison](CORRELATION.md).
 
 ## What is the weak signal?
 
