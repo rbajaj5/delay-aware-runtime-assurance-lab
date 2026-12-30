@@ -15,7 +15,7 @@ $$
 The ratio has standard Cauchy law by Gaussian symmetry. Ordinary mean and variance are undefined. Use quantiles, tail indicators and
 
 $$
-p(a,b)=\Pr(H>0)=\tfrac12+\operatorname{atan2}(a,b)/\pi.
+p(a,b)=\Pr(H>0)=\tfrac12+\mathrm{atan2}(a,b)/\pi.
 $$
 
 At zero scale the hit is immediate; use the strict indicator $1[a>0]$, not a Cauchy density. For balanced labels with locations $\pm\mu$ and shared scale $b$, comparing the two densities gives the sign rule when $\mu>0$, and a tie at zero. Accuracy is $p(\mu,b)$. This is a **calibration model**, not an assumption about learned representations.
@@ -24,7 +24,7 @@ At zero scale the hit is immediate; use the strict indicator $1[a>0]$, not a Cau
 
 [geometry.py](geometry.py) uses float64 and seed 71031. In 262,144 hits per start at $(-2,0.5),(0,1),(1,1),(3,2)$, empirical half-IQRs were 0.49949, 0.99967, 1.00226 and 2.00026. The largest empirical CDF discrepancy was 0.00263. The probability integral transform is checked separately per start. The sign task at unit location/scale ratio gave 75.10% against 75%.
 
-**Discretization check.** Simulate 32,768 planar paths per step size from $(0,1)$ until time 8. With two positive endpoints $y,y'$ a Brownian bridge crosses zero with probability $\exp(-2yy'/\Delta t)$. Sample this event to check first-crossing censoring, not to invent a hit position. The correct survival probability is $\operatorname{erf}(1/4)=0.27633$.
+**Discretization check.** Simulate 32,768 planar paths per step size from $(0,1)$ until time 8. With two positive endpoints $y,y'$ a Brownian bridge crosses zero with probability $\exp(-2yy'/\Delta t)$. Sample this event to check first-crossing censoring, not to invent a hit position. The correct survival probability is $\mathrm{erf}(1/4)=0.27633$.
 
 | Step | Endpoint survival | Bridge survival | Median overshoot below zero |
 |---:|---:|---:|---:|
@@ -49,8 +49,8 @@ For successive positive-scale laws let $r=((a_1-a_0)^2+(b_1-b_0)^2)/(4b_0b_1)$. 
 $$
 D_{\rm KL}=\log(1+r),\qquad
 ds^2=\frac{da^2+db^2}{2b^2},\qquad
-d_{\rm FR}=\frac{\operatorname{arcosh}(1+2r)}{\sqrt 2}
-=\sqrt 2\operatorname{asinh}\sqrt r.
+d_{\rm FR}=\frac{\mathrm{arcosh}(1+2r)}{\sqrt 2}
+=\sqrt 2\mathrm{asinh}\sqrt r.
 $$
 
 Locally KL is approximately half the squared Fisher-Rao distance. We take the median over 128 matched calibration cases times 12 gate IDs per trajectory. Speed is median Fisher-Rao distance divided by ten updates. The third motion feature is median absolute change in $p$ divided by ten. The initial self-comparison is excluded from forecasts. Zero normals abort; a point mass is excluded from finite distance summaries. No zero normals, on-boundary calibration hits or invalid pairs were found in the primary ordinary runs.
