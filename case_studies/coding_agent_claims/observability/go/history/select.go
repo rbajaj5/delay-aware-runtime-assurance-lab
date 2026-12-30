@@ -51,16 +51,21 @@ func openHistory(root, mirrors string, s source) history {
 }
 
 func (h history) command(args ...string) ([]byte, error) {
+	return h.input("", args...)
+}
+func (h history) input(stdin string, args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "git", append([]string{"-c", "core.hooksPath=" + filepath.Join(h.dir, "nohooks"), "-c", "core.autocrlf=false", "-c", "gc.auto=0"}, args...)...)
 	cmd.Dir = h.dir
+	cmd.Stdin = strings.NewReader(stdin)
 	for _, v := range os.Environ() {
 		if !strings.HasPrefix(strings.ToUpper(v), "GIT_") {
 			cmd.Env = append(cmd.Env, v)
 		}
 	}
 	cmd.Env = append(cmd.Env, "GIT_CONFIG_GLOBAL="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1", "GIT_TERMINAL_PROMPT=0", "GIT_ALTERNATE_OBJECT_DIRECTORIES="+h.mirror, "LC_ALL=C")
+	cmd.Env = append(cmd.Env, "GIT_AUTHOR_NAME=Replay", "GIT_COMMITTER_NAME=Replay", "GIT_AUTHOR_EMAIL=lab@example.invalid", "GIT_COMMITTER_EMAIL=lab@example.invalid", "GIT_AUTHOR_DATE=2000-01-01T00:00:00Z", "GIT_COMMITTER_DATE=2000-01-01T00:00:00Z")
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	raw, err := cmd.Output()

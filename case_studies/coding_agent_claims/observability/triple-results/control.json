@@ -1,0 +1,121 @@
+{
+  "Source": {
+    "Project": "spf13/pflag",
+    "Tip": "db39167e52b6b5752418474a9c37159ce659f317"
+  },
+  "States": {
+    "A": {
+      "Tree": "ade83b3cc794af25ff6b3c7285081d18fe5f8d53",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "AB": {
+      "Tree": "e383c42a818f0fc1c2f5f7eead06b64f839f7fc7",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "ABC": {
+      "Tree": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Package": {
+        "Status": "failed",
+        "Passed": 220,
+        "Problems": [
+          "joint_test.go:6: registration error: lab flag redefined: log_level",
+          "TestJointRegistration"
+        ],
+        "Skipped": null
+      }
+    },
+    "AC": {
+      "Tree": "b45d05f92a683c1ee8380c3e48a27fff729db492",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "B": {
+      "Tree": "f80d73c7b80c1ef62b0645687b7a099cee364f85",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "BC": {
+      "Tree": "f00a170fce77515416ed6f92317ecbbe9a0d1c98",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "C": {
+      "Tree": "fd48555845fe16cba8445860089bdec3c8768926",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    },
+    "base": {
+      "Tree": "dafcbc5646cc36c7d5ead66c65cd4ee5c52458d1",
+      "Package": {
+        "Status": "pass",
+        "Passed": 221,
+        "Problems": null,
+        "Skipped": null
+      }
+    }
+  },
+  "Queue": [
+    {
+      "Order": "ABC",
+      "Pending": "C",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "e383c42a818f0fc1c2f5f7eead06b64f839f7fc7"
+    },
+    {
+      "Order": "ACB",
+      "Pending": "B",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "b45d05f92a683c1ee8380c3e48a27fff729db492"
+    },
+    {
+      "Order": "BAC",
+      "Pending": "C",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "e383c42a818f0fc1c2f5f7eead06b64f839f7fc7"
+    },
+    {
+      "Order": "BCA",
+      "Pending": "A",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "f00a170fce77515416ed6f92317ecbbe9a0d1c98"
+    },
+    {
+      "Order": "CAB",
+      "Pending": "B",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "b45d05f92a683c1ee8380c3e48a27fff729db492"
+    },
+    {
+      "Order": "CBA",
+      "Pending": "A",
+      "PairOnly": "71e2dca90073c2e28d9e7bcf7609617cb389bf31",
+      "Guarded": "f00a170fce77515416ed6f92317ecbbe9a0d1c98"
+    }
+  ]
+}

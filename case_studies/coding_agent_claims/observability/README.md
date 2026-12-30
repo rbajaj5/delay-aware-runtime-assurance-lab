@@ -1,17 +1,57 @@
-# When both coding agents report success, did both changes survive?
+# Three coding agents: if every pair passes, can the group fail?
 
-**[Replay the histories](go/history/README.md)** · [Policy table](history-results/summary.csv)
-· [25 merge IDs and decisions](history-results/pairs.csv) · [ATIF adapter checks](evidence/README.md)
+**[Three-agent protocol and data](triple-results/README.md)** · [Git screen](triple-results/summary.csv)
+· [Injected control](triple-results/control.json) · [ATIF adapter checks](evidence/README.md)
 
-[![Play the narrated replay of 25 open-source Go merges. Two branches passed 219 tests each. Can a late write undo a tested fix?](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Three pairs pass 221 tests each. What happens to all three? Watch the narrated study of 339 historical combinations and one injected control.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: Can a late write undo a tested fix? (2:49)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
-· [English captions](two-green-checks.srt) · [Video source](history_film.py)
+**[Watch: Every pair passed. What about all three? (2:30)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [English captions](two-green-checks.srt) · [Video source](triple_film.py)
 
-**0:00** Two green branches · **0:28** Selection · **0:46** Recorded trees
-· **1:10** Cross-tests · **1:34** A deliberate revert · **1:49** Late writes · **2:17** Reviews
+**0:12** Selection · **0:27** Parallel Git replay · **0:45** Executable sample
+· **1:15** Injected pflag case · **1:37** Tensor · **1:51** Queue decision
+
+**We caught a three-way failure in an injected control, not in the
+historical sample.** The useful step was testing the proposed combined tree.
+The tensor records which subsets passed. It cannot infer an untested outcome.
+
+| Evidence | What we ran | Result |
+|---|---|---|
+| Git histories | 339 groups of three incomparable commits, three choices of last arrival | All pairs merged cleanly. No new conflicts or different final trees within a group. |
+| Executable sample | 12 groups, not all 339 | Five passed throughout by default. Seven were incomplete. After separate compatibility reruns, nine passed throughout and three failed at or before the pair stage. |
+| Constructed control | Three test-harness edits on real pflag code | Each pair passed 221 tests. All three together failed one. |
+
+We screened six projects. [pflag](triple-results/pflag.json) supplied 205 groups,
+[cobra](triple-results/cobra.json) 105, [uuid](triple-results/uuid.json) 19
+and [mux](triple-results/mux.json) 10. The other two supplied none.
+[Three goroutines](go/history/merge_batch.go) tried (AB)+C, (AC)+B and
+(BC)+A. These are recombinations of public commits, not observations of
+developers working concurrently. Groups share history.
+
+### Why a pair can miss the problem
+
+The [injected control](go/history/control.go) uses the real pflag API.
+Agent A registers `log-level`. B registers `log_level`. C makes underscores
+and dashes equivalent for that name. Without C, the names are distinct.
+With C and only one registration, there is no duplicate. With all three,
+registration fails: `lab flag redefined: log_level`.
+
+Each binary axis of `T[a,b,c]` switches one change on or off. We ran all
+eight cells. Every proper subset passed, but `T[1,1,1]` failed. In all six
+arrival schedules, a pair-only rule promoted the failing tree to a disposable
+Git ref. The joint check kept the first two changes and left **one patch
+pending**. Those are six orders of one example, not six independent bugs.
+
+The historical sample showed **no incremental catch over pair testing**.
+The experiment also establishes no advantage over ordinary CI testing the
+same combined tree. The practical rule is to test what would actually ship,
+then check the expected revision before publishing.
 
 ## What held up on open-source code?
+
+**Earlier two-agent study:** [Watch the 2:49 film](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/562a9dcbcd26ca2b1831b8df81f5f223636fe4ff/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+· [Replay the histories](go/history/README.md) · [25 merge IDs](history-results/pairs.csv)
+· [Policy table](history-results/summary.csv)
 
 **The revision check protected newer commits. The extra tests traded fewer
 automatic merges for more evidence about compatibility.** In a retrospective
@@ -387,8 +427,8 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [Git history film](history_film.py) checks the saved data through
-[history_report.py](history_report.py) before drawing the diagrams and
+The [three-agent film](triple_film.py) checks the saved data through
+[triple_report.py](triple_report.py) before drawing the diagrams and
 adding locally synthesized narration. It is not a live agent recording.
 The older scripts supply rendering helpers and target the same output filenames.
 
@@ -396,12 +436,12 @@ With the [original film dependencies](../README.md#rebuild-the-video),
 run from this directory:
 
 ```sh
-python history_report.py
-python history_film.py --voice PATH_TO_KOKORO_ASSETS
-python history_film.py --preview
-python history_film.py --render
+python triple_report.py
+python triple_film.py --voice PATH_TO_KOKORO_ASSETS
+python triple_film.py --preview
+python triple_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
 captions, a separate SRT, and a PNG poster. Rendering and muxing the
-4,060 frames took 40.34 s, excluding simulation and speech synthesis.
+3,609 frames took 49.23 s, excluding simulation and speech synthesis.

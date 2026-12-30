@@ -124,14 +124,21 @@ func (h history) extract(ref, dir string, functions map[string]string, keep func
 }
 
 func runTests(dir, project string) testResult {
-	must(os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module github.com/"+project+"\n\ngo 1.22\n"), 0600))
+	return testPackage(dir, project, "", false)
+}
+func testPackage(dir, project, extra string, skipVet bool) testResult {
+	must(os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module github.com/"+project+"\n\ngo 1.22\n"+extra), 0600))
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
 	defer cancel()
 	binary := "go"
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
-	cmd := exec.CommandContext(ctx, filepath.Join(runtime.GOROOT(), "bin", binary), "test", "-count=1", "-timeout=30s", "-buildvcs=false", "-json", ".")
+	args := []string{"test", "-count=1", "-timeout=30s", "-buildvcs=false", "-json"}
+	if skipVet {
+		args = append(args, "-vet=off")
+	}
+	cmd := exec.CommandContext(ctx, filepath.Join(runtime.GOROOT(), "bin", binary), append(args, ".")...)
 	cmd.Dir = dir
 	for _, key := range []string{"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "TMPDIR", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "GOCACHE"} {
 		if v, ok := os.LookupEnv(key); ok {
@@ -149,6 +156,9 @@ func runTests(dir, project string) testResult {
 		var v struct{ Test, Action, Output string }
 		if json.Unmarshal(line, &v) != nil {
 			continue
+		}
+		if v.Test == "TestJointRegistration" && v.Action == "output" && strings.Contains(v.Output, "registration error:") && len(check.Problems) == 0 {
+			check.Problems = append(check.Problems, strings.TrimSpace(v.Output))
 		}
 		if v.Test == "" {
 			if v.Action == "pass" {

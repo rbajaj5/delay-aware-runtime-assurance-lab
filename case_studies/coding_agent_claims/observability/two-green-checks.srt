@@ -1,109 +1,104 @@
 1
-00:00:00,000 --> 00:00:06,625
-These two branches each passed two hundred and nineteen tests.
-Could a late delivery still undo a fix?
+00:00:00,000 --> 00:00:05,542
+Three coding agents. Every pair passes.
+Can the third edit still break the program?
 
 2
-00:00:06,625 --> 00:00:13,333
-One branch fixed the order of flags after renaming.
-The other trimmed spaces around boolean values.
+00:00:05,542 --> 00:00:12,458
+We looked for that pattern in public Git histories.
+Then we built one controlled example to test the monitor.
 
 3
-00:00:13,333 --> 00:00:19,208
-We tried replacing the current code with the late branch.
-The current branch's sorting test failed.
+00:00:12,458 --> 00:00:19,417
+We screened six Go libraries. Four supplied groups of three
+commits where no commit already contained another.
 
 4
-00:00:19,208 --> 00:00:27,500
-Merging instead kept both changes. All two hundred and twenty
-tests passed. The result matched the maintainers' tree exactly.
+00:00:19,417 --> 00:00:26,750
+That gave us three hundred and thirty-nine triples.
+The commits are real. The decision to combine them is ours.
 
 5
-00:00:27,500 --> 00:00:36,208
-We screened sixty-nine historical merges in three open source
-Go libraries. Both sides had to change implementation code.
+00:00:26,750 --> 00:00:31,833
+Here are three commits from the flag library.
+First, try each pair on its own.
 
 6
-00:00:36,208 --> 00:00:45,500
-Twenty-five qualified. Two goroutines tested the parents
-independently. Git then gave us three conflicts and twenty-two clean merges.
+00:00:31,833 --> 00:00:38,958
+Three goroutines then tried different queue orders.
+Each worker took one pair and merged in the remaining branch.
 
 7
-00:00:45,500 --> 00:00:52,875
-Each square is one merge. All twenty-two clean results
-matched the recorded trees. But could we run their tests today?
+00:00:38,958 --> 00:00:45,333
+All three orders produced the same tree.
+That happened for every triple, with no new Git conflicts.
 
 8
-00:00:52,875 --> 00:01:01,167
-Seventeen passed. One failed a test that also failed on a parent.
-Four could not run here. We did not count those as passes.
+00:00:45,333 --> 00:00:53,583
+But a clean merge is not a passing program.
+We selected twelve groups for executable tests, not all three hundred and thirty-nine.
 
 9
-00:01:01,167 --> 00:01:09,750
-Requiring both parents to pass as well left fifteen candidates.
-We checked those against each parent's original tests, separately.
+00:00:53,583 --> 00:01:00,625
+Only five had complete, passing results at first.
+A missing dependency and older test code blocked the rest.
 
 10
-00:01:09,750 --> 00:01:18,208
-Here are the same fifteen cases. The late branch alone passed
-the current tests only three times. Ten failed, and two could not run.
+00:01:00,625 --> 00:01:08,667
+We pinned the dependency and disabled a static check for the rerun.
+Nine groups passed throughout. Three already failed in pairs.
 
 11
-00:01:18,208 --> 00:01:25,667
-After merging, all fifteen passed the current tests.
-But only nine also passed the other branch's original tests.
+00:01:08,667 --> 00:01:15,208
+So we found no failure unique to a triple in this sample.
+Would the monitor detect one if we created it?
 
 12
-00:01:25,667 --> 00:01:33,875
-Five failed those older tests. One could not run them.
-A disagreement can mean a changed requirement, not a lost edit.
+00:01:15,208 --> 00:01:23,917
+This is our constructed control, using the real flag library.
+Agent A registers a name with a dash. B uses an underscore.
 
 13
-00:01:33,875 --> 00:01:40,708
-For example, one project deliberately reversed a change
-to how short flags consume the next argument.
+00:01:23,917 --> 00:01:31,000
+Agent C makes those spellings equivalent.
+It changes the rule for comparing names, not either registration.
 
 14
-00:01:40,708 --> 00:01:48,750
-Two merges lacked the same three old test names.
-Automatically restoring them could restore a superseded expectation.
+00:01:31,000 --> 00:01:37,042
+A and B without C have distinct names.
+The other two pairs each register just one name.
 
 15
-00:01:48,750 --> 00:01:54,875
-Now for a different question. What if the branch moves
-while a tested result is waiting to publish?
+00:01:37,042 --> 00:01:43,958
+Every pair passed two hundred and twenty-one tests.
+But put all three together, and the second registration fails.
 
 16
-00:01:54,875 --> 00:02:03,250
-We injected that delay using real successor commits.
-An unconditional write moved the branch back in all twenty-one trials.
+00:01:43,958 --> 00:01:51,208
+Think of an eight cell tensor. Each switch includes one edit.
+We measured the last cell by running the joint test.
 
 17
-00:02:03,250 --> 00:02:10,042
-Checking the expected revision blocked every stale write.
-Sixteen of those newer commits changed Go files.
+00:01:51,208 --> 00:01:58,083
+Suppose A and B are already accepted. The pair checks
+would let C through, publishing a broken combination.
 
 18
-00:02:10,042 --> 00:02:17,292
-This was a forced race in disposable repositories.
-It does not measure how often developers see this problem.
+00:01:58,083 --> 00:02:05,958
+The queue-aware check tests the proposed group before publishing.
+It retains the first two edits and holds the third for review.
 
 19
-00:02:17,292 --> 00:02:25,458
-Back to the original twenty-five. Reviewing everything
-sends twenty-five cases to people. Testing the merged package leaves eight.
+00:02:05,958 --> 00:02:14,667
+We tried all six arrival orders. The last edit waited in each.
+These are six schedules of one example, not six discoveries.
 
 20
-00:02:25,458 --> 00:02:33,625
-Requiring green parents as well leaves ten reviews.
-Checking test names leaves twelve. Comparing functions added no more.
+00:02:14,667 --> 00:02:21,125
+The control shows why a joint check can matter.
+Our historical sample did not show how often that happens.
 
 21
-00:02:33,625 --> 00:02:40,875
-Our strictest rule also requires both original suites.
-Nine merges qualify, and sixteen go to review.
-
-22
-00:02:40,875 --> 00:02:49,167
-Check the revision to prevent a stale write. Use tests to check
-behavior. Ask a reviewer when the requirements disagree.
+00:02:21,125 --> 00:02:30,375
+Keep the revision check. Run tests on the proposed combined tree.
+Use the tensor to record outcomes, not to guess missing ones.

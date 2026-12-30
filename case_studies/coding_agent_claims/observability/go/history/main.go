@@ -9,6 +9,10 @@ import (
 )
 
 func main() {
+	control := flag.Bool("control", false, "execute the constructed pflag registration control")
+	triads := flag.Bool("triples", false, "screen independent triples from the pinned histories")
+	extend := flag.Bool("expand", false, "Git-only triples on the two additional pins")
+	legacy := flag.Bool("legacy", false, "run legacy compatibility check for uuid and mux triples")
 	mirrors := flag.String("mirrors", "../.cache/history", "directory with bare mirrors")
 	replay := flag.Bool("test-history", false, "execute root package tests on the pinned histories")
 	auditInput := flag.String("cross-check", "", "selection.json for separate cross-testing of parent suites")
@@ -27,6 +31,20 @@ func main() {
 	root, err := os.MkdirTemp("", "replay-")
 	must(err)
 	defer os.RemoveAll(root)
+	if *control {
+		if *triads || *extend || *legacy || *replay || *late != "" || *auditInput != "" {
+			panic("choose one mode")
+		}
+		positive(root, dir, *out)
+		return
+	}
+	if *triads || *extend || *legacy {
+		if *late != "" || *auditInput != "" || (*extend && (*triads || *replay)) || (*legacy && (*triads || *extend || *replay)) {
+			panic("choose a single replay mode")
+		}
+		runTriads(root, dir, *out, *replay, *extend, *legacy)
+		return
+	}
 	if *late != "" {
 		runLate(root, dir, *out, *late)
 		return

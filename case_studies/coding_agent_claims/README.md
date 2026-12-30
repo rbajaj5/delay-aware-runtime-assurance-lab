@@ -6,7 +6,7 @@
 | [Captions](coding-agent-claims.srt) | [Trace data](results.json) | [Replay code](replay.py)
 
 **[ATIF v2.0: both agents got success responses. Which edit survived?](observability/README.md)**
-| [Watch: 25 historical Git merges across three Go projects (2:49)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+| [Watch: Three coding agents, 339 Git triples and one injected control (2:30)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
 Inspect the two trajectories and the destination's write history. In four
 timeout runs, both write calls reported success but one accepted line vanished.

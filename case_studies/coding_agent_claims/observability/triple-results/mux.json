@@ -1,0 +1,292 @@
+[
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "c3c5f0000f7b474738b08f34308c1e8a4060ce14",
+      "e73f183699f8ab7d54609771e1fa0ab7ffddc21b"
+    ],
+    "Pairs": [
+      {
+        "Tree": "f4e0b3bc24fdb41db1213d6e4899a58a1f452a66"
+      },
+      {
+        "Tree": "34f4523bea26cc2e668b00270d7dd69b70eb70b6"
+      },
+      {
+        "Tree": "1ee95bbfce8eeb3d748c2ad699af4a6370bde6bb"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "e243f0314bf676bad55666c491a36f09168b7563"
+      },
+      {
+        "Tree": "e243f0314bf676bad55666c491a36f09168b7563"
+      },
+      {
+        "Tree": "e243f0314bf676bad55666c491a36f09168b7563"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "e73f183699f8ab7d54609771e1fa0ab7ffddc21b",
+      "13c8226081008f7ade9c619da744ed14e78eb8de"
+    ],
+    "Pairs": [
+      {
+        "Tree": "34f4523bea26cc2e668b00270d7dd69b70eb70b6"
+      },
+      {
+        "Tree": "879f4aa34f54ca007b01e03ddcc1cd9a0a638fd4"
+      },
+      {
+        "Tree": "60c9ac39fc0b1020fbba671f9743b302ddd0167b"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "4ec7f72f31675e3d2c62aa965c891e507fda9056"
+      },
+      {
+        "Tree": "4ec7f72f31675e3d2c62aa965c891e507fda9056"
+      },
+      {
+        "Tree": "4ec7f72f31675e3d2c62aa965c891e507fda9056"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "104068abd5cf50032c57aecbf2b8ce5b0a08a2cb",
+      "3339267a853e3a855d6e415b96d6f3447b60a824"
+    ],
+    "Pairs": [
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      },
+      {
+        "Tree": "e2867baf98644c49d19c760f5eac2275f39d114b"
+      },
+      {
+        "Tree": "a0171dc579cb321dcf6c5e778e21a97190057191"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      },
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      },
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "3339267a853e3a855d6e415b96d6f3447b60a824",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05"
+    ],
+    "Pairs": [
+      {
+        "Tree": "e2867baf98644c49d19c760f5eac2275f39d114b"
+      },
+      {
+        "Tree": "464530293e3118635632e472adb0269b3a542a9e"
+      },
+      {
+        "Tree": "a0171dc579cb321dcf6c5e778e21a97190057191"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      },
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      },
+      {
+        "Tree": "de8cbb9e2ee7f7fac6868fcad87170cae8925b79"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "fe156cb197c7094648577e93c1734bb4c856969e",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05"
+    ],
+    "Pairs": [
+      {
+        "Tree": "6d837455055ca1bc750e5538b43789216d15868c"
+      },
+      {
+        "Tree": "464530293e3118635632e472adb0269b3a542a9e"
+      },
+      {
+        "Tree": "133e1b0506b7522155e8922a7b97c375ac5d564b"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      },
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      },
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "8ae7a23e03967d170fbd699eaf8e55883b99e94b",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05",
+      "19f0a91c4e299b8253f142001ad546110f3c1e84"
+    ],
+    "Pairs": [
+      {
+        "Tree": "464530293e3118635632e472adb0269b3a542a9e"
+      },
+      {
+        "Tree": "6d837455055ca1bc750e5538b43789216d15868c"
+      },
+      {
+        "Tree": "133e1b0506b7522155e8922a7b97c375ac5d564b"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      },
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      },
+      {
+        "Tree": "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "98fb535d771e43021d337c156c78ab13d1a7f506",
+      "104068abd5cf50032c57aecbf2b8ce5b0a08a2cb",
+      "3339267a853e3a855d6e415b96d6f3447b60a824"
+    ],
+    "Pairs": [
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      },
+      {
+        "Tree": "9ca06db5bf61cb82cd74de1638a8fe964c80b828"
+      },
+      {
+        "Tree": "a0171dc579cb321dcf6c5e778e21a97190057191"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      },
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      },
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "98fb535d771e43021d337c156c78ab13d1a7f506",
+      "3339267a853e3a855d6e415b96d6f3447b60a824",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05"
+    ],
+    "Pairs": [
+      {
+        "Tree": "9ca06db5bf61cb82cd74de1638a8fe964c80b828"
+      },
+      {
+        "Tree": "8ed5c7ab5b8b69e14548ff5e76852e2d03bf0192"
+      },
+      {
+        "Tree": "a0171dc579cb321dcf6c5e778e21a97190057191"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      },
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      },
+      {
+        "Tree": "f88264313a7b9681bd2f28241118d497864870f7"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "98fb535d771e43021d337c156c78ab13d1a7f506",
+      "fe156cb197c7094648577e93c1734bb4c856969e",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05"
+    ],
+    "Pairs": [
+      {
+        "Tree": "30c3c48f2904e2cd5ccfef0fbccc34a40e8d7088"
+      },
+      {
+        "Tree": "8ed5c7ab5b8b69e14548ff5e76852e2d03bf0192"
+      },
+      {
+        "Tree": "133e1b0506b7522155e8922a7b97c375ac5d564b"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      },
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      },
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      }
+    ]
+  },
+  {
+    "Tips": [
+      "98fb535d771e43021d337c156c78ab13d1a7f506",
+      "92ae1d67265b4cf52d659a340435398e8da2ad05",
+      "19f0a91c4e299b8253f142001ad546110f3c1e84"
+    ],
+    "Pairs": [
+      {
+        "Tree": "8ed5c7ab5b8b69e14548ff5e76852e2d03bf0192"
+      },
+      {
+        "Tree": "30c3c48f2904e2cd5ccfef0fbccc34a40e8d7088"
+      },
+      {
+        "Tree": "133e1b0506b7522155e8922a7b97c375ac5d564b"
+      }
+    ],
+    "Joint": [
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      },
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      },
+      {
+        "Tree": "931c09d77d04b126808f1befa8a6b61986d142f4"
+      }
+    ]
+  }
+]
