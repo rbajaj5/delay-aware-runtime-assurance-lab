@@ -1,5 +1,9 @@
 # Who can write? Personal agents sharing workspaces
 
+**Follow-up:** [Watch the controller switch models when job durations reverse](QUEUE_SWITCH.md)
+(3:03). A new 1,024-seed comparison tests when to ignore job type, with
+a separate [coefficient cube replay](QUEUE_SWITCH.md#coefficient-cube).
+
 [![Open the narrated replay of two successful grants and a conflicting write](who-can-write.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)
 
 **[Watch the narrated MP4 · 3:11](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)** · [Captions](who-can-write.srt) · [ATIF v2.0 replays](traces/) · [GPU results by seed](results.json) · [Simulator](run.py)

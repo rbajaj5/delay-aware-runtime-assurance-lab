@@ -1,0 +1,1996 @@
+{
+  "source_revision": "37af4a39bb56cbfa2c639b508a5c4a94b10baa78",
+  "cube_shape": [
+    5,
+    5,
+    5
+  ],
+  "depth": 10,
+  "powers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "packed_terms": 1221,
+  "projected_terms": 244,
+  "levels_r_valuation_extra_repeat_digit": [
+    [
+      1,
+      1,
+      4,
+      1,
+      3
+    ],
+    [
+      2,
+      3,
+      4,
+      1,
+      3
+    ],
+    [
+      3,
+      5,
+      4,
+      1,
+      3
+    ],
+    [
+      4,
+      7,
+      4,
+      1,
+      3
+    ]
+  ],
+  "checker_stdout": "Modulo 5^8: r, E_r, W_(r-1), J_(r-1), binomial term\n1 20453 2 390624 263125\n2 277546 105182 56268 171875\n3 88226 278357 271658 0\n4 149501 335482 241608 0\n5 340251 324232 150733 0\n6 356501 267982 8858 0\nr = 1 valuation 1 digit 4 - 1 = 3\nr = 2 valuation 3 digit 4 - 1 = 3\nr = 3 valuation 5 digit 4 - 1 = 3\nr = 4 valuation 7 digit 4 - 1 = 3\n",
+  "totals": {
+    "switch": {
+      "traces": 1024,
+      "pulses": 15360,
+      "stale_slot_misses_by_tick": 15276,
+      "stale_slot_misses_final": 1023,
+      "tagged_mismatches_final": 0
+    },
+    "fallback": {
+      "traces": 1024,
+      "pulses": 15360,
+      "stale_slot_misses_by_tick": 15287,
+      "stale_slot_misses_final": 1023,
+      "tagged_mismatches_final": 0
+    }
+  },
+  "reversed_seed_71093": {
+    "cp": {
+      "tick": 9,
+      "agent": 39,
+      "alternate": false,
+      "mass": 14.7137024,
+      "gap": 0.17629971613333703,
+      "candidates": [
+        {
+          "agent": 7,
+          "workspace": 0,
+          "kind": 0,
+          "age": 1,
+          "waiting": 10,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 39,
+          "workspace": 1,
+          "kind": 1,
+          "age": 3,
+          "waiting": 6,
+          "cp": 0.7322,
+          "amp": 0.5829,
+          "free_audit": false
+        },
+        {
+          "agent": 16,
+          "workspace": 2,
+          "kind": 0,
+          "age": 1,
+          "waiting": 5,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 9,
+          "workspace": 3,
+          "kind": 2,
+          "age": 4,
+          "waiting": 3,
+          "cp": 0.2478,
+          "amp": 0.5395,
+          "free_audit": true
+        }
+      ]
+    },
+    "amp": {
+      "tick": 9,
+      "agent": 39,
+      "alternate": false,
+      "mass": 14.7137024,
+      "gap": 0.17629971613333703,
+      "candidates": [
+        {
+          "agent": 7,
+          "workspace": 0,
+          "kind": 0,
+          "age": 1,
+          "waiting": 10,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 39,
+          "workspace": 1,
+          "kind": 1,
+          "age": 3,
+          "waiting": 6,
+          "cp": 0.7322,
+          "amp": 0.5829,
+          "free_audit": false
+        },
+        {
+          "agent": 16,
+          "workspace": 2,
+          "kind": 0,
+          "age": 1,
+          "waiting": 5,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 9,
+          "workspace": 3,
+          "kind": 2,
+          "age": 4,
+          "waiting": 3,
+          "cp": 0.2478,
+          "amp": 0.5395,
+          "free_audit": true
+        }
+      ]
+    },
+    "oldest": {
+      "tick": 9,
+      "agent": 9,
+      "alternate": false,
+      "mass": 14.7137024,
+      "gap": 0.17629971613333703,
+      "candidates": [
+        {
+          "agent": 7,
+          "workspace": 0,
+          "kind": 0,
+          "age": 1,
+          "waiting": 10,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 39,
+          "workspace": 1,
+          "kind": 1,
+          "age": 3,
+          "waiting": 6,
+          "cp": 0.7322,
+          "amp": 0.5829,
+          "free_audit": false
+        },
+        {
+          "agent": 16,
+          "workspace": 2,
+          "kind": 0,
+          "age": 1,
+          "waiting": 5,
+          "cp": 0.3681,
+          "amp": 0.3824,
+          "free_audit": false
+        },
+        {
+          "agent": 9,
+          "workspace": 3,
+          "kind": 2,
+          "age": 4,
+          "waiting": 3,
+          "cp": 0.2478,
+          "amp": 0.5395,
+          "free_audit": true
+        }
+      ]
+    }
+  },
+  "flip_seed_71001": {
+    "switch": [
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          100,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 67,
+        "tick": 9,
+        "agent": 40,
+        "alternate": false,
+        "mass": 15.700838400000002,
+        "gap": -0.0771359940228007,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 4,
+            "waiting": 4,
+            "cp": 0.2478,
+            "amp": 0.5395,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 2,
+            "waiting": 4,
+            "cp": 0.0003,
+            "amp": 0.3286,
+            "free_audit": false
+          },
+          {
+            "agent": 40,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 6,
+            "cp": 0.7322,
+            "amp": 0.5829,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 1,
+            "waiting": 5,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          120,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 67,
+        "tick": 10,
+        "agent": 40,
+        "alternate": false,
+        "mass": 13.560670720000003,
+        "gap": -0.05696881869131381,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 5,
+            "waiting": 5,
+            "cp": 0.791,
+            "amp": 0.6195,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 3,
+            "waiting": 4,
+            "cp": 0.0,
+            "amp": 0.33,
+            "free_audit": false
+          },
+          {
+            "agent": 40,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 0.9998,
+            "amp": 0.5782,
+            "free_audit": true
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 2,
+            "waiting": 5,
+            "cp": 0.0001,
+            "amp": 0.3211,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 1,
+        "slots": [
+          120,
+          101,
+          2,
+          3,
+          4
+        ],
+        "missed": 138,
+        "tick": 11,
+        "agent": 1,
+        "alternate": false,
+        "mass": 11.848536576000003,
+        "gap": -0.06717652497916637,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 6,
+            "waiting": 5,
+            "cp": 0.9999,
+            "amp": 0.7021,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 4,
+            "waiting": 6,
+            "cp": 0.001,
+            "amp": 0.3864,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 3,
+            "waiting": 7,
+            "cp": 0.0,
+            "amp": 0.3307,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          20,
+          101,
+          2,
+          3,
+          4
+        ],
+        "missed": 138,
+        "tick": 12,
+        "agent": 45,
+        "alternate": false,
+        "mass": 10.478829260800003,
+        "gap": -0.06923475824970131,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 1,
+            "waiting": 4,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.3809,
+            "amp": 0.544,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 2,
+            "waiting": 7,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 4,
+            "waiting": 7,
+            "cp": 0.0004,
+            "amp": 0.3954,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 166,
+        "tick": 13,
+        "agent": 42,
+        "alternate": false,
+        "mass": 9.383063408640004,
+        "gap": -0.06026657754101972,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 2,
+            "waiting": 4,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 6,
+            "waiting": 9,
+            "cp": 0.7616,
+            "amp": 0.6383,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 8,
+            "cp": 0.7322,
+            "amp": 0.5829,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.3478,
+            "amp": 0.5522,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 14,
+        "agent": 45,
+        "alternate": false,
+        "mass": 8.506450726912004,
+        "gap": -0.032890383283610866,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 3,
+            "waiting": 5,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 7,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.7528,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 6,
+            "waiting": 7,
+            "cp": 0.7691,
+            "amp": 0.6517,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 1,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 15,
+        "agent": 16,
+        "alternate": true,
+        "mass": 7.805160581529603,
+        "gap": 0.026811470178101093,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.7535,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 8,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 5,
+            "waiting": 9,
+            "cp": 0.9092,
+            "amp": 0.5846,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 7,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.6926,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 2,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 16,
+        "agent": 22,
+        "alternate": true,
+        "mass": 7.244128465223683,
+        "gap": 0.01472254594125061,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.3681,
+            "amp": 0.3824,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 9,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 6,
+            "waiting": 9,
+            "cp": 0.9995,
+            "amp": 0.6565,
+            "free_audit": true
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 8,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.6926,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 0,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 17,
+        "agent": 45,
+        "alternate": true,
+        "mass": 6.795302772178946,
+        "gap": -0.0013499234692962822,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 2,
+            "waiting": 6,
+            "cp": 0.7567,
+            "amp": 0.4556,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 10,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 7,
+            "waiting": 9,
+            "cp": 0.9849,
+            "amp": 0.6685,
+            "free_audit": true
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 1,
+            "waiting": 7,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 3,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 18,
+        "agent": 23,
+        "alternate": true,
+        "mass": 6.436242217743157,
+        "gap": -0.018178736442199545,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 3,
+            "waiting": 6,
+            "cp": 0.9994,
+            "amp": 0.6262,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 11,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 1,
+            "waiting": 8,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 2,
+            "waiting": 7,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 19,
+        "agent": 12,
+        "alternate": true,
+        "mass": 6.148993774194526,
+        "gap": 0.08343994775041061,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 4,
+            "waiting": 6,
+            "cp": 0.9996,
+            "amp": 0.5763,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 12,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 2,
+            "waiting": 8,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 3,
+            "waiting": 7,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 3,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 20,
+        "agent": 23,
+        "alternate": true,
+        "mass": 5.919195019355621,
+        "gap": 0.1295415783534341,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 5,
+            "waiting": 6,
+            "cp": 0.9929,
+            "amp": 0.6143,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 13,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 8,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 0.9998,
+            "amp": 0.5782,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 21,
+        "agent": 2,
+        "alternate": true,
+        "mass": 5.735356015484498,
+        "gap": 0.2130489212896872,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 6,
+            "waiting": 6,
+            "cp": 0.8906,
+            "amp": 0.6048,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 14,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 8,
+            "cp": 1.0,
+            "amp": 0.7535,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.9921,
+            "amp": 0.6207,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 22,
+        "agent": 12,
+        "alternate": true,
+        "mass": 5.588284812387598,
+        "gap": 0.2522718378139909,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 7,
+            "waiting": 6,
+            "cp": 0.2064,
+            "amp": 0.6071,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 15,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 5,
+            "waiting": 8,
+            "cp": 0.9092,
+            "amp": 0.5846,
+            "free_audit": true
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 6,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.7009,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "x",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          5,
+          0
+        ],
+        "missed": 197,
+        "tick": 23,
+        "agent": 2,
+        "alternate": true,
+        "mass": 5.470627849910079,
+        "gap": 0.1898050319574002,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 8,
+            "waiting": 6,
+            "cp": 0.2064,
+            "amp": 0.6071,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 16,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 6,
+            "waiting": 8,
+            "cp": 0.9995,
+            "amp": 0.6565,
+            "free_audit": true
+          },
+          {
+            "agent": 27,
+            "workspace": 3,
+            "kind": 3,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": false
+          }
+        ]
+      }
+    ],
+    "fallback": [
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          100,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 67,
+        "tick": 9,
+        "agent": 40,
+        "alternate": false,
+        "mass": 15.700838400000002,
+        "gap": -0.0771359940228007,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 4,
+            "waiting": 4,
+            "cp": 0.2478,
+            "amp": 0.5395,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 2,
+            "waiting": 4,
+            "cp": 0.0003,
+            "amp": 0.3286,
+            "free_audit": false
+          },
+          {
+            "agent": 40,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 6,
+            "cp": 0.7322,
+            "amp": 0.5829,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 1,
+            "waiting": 5,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          120,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 67,
+        "tick": 10,
+        "agent": 40,
+        "alternate": false,
+        "mass": 13.560670720000003,
+        "gap": -0.05696881869131381,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 5,
+            "waiting": 5,
+            "cp": 0.791,
+            "amp": 0.6195,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 3,
+            "waiting": 4,
+            "cp": 0.0,
+            "amp": 0.33,
+            "free_audit": false
+          },
+          {
+            "agent": 40,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 0.9998,
+            "amp": 0.5782,
+            "free_audit": true
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 2,
+            "waiting": 5,
+            "cp": 0.0001,
+            "amp": 0.3211,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 1,
+        "slots": [
+          120,
+          101,
+          2,
+          3,
+          4
+        ],
+        "missed": 138,
+        "tick": 11,
+        "agent": 1,
+        "alternate": false,
+        "mass": 11.848536576000003,
+        "gap": -0.06717652497916637,
+        "candidates": [
+          {
+            "agent": 1,
+            "workspace": 0,
+            "kind": 2,
+            "age": 6,
+            "waiting": 5,
+            "cp": 0.9999,
+            "amp": 0.7021,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 4,
+            "waiting": 6,
+            "cp": 0.001,
+            "amp": 0.3864,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 3,
+            "waiting": 7,
+            "cp": 0.0,
+            "amp": 0.3307,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          20,
+          101,
+          2,
+          3,
+          4
+        ],
+        "missed": 138,
+        "tick": 12,
+        "agent": 45,
+        "alternate": false,
+        "mass": 10.478829260800003,
+        "gap": -0.06923475824970131,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 1,
+            "waiting": 4,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.3809,
+            "amp": 0.544,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 2,
+            "waiting": 7,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 4,
+            "waiting": 7,
+            "cp": 0.0004,
+            "amp": 0.3954,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 2,
+        "slots": [
+          20,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 166,
+        "tick": 13,
+        "agent": 42,
+        "alternate": false,
+        "mass": 9.383063408640004,
+        "gap": -0.06026657754101972,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 2,
+            "waiting": 4,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 6,
+            "waiting": 9,
+            "cp": 0.7616,
+            "amp": 0.6383,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 8,
+            "cp": 0.7322,
+            "amp": 0.5829,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.3478,
+            "amp": 0.5522,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "z",
+        "layer": 0,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 14,
+        "agent": 45,
+        "alternate": false,
+        "mass": 8.506450726912004,
+        "gap": -0.032890383283610866,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 3,
+            "waiting": 5,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 7,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.7528,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 6,
+            "waiting": 7,
+            "cp": 0.7691,
+            "amp": 0.6517,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 15,
+        "agent": 42,
+        "alternate": true,
+        "mass": 7.805160581529603,
+        "gap": 0.026811470178101093,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.7535,
+            "free_audit": true
+          },
+          {
+            "agent": 42,
+            "workspace": 1,
+            "kind": 3,
+            "age": 8,
+            "waiting": 10,
+            "cp": 0.5,
+            "amp": 0.5125,
+            "free_audit": true
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 5,
+            "waiting": 9,
+            "cp": 0.9092,
+            "amp": 0.5846,
+            "free_audit": false
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 7,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.6926,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          0,
+          101,
+          102,
+          3,
+          4
+        ],
+        "missed": 99,
+        "tick": 16,
+        "agent": 22,
+        "alternate": true,
+        "mass": 7.244128465223683,
+        "gap": 0.024814305129530364,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 5,
+            "waiting": 7,
+            "cp": 0.9992,
+            "amp": 0.7529,
+            "free_audit": true
+          },
+          {
+            "agent": 7,
+            "workspace": 1,
+            "kind": 2,
+            "age": 1,
+            "waiting": 9,
+            "cp": 0.0,
+            "amp": 0.415,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 6,
+            "waiting": 9,
+            "cp": 0.9995,
+            "amp": 0.6565,
+            "free_audit": true
+          },
+          {
+            "agent": 22,
+            "workspace": 3,
+            "kind": 3,
+            "age": 8,
+            "waiting": 8,
+            "cp": 0.9999,
+            "amp": 0.6926,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 0,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 17,
+        "agent": 45,
+        "alternate": true,
+        "mass": 6.795302772178946,
+        "gap": 0.007256727619077014,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 6,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.8178,
+            "free_audit": true
+          },
+          {
+            "agent": 7,
+            "workspace": 1,
+            "kind": 2,
+            "age": 2,
+            "waiting": 9,
+            "cp": 0.0011,
+            "amp": 0.3228,
+            "free_audit": false
+          },
+          {
+            "agent": 45,
+            "workspace": 2,
+            "kind": 1,
+            "age": 7,
+            "waiting": 9,
+            "cp": 0.9849,
+            "amp": 0.6685,
+            "free_audit": true
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 1,
+            "waiting": 7,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 1,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 18,
+        "agent": 16,
+        "alternate": true,
+        "mass": 6.436242217743157,
+        "gap": -0.010909302132996996,
+        "candidates": [
+          {
+            "agent": 16,
+            "workspace": 0,
+            "kind": 1,
+            "age": 7,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.8008,
+            "free_audit": true
+          },
+          {
+            "agent": 7,
+            "workspace": 1,
+            "kind": 2,
+            "age": 3,
+            "waiting": 9,
+            "cp": 0.0,
+            "amp": 0.3522,
+            "free_audit": false
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 1,
+            "waiting": 8,
+            "cp": 0.0015,
+            "amp": 0.3878,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 2,
+            "waiting": 7,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 19,
+        "agent": 7,
+        "alternate": true,
+        "mass": 6.148993774194526,
+        "gap": -0.015588334007731955,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.3681,
+            "amp": 0.3824,
+            "free_audit": false
+          },
+          {
+            "agent": 7,
+            "workspace": 1,
+            "kind": 2,
+            "age": 4,
+            "waiting": 9,
+            "cp": 0.3386,
+            "amp": 0.5123,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 2,
+            "waiting": 8,
+            "cp": 0.4497,
+            "amp": 0.4328,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 3,
+            "waiting": 7,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 20,
+        "agent": 12,
+        "alternate": true,
+        "mass": 5.919195019355621,
+        "gap": 0.020765765376403185,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 2,
+            "waiting": 6,
+            "cp": 0.7567,
+            "amp": 0.4556,
+            "free_audit": false
+          },
+          {
+            "agent": 11,
+            "workspace": 1,
+            "kind": 3,
+            "age": 1,
+            "waiting": 8,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": false
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 3,
+            "waiting": 8,
+            "cp": 0.8393,
+            "amp": 0.59,
+            "free_audit": false
+          },
+          {
+            "agent": 12,
+            "workspace": 3,
+            "kind": 1,
+            "age": 4,
+            "waiting": 7,
+            "cp": 1.0,
+            "amp": 0.7535,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 21,
+        "agent": 2,
+        "alternate": true,
+        "mass": 5.735356015484498,
+        "gap": 0.006550777648302043,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 3,
+            "waiting": 6,
+            "cp": 0.9994,
+            "amp": 0.6262,
+            "free_audit": false
+          },
+          {
+            "agent": 11,
+            "workspace": 1,
+            "kind": 3,
+            "age": 2,
+            "waiting": 8,
+            "cp": 0.0001,
+            "amp": 0.3211,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 4,
+            "waiting": 8,
+            "cp": 1.0,
+            "amp": 0.7535,
+            "free_audit": false
+          },
+          {
+            "agent": 27,
+            "workspace": 3,
+            "kind": 3,
+            "age": 1,
+            "waiting": 6,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": false
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 2,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 22,
+        "agent": 2,
+        "alternate": true,
+        "mass": 5.588284812387598,
+        "gap": 0.08272566612357697,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 4,
+            "waiting": 6,
+            "cp": 1.0,
+            "amp": 0.7659,
+            "free_audit": false
+          },
+          {
+            "agent": 11,
+            "workspace": 1,
+            "kind": 3,
+            "age": 3,
+            "waiting": 8,
+            "cp": 0.0,
+            "amp": 0.3307,
+            "free_audit": true
+          },
+          {
+            "agent": 2,
+            "workspace": 2,
+            "kind": 1,
+            "age": 5,
+            "waiting": 8,
+            "cp": 0.9092,
+            "amp": 0.5846,
+            "free_audit": true
+          },
+          {
+            "agent": 27,
+            "workspace": 3,
+            "kind": 3,
+            "age": 2,
+            "waiting": 6,
+            "cp": 0.0001,
+            "amp": 0.3211,
+            "free_audit": true
+          }
+        ]
+      },
+      {
+        "axis": "y",
+        "layer": 3,
+        "slots": [
+          4,
+          25,
+          50,
+          79,
+          104
+        ],
+        "missed": 177,
+        "tick": 23,
+        "agent": 23,
+        "alternate": true,
+        "mass": 5.470627849910079,
+        "gap": 0.03756847523046265,
+        "candidates": [
+          {
+            "agent": 23,
+            "workspace": 0,
+            "kind": 0,
+            "age": 5,
+            "waiting": 6,
+            "cp": 0.9997,
+            "amp": 0.7601,
+            "free_audit": false
+          },
+          {
+            "agent": 11,
+            "workspace": 1,
+            "kind": 3,
+            "age": 4,
+            "waiting": 8,
+            "cp": 0.0004,
+            "amp": 0.3954,
+            "free_audit": true
+          },
+          {
+            "agent": 26,
+            "workspace": 2,
+            "kind": 3,
+            "age": 1,
+            "waiting": 7,
+            "cp": 0.0006,
+            "amp": 0.4714,
+            "free_audit": true
+          },
+          {
+            "agent": 27,
+            "workspace": 3,
+            "kind": 3,
+            "age": 3,
+            "waiting": 6,
+            "cp": 0.0,
+            "amp": 0.3307,
+            "free_audit": true
+          }
+        ]
+      }
+    ]
+  }
+}

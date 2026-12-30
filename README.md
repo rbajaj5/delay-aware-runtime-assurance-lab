@@ -2,15 +2,29 @@
 
 **Cyber-physical security and control systems**  |  Ravi Bajaj
 
-**[New film: Who can write? Personal agents sharing workspaces (3:11)](case_studies/personal_agent_rta/README.md)**
+**[New film: Which queue gets the only live check? (3:03)](case_studies/personal_agent_rta/QUEUE_SWITCH.md)**
+
+[![Watch the narrated comparison: four queues, one live check](case_studies/personal_agent_rta/switching-queues.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/switching-queues.mp4)
+
+[Watch the MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/switching-queues.mp4)
+| [Results and replay](case_studies/personal_agent_rta/QUEUE_SWITCH.md)
+| [Captions](case_studies/personal_agent_rta/switching-queues.srt)
+| [Coefficient cube test](case_studies/personal_agent_rta/QUEUE_SWITCH.md#coefficient-cube)
+
+When short jobs become long ones, checking the oldest reservation beats
+both learned rankings. A controller that switches from a tensor score to
+age averaged **40.90 of 48 jobs** on an equal mix of ordinary and reversed
+timings, versus **40.55** for always checking by age. Based on 1,024
+matched synthetic seeds. A live check, never a prediction, releases a claim
+during the outage.
+
+**[Original film: Who can write? Personal agents sharing workspaces (3:11)](case_studies/personal_agent_rta/README.md)**
 
 Two successful ATIF requests can conceal a single-writer violation.
 Across 512 synthetic outages, using a tensor to choose which owner to
 check finished 41.38 jobs versus 40.65 for oldest first, with no
 conflicting grants observed in either arm. A full lookup table finished
 41.47. Reversing job speeds made the learned ranking worse than oldest first.
-
-[![Who can write? Open the narrated personal-agent replay](case_studies/personal_agent_rta/who-can-write.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)
 
 [Watch the MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)
 | [Experiment and results](case_studies/personal_agent_rta/README.md)

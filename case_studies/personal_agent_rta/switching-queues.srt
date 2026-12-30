@@ -1,0 +1,124 @@
+1
+00:00:00,000 --> 00:00:06,500
+Four workspaces. Four silent agents. You get one live check.
+Which agent would you ask first?
+
+2
+00:00:06,500 --> 00:00:14,250
+Here, forty eight personal agents share four queues.
+When routine reports stop, a finished job can still block a writer.
+
+3
+00:00:14,250 --> 00:00:21,083
+The two models agree. Check agent thirty nine.
+Its build has been running for three ticks. But it's still busy.
+
+4
+00:00:21,083 --> 00:00:28,375
+Oldest first checks agent nine instead.
+Its export finished. A fresh reply lets the next writer start.
+
+5
+00:00:28,375 --> 00:00:33,708
+Why did both models miss that?
+In training, builds were usually quicker than exports.
+
+6
+00:00:33,708 --> 00:00:41,792
+We flipped those timing patterns without changing arrivals.
+The models still expect a quick build. Age ignores the job label.
+
+7
+00:00:41,792 --> 00:00:49,667
+Oldest means the longest held reservation with someone waiting.
+It changes which queue we check, not the order inside it.
+
+8
+00:00:49,667 --> 00:00:55,583
+Across a thousand and twenty four matched runs,
+each policy spent fifteen checks during the outage.
+
+9
+00:00:55,583 --> 00:01:03,583
+The original tensor model found about eight free owners.
+Message passing found nine. Oldest first found nearly eleven.
+
+10
+00:01:03,583 --> 00:01:11,583
+That left less time with an empty workspace and someone waiting.
+A useful check doesn't always buy a whole additional job.
+
+11
+00:01:11,583 --> 00:01:18,500
+Can we tell when to switch? Both models predict free or busy.
+We score them only when an answer comes back.
+
+12
+00:01:18,500 --> 00:01:26,958
+This replay flips durations after three jobs in each queue.
+The blue model starts ahead. Its advantage fades as replies arrive.
+
+13
+00:01:26,958 --> 00:01:34,125
+At tick fifteen the error gap crosses the upper threshold.
+The next check goes to the message passing model's pick.
+
+14
+00:01:34,125 --> 00:01:41,750
+A second policy uses that same warning to check the oldest claim.
+Watch the two policies start to get different feedback.
+
+15
+00:01:41,750 --> 00:01:48,708
+Between the thresholds, keep the current choice.
+Even after a switch, only confirmation can release a claim.
+
+16
+00:01:48,708 --> 00:01:56,417
+Most switches take time. Almost nobody starts on the alternate here.
+By the last check, about eighty nine percent use it.
+
+17
+00:01:56,417 --> 00:02:03,833
+Now reverse the experiment. Restore the original speeds.
+More than three quarters still use the alternate at the end.
+
+18
+00:02:03,833 --> 00:02:11,708
+Look at completed jobs. Under ordinary timing,
+the original model beats oldest first. After reversal, it loses.
+
+19
+00:02:11,708 --> 00:02:18,375
+Give those two settings equal weight. Switching between models
+still trails the simple age rule by a little.
+
+20
+00:02:18,375 --> 00:02:25,917
+But falling back to age finishes about forty point nine jobs.
+That's the best of these five on this particular mix.
+
+21
+00:02:25,917 --> 00:02:32,917
+Here's a separate math test. We packed exact polynomial terms
+into a cube of a hundred and twenty five bins.
+
+22
+00:02:32,917 --> 00:02:39,625
+Replay the same decisions as quarter turns.
+The cube squashes when we switch. Its numbers don't change.
+
+23
+00:02:39,625 --> 00:02:47,000
+Follow the labels, and every required coefficient survives.
+Read only the old addresses, and you can miss terms.
+
+24
+00:02:47,000 --> 00:02:54,208
+We checked four levels of a supercongruence.
+The leading digit stayed three. That's a finite test, not a proof.
+
+25
+00:02:54,208 --> 00:03:02,583
+In the queues, change who gets checked. Keep the release rule fixed.
+In the cube, change where a block lives. Keep its identity.
