@@ -1,0 +1,186 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "json-iterator/go",
+      "Tip": "71ac16282d122fdd1e3a6d3e7f79b79b4cc3b50e"
+    },
+    "Commits": 812,
+    "Merges": 84,
+    "Files": 418,
+    "CommonFile": 1,
+    "Unreadable": 0,
+    "Groups": [
+      {
+        "Tips": [
+          "a1c95575921a2c263bf9dd7b62b3a475f6ea487a",
+          "aba86544001eda6881806ad6670f06f0117d1b9e",
+          "f814d6c0f1bf08084363d417a9ec914d3a91a727"
+        ],
+        "Bases": [
+          "44a7e7340d23d2e5d5d942966eb683436c027da0",
+          "44a7e7340d23d2e5d5d942966eb683436c027da0",
+          "44a7e7340d23d2e5d5d942966eb683436c027da0"
+        ]
+      }
+    ],
+    "Functions": [
+      [
+        "reflect_map.go:(*sortKeysMapEncoder).Encode"
+      ]
+    ]
+  },
+  "merges": [
+    {
+      "Tips": [
+        "a1c95575921a2c263bf9dd7b62b3a475f6ea487a",
+        "aba86544001eda6881806ad6670f06f0117d1b9e",
+        "f814d6c0f1bf08084363d417a9ec914d3a91a727"
+      ],
+      "Pairs": [
+        {
+          "Tree": "d92a5172b0bbb2b4b754290e903cf5eee5b73247"
+        },
+        {
+          "Tree": "2215d77dc670173e46e3673d7d3ff9f1d471115d"
+        },
+        {
+          "Tree": "75069c0db194d92735194d9a38b791b97031cea8"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "8db5330f307268baed60583706856b4defb8d285"
+        },
+        {
+          "Tree": "8db5330f307268baed60583706856b4defb8d285"
+        },
+        {
+          "Tree": "8db5330f307268baed60583706856b4defb8d285"
+        }
+      ]
+    }
+  ],
+  "runs": {
+    "Source": {
+      "Project": "json-iterator/go",
+      "Tip": "71ac16282d122fdd1e3a6d3e7f79b79b4cc3b50e"
+    },
+    "Go": "go1.27.5",
+    "Git": "git version 2.55.0.windows.5",
+    "OS": "windows",
+    "Arch": "amd64",
+    "Groups": [
+      {
+        "Group": 1,
+        "Cells": [
+          "a64ba57e0e91b775c3650852ca9e2eb34fc35b20 reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "706fb1d736351bb3d20b873b809106c77f13473a reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "bc151b15bc0dc91bc3af784b188dd539ac66f460 reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "d92a5172b0bbb2b4b754290e903cf5eee5b73247 reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "2215d77dc670173e46e3673d7d3ff9f1d471115d reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "75069c0db194d92735194d9a38b791b97031cea8 reflect_map.go:(*sortKeysMapEncoder).Encode",
+          "8db5330f307268baed60583706856b4defb8d285 reflect_map.go:(*sortKeysMapEncoder).Encode"
+        ]
+      }
+    ],
+    "Checks": {
+      "2215d77dc670173e46e3673d7d3ff9f1d471115d reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "2215d77dc670173e46e3673d7d3ff9f1d471115d",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "706fb1d736351bb3d20b873b809106c77f13473a reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "706fb1d736351bb3d20b873b809106c77f13473a",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "75069c0db194d92735194d9a38b791b97031cea8 reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "75069c0db194d92735194d9a38b791b97031cea8",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "8db5330f307268baed60583706856b4defb8d285 reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "8db5330f307268baed60583706856b4defb8d285",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "a64ba57e0e91b775c3650852ca9e2eb34fc35b20 reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "a64ba57e0e91b775c3650852ca9e2eb34fc35b20",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "bc151b15bc0dc91bc3af784b188dd539ac66f460 reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "bc151b15bc0dc91bc3af784b188dd539ac66f460",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      },
+      "d92a5172b0bbb2b4b754290e903cf5eee5b73247 reflect_map.go:(*sortKeysMapEncoder).Encode": {
+        "Tree": "d92a5172b0bbb2b4b754290e903cf5eee5b73247",
+        "Function": "reflect_map.go:(*sortKeysMapEncoder).Encode",
+        "Suite": {
+          "Package": "api_tests",
+          "Pattern": "^Test_marshal_indent_map$",
+          "Module": "."
+        },
+        "Status": "runtime-abort",
+        "Covered": 0,
+        "Blocks": 0
+      }
+    }
+  },
+  "body_sha256_AB_AC_BC_ABC": [
+    [
+      "62da816f754dac2bfb2291f01e37cee51cabc86664f5e5302aa83354d71390d8",
+      "3e537b492e2c0bd96530ef88c64541cc40fdc0dc10f89c773fded4f37914f204",
+      "6308403219103fa941066477d8cd6824e63b8449b9eb2ffa096f62ab16f76215",
+      "65edc9bb6dbc7aa70d40ace8a2f701ac7cee8a3f161e7299cdf1d254c78e3a96"
+    ]
+  ],
+  "tips": {
+    "a1c95575921a2c263bf9dd7b62b3a475f6ea487a": "a64ba57e0e91b775c3650852ca9e2eb34fc35b20",
+    "aba86544001eda6881806ad6670f06f0117d1b9e": "706fb1d736351bb3d20b873b809106c77f13473a",
+    "f814d6c0f1bf08084363d417a9ec914d3a91a727": "bc151b15bc0dc91bc3af784b188dd539ac66f460"
+  }
+}

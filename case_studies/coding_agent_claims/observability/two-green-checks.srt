@@ -1,94 +1,94 @@
 1
-00:00:00,000 --> 00:00:08,125
-Three coding agents combine their work. Git accepts the merge.
-Then a test fails. Did it take all three edits to break it?
+00:00:00,000 --> 00:00:06,792
+Three coding agents edit the same function.
+Would testing every pair catch a problem that needs all three?
 
 2
-00:00:08,125 --> 00:00:14,042
-Watch the scan test. It fails when we combine A and C.
-It fails with B and C, too.
+00:00:06,792 --> 00:00:14,708
+Here are three real branches of Fiber. One changes the
+attachment name. Another changes how the file path is buffered.
 
 3
-00:00:14,042 --> 00:00:21,125
-In fact, C fails on its own. A pairwise test would have
-caught this problem before the third edit reached the queue.
+00:00:14,708 --> 00:00:21,917
+The third adjusts a cache validator for compressed files.
+They all touch the same method, but not the same lines.
 
 4
-00:00:21,125 --> 00:00:28,417
-Last time we tested twelve groups. This time we tested
-all three hundred and thirty-nine, without planting a bug.
+00:00:21,917 --> 00:00:28,458
+We screened eleven public Go histories. Three hundred
+and sixty-nine groups touched a common source file.
 
 5
-00:00:28,417 --> 00:00:36,375
-Four public Go projects supplied real commits.
-We chose the combinations. These are not recorded agent sessions.
+00:00:28,458 --> 00:00:36,292
+Only seventeen passed our stricter check. Each branch had
+to change the same function body relative to both partners.
 
 6
-00:00:36,375 --> 00:00:43,542
-Three Go routines replayed each group. Each worker picked
-a different last arrival and merged it into the waiting pair.
+00:00:36,292 --> 00:00:42,333
+We treated the commits as queued proposals. Three goroutines
+each picked a different last arrival.
 
 7
-00:00:43,542 --> 00:00:51,042
-All three orders produced identical files within every group.
-So we only had to test one final tree per group.
+00:00:42,333 --> 00:00:50,125
+For every group, all three orders merged cleanly and agreed
+on the final tree. Now, does that tree pass its tests?
 
 8
-00:00:51,042 --> 00:00:59,000
-We ran the project's own root package tests.
-The same tree can occur in several groups, so we reused exact matches.
+00:00:50,125 --> 00:00:57,083
+First, leave out one branch at a time. In every group,
+dropping any branch changed the merged function itself.
 
 9
-00:00:59,000 --> 00:01:05,958
-Here is one mark per group. A hundred and seventeen
-combined packages failed. At first that sounds alarming.
+00:00:57,083 --> 00:01:03,625
+Start with the three branches. These are real test runs,
+not predictions from the history of the project.
 
 10
-00:01:05,958 --> 00:01:11,208
-Now highlight the groups with three passing pairs.
-None of those final packages failed.
+00:01:03,625 --> 00:01:09,917
+Each pair passed. Notice the counts differ, because
+the branches bring their own tests along with the code.
 
 11
-00:01:11,208 --> 00:01:18,500
-Requiring the individual commits to pass as well leaves
-two hundred and twelve groups. Again, no new failures.
+00:01:09,917 --> 00:01:16,708
+The queue check ran the proposed three-way merge.
+All twenty-four tests passed. Nothing new to block here.
 
 12
-00:01:18,500 --> 00:01:24,000
-Where did the other nine go? In the flag library,
-nine groups reused one failing tree.
+00:01:16,708 --> 00:01:24,375
+But did those tests exercise the function that changed?
+In Fiber they reached forty-six of fifty-two instrumented blocks.
 
 13
-00:01:24,000 --> 00:01:31,125
-Every pair passed, and so did the full merge.
-A failure on one branch does not always survive integration.
+00:01:24,375 --> 00:01:31,208
+Now look at an older server constructor. The selected tests
+passed, yet never entered the edited function.
 
 14
-00:01:31,125 --> 00:01:38,542
-One library deserves a closer look. All the Cobra groups
-failed before the last merge. Were we testing the test runner?
+00:01:31,208 --> 00:01:38,458
+Same green check. Very different evidence.
+Coverage shows what ran, not whether every behavior was correct.
 
 15
-00:01:38,542 --> 00:01:46,292
-Some old commands can read test flags as user input.
-Launching the same suites without arguments cleared twenty groups.
+00:01:38,458 --> 00:01:46,083
+Here is every group, including the ones we couldn't evaluate.
+A missing dependency or a runtime abort is not a pass.
 
 16
-00:01:46,292 --> 00:01:54,167
-For the older groups we also tried a flag library from April
-of the same year. All one hundred and five groups now passed.
+00:01:46,083 --> 00:01:52,292
+The two amber groups passed every test we ran.
+But the tests never called the shared constructor.
 
 17
-00:01:54,167 --> 00:02:01,417
-That took us from two hundred and twenty-one to three hundred
-and twenty-six groups with passing pairs. None broke at three.
+00:01:52,292 --> 00:01:59,875
+Nine groups passed throughout. Only seven reached the edited
+function in every run. We found no new three-way failure.
 
 18
-00:02:01,417 --> 00:02:07,292
-That does not prove pairwise tests are enough.
-Groups share commits, and the tests can miss bugs.
+00:01:59,875 --> 00:02:07,583
+For a live queue, check the proposed tree against the current
+revision. When coverage is missing, request a targeted test.
 
 19
-00:02:07,292 --> 00:02:15,458
-For a live queue, test the exact tree you intend to publish.
-If the base moves, rebuild the candidate and check again.
+00:02:07,583 --> 00:02:16,833
+These are recombinations of public commits, not recorded agent
+sessions. This experiment cannot establish that pairs are enough.

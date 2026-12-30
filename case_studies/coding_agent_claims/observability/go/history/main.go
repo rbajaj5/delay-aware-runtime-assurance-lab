@@ -9,6 +9,11 @@ import (
 )
 
 func main() {
+	only := flag.String("only", "", "comma-separated one-based group IDs for a bounded -same-tests run")
+	retry := flag.String("retry", "", "retry only the process timeouts from a previous checks.json")
+	suites := flag.String("same-tests", "", "execute or prepare same-function test suites")
+	fetch := flag.Bool("deps", false, "only prefetch module dependencies for -same-tests; never execute tests")
+	overlap := flag.String("overlap", "", "screen a pinned large history for triples changing the same body")
 	full := flag.String("full", "", "test every frozen triple of one project by short name")
 	plain := flag.Bool("plain", false, "cobra sensitivity run: compile tests, then launch without arguments")
 	era := flag.Bool("era", false, "in -plain, use an April pflag revision for spring cobra triples")
@@ -23,6 +28,15 @@ func main() {
 	late := flag.String("late", "", "runs.json for the delayed publication stress test")
 	out := flag.String("out", "", "new output folder")
 	flag.Parse()
+	if *only != "" && (*suites == "" || *fetch || *retry != "") {
+		panic("use -only with -same-tests alone")
+	}
+	if *retry != "" && (*suites == "" || *fetch) {
+		panic("use -retry with -same-tests only")
+	}
+	if *fetch && *suites == "" {
+		panic("use -deps with -same-tests")
+	}
 	if *plain && *full != "cobra" || *era && !*plain {
 		panic("use -plain only with -full cobra")
 	}
@@ -38,6 +52,20 @@ func main() {
 	root, err := os.MkdirTemp("", "replay-")
 	must(err)
 	defer os.RemoveAll(root)
+	if *suites != "" || *overlap != "" {
+		if *full != "" || *control || *triads || *extend || *legacy || *replay || *late != "" || *auditInput != "" {
+			panic("use -overlap alone")
+		}
+		if *suites != "" {
+			if *overlap != "" || *workers < 1 || *workers > 8 {
+				panic("choose one mode and 1 to 8 workers")
+			}
+			runSame(root, dir, *out, *suites, *workers, *fetch, *retry, *only)
+		} else {
+			screenOverlap(root, dir, *out, *overlap)
+		}
+		return
+	}
 	if *full != "" {
 		if *control || *triads || *extend || *legacy || *replay || *late != "" || *auditInput != "" || *workers < 1 || *workers > 16 {
 			panic("use -full alone with 1 to 16 workers")

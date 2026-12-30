@@ -1,0 +1,578 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "gofiber/fiber",
+      "Tip": "3823fc369894280029eba5a4979330610688b50a"
+    },
+    "Commits": 10388,
+    "Merges": 1625,
+    "Files": 618,
+    "CommonFile": 56,
+    "Unreadable": 0,
+    "Groups": [
+      {
+        "Tips": [
+          "35152e61279a5eefcffefcb66ca00a664ef6cf0b",
+          "c7e3642cf26515316bb34760918d9b1b0ba7f381",
+          "b8455c44623cd07553e598aee3ed69bcaac8170a"
+        ],
+        "Bases": [
+          "b0df419faa7ce49a0efb9168efba988accda7ffa",
+          "b0df419faa7ce49a0efb9168efba988accda7ffa",
+          "81178209eb032e2874723c31747afeb08c3a1afc"
+        ]
+      },
+      {
+        "Tips": [
+          "35152e61279a5eefcffefcb66ca00a664ef6cf0b",
+          "8ac5a77c1cbf8cd6f6b5a9384a4f17b5d3890abe",
+          "b8455c44623cd07553e598aee3ed69bcaac8170a"
+        ],
+        "Bases": [
+          "b0df419faa7ce49a0efb9168efba988accda7ffa",
+          "b0df419faa7ce49a0efb9168efba988accda7ffa",
+          "81178209eb032e2874723c31747afeb08c3a1afc"
+        ]
+      }
+    ],
+    "Functions": [
+      [
+        "res.go:(*DefaultRes).SendFile"
+      ],
+      [
+        "res.go:(*DefaultRes).SendFile"
+      ]
+    ]
+  },
+  "merges": [
+    {
+      "Tips": [
+        "35152e61279a5eefcffefcb66ca00a664ef6cf0b",
+        "c7e3642cf26515316bb34760918d9b1b0ba7f381",
+        "b8455c44623cd07553e598aee3ed69bcaac8170a"
+      ],
+      "Pairs": [
+        {
+          "Tree": "1ece2b72bbf140d9daba8324fca3ba328cab8581"
+        },
+        {
+          "Tree": "f3966e89e21d11924367e4772941dffd7ab31d6c"
+        },
+        {
+          "Tree": "dc34dcaf695476d792b8f3d2c45ff27203a872f0"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "eae07e04abb7a513d6ae24f4377d5877f10aee0e"
+        },
+        {
+          "Tree": "eae07e04abb7a513d6ae24f4377d5877f10aee0e"
+        },
+        {
+          "Tree": "eae07e04abb7a513d6ae24f4377d5877f10aee0e"
+        }
+      ]
+    },
+    {
+      "Tips": [
+        "35152e61279a5eefcffefcb66ca00a664ef6cf0b",
+        "8ac5a77c1cbf8cd6f6b5a9384a4f17b5d3890abe",
+        "b8455c44623cd07553e598aee3ed69bcaac8170a"
+      ],
+      "Pairs": [
+        {
+          "Tree": "f378524af7a9fe1b4f5ee78fa9a77b4e3417a176"
+        },
+        {
+          "Tree": "f3966e89e21d11924367e4772941dffd7ab31d6c"
+        },
+        {
+          "Tree": "f88223ed817f7efe9017b06407bdc9a8ebc8ccd9"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "84d20a8196985392f9fe06e0e0409ce493fa8346"
+        },
+        {
+          "Tree": "84d20a8196985392f9fe06e0e0409ce493fa8346"
+        },
+        {
+          "Tree": "84d20a8196985392f9fe06e0e0409ce493fa8346"
+        }
+      ]
+    }
+  ],
+  "runs": {
+    "Source": {
+      "Project": "gofiber/fiber",
+      "Tip": "3823fc369894280029eba5a4979330610688b50a"
+    },
+    "Go": "go1.27.5",
+    "Git": "git version 2.55.0.windows.5",
+    "OS": "windows",
+    "Arch": "amd64",
+    "Groups": [
+      {
+        "Group": 1,
+        "Cells": [
+          "50c39d1e9fcf48249c81575bbb5c94daa7311c85 res.go:(*DefaultRes).SendFile",
+          "b8e63d35ff1c8daa3cd0dd508e253d8cffada6dc res.go:(*DefaultRes).SendFile",
+          "6278b4edbfbf8c02bdee4f72858d1e9777d2ec18 res.go:(*DefaultRes).SendFile",
+          "1ece2b72bbf140d9daba8324fca3ba328cab8581 res.go:(*DefaultRes).SendFile",
+          "f3966e89e21d11924367e4772941dffd7ab31d6c res.go:(*DefaultRes).SendFile",
+          "dc34dcaf695476d792b8f3d2c45ff27203a872f0 res.go:(*DefaultRes).SendFile",
+          "eae07e04abb7a513d6ae24f4377d5877f10aee0e res.go:(*DefaultRes).SendFile"
+        ]
+      },
+      {
+        "Group": 2,
+        "Cells": [
+          "50c39d1e9fcf48249c81575bbb5c94daa7311c85 res.go:(*DefaultRes).SendFile",
+          "ed10ac8be9fa0af78c742eebbbd5567a7875154b res.go:(*DefaultRes).SendFile",
+          "6278b4edbfbf8c02bdee4f72858d1e9777d2ec18 res.go:(*DefaultRes).SendFile",
+          "f378524af7a9fe1b4f5ee78fa9a77b4e3417a176 res.go:(*DefaultRes).SendFile",
+          "f3966e89e21d11924367e4772941dffd7ab31d6c res.go:(*DefaultRes).SendFile",
+          "f88223ed817f7efe9017b06407bdc9a8ebc8ccd9 res.go:(*DefaultRes).SendFile",
+          "84d20a8196985392f9fe06e0e0409ce493fa8346 res.go:(*DefaultRes).SendFile"
+        ]
+      }
+    ],
+    "Checks": {
+      "1ece2b72bbf140d9daba8324fca3ba328cab8581 res.go:(*DefaultRes).SendFile": {
+        "Tree": "1ece2b72bbf140d9daba8324fca3ba328cab8581",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "50c39d1e9fcf48249c81575bbb5c94daa7311c85 res.go:(*DefaultRes).SendFile": {
+        "Tree": "50c39d1e9fcf48249c81575bbb5c94daa7311c85",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "6278b4edbfbf8c02bdee4f72858d1e9777d2ec18 res.go:(*DefaultRes).SendFile": {
+        "Tree": "6278b4edbfbf8c02bdee4f72858d1e9777d2ec18",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 43,
+        "Blocks": 49
+      },
+      "84d20a8196985392f9fe06e0e0409ce493fa8346 res.go:(*DefaultRes).SendFile": {
+        "Tree": "84d20a8196985392f9fe06e0e0409ce493fa8346",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "b8e63d35ff1c8daa3cd0dd508e253d8cffada6dc res.go:(*DefaultRes).SendFile": {
+        "Tree": "b8e63d35ff1c8daa3cd0dd508e253d8cffada6dc",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 43,
+        "Blocks": 49
+      },
+      "dc34dcaf695476d792b8f3d2c45ff27203a872f0 res.go:(*DefaultRes).SendFile": {
+        "Tree": "dc34dcaf695476d792b8f3d2c45ff27203a872f0",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 43,
+        "Blocks": 49
+      },
+      "eae07e04abb7a513d6ae24f4377d5877f10aee0e res.go:(*DefaultRes).SendFile": {
+        "Tree": "eae07e04abb7a513d6ae24f4377d5877f10aee0e",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "ed10ac8be9fa0af78c742eebbbd5567a7875154b res.go:(*DefaultRes).SendFile": {
+        "Tree": "ed10ac8be9fa0af78c742eebbbd5567a7875154b",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 43,
+        "Blocks": 49
+      },
+      "f378524af7a9fe1b4f5ee78fa9a77b4e3417a176 res.go:(*DefaultRes).SendFile": {
+        "Tree": "f378524af7a9fe1b4f5ee78fa9a77b4e3417a176",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "f3966e89e21d11924367e4772941dffd7ab31d6c res.go:(*DefaultRes).SendFile": {
+        "Tree": "f3966e89e21d11924367e4772941dffd7ab31d6c",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 46,
+        "Blocks": 52
+      },
+      "f88223ed817f7efe9017b06407bdc9a8ebc8ccd9 res.go:(*DefaultRes).SendFile": {
+        "Tree": "f88223ed817f7efe9017b06407bdc9a8ebc8ccd9",
+        "Function": "res.go:(*DefaultRes).SendFile",
+        "Suite": {
+          "Package": ".",
+          "Pattern": "^Test_Ctx_SendFile",
+          "Module": "."
+        },
+        "Status": "pass",
+        "Passed": [
+          "Test_Ctx_SendFile",
+          "Test_Ctx_SendFile_404",
+          "Test_Ctx_SendFile_Compress_CheckCompressed",
+          "Test_Ctx_SendFile_CompressedByMiddleware",
+          "Test_Ctx_SendFile_CompressedValidators",
+          "Test_Ctx_SendFile_ContentType",
+          "Test_Ctx_SendFile_ControlByteIsNotFound",
+          "Test_Ctx_SendFile_DecodedParamWithRoot",
+          "Test_Ctx_SendFile_DirectoryIsNotFound",
+          "Test_Ctx_SendFile_EmbedFS",
+          "Test_Ctx_SendFile_EncodedSeparatorStaysInDirectory",
+          "Test_Ctx_SendFile_ErrorKeepsHeaders",
+          "Test_Ctx_SendFile_FSNameIsAPath",
+          "Test_Ctx_SendFile_FirstRequestsShareHandler",
+          "Test_Ctx_SendFile_FreshConfigPerCallDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_FunctionFSDoesNotGrowHandlerCache",
+          "Test_Ctx_SendFile_Immutable",
+          "Test_Ctx_SendFile_KeepsAcceptEncoding",
+          "Test_Ctx_SendFile_KeepsQueryArgsChange",
+          "Test_Ctx_SendFile_Multiple",
+          "Test_Ctx_SendFile_NameIsLiteral",
+          "Test_Ctx_SendFile_RestoreOriginalURL",
+          "Test_Ctx_SendFile_StructAroundUncomparableFS",
+          "Test_Ctx_SendFile_UncomparableFS"
+        ],
+        "Covered": 43,
+        "Blocks": 49
+      }
+    }
+  },
+  "body_sha256_AB_AC_BC_ABC": [
+    [
+      "1fb204d8b8043e99a4ac370e8dd1d55fdd260e6ac04e19c85cbb6e53e02b5e8a",
+      "50f643b036a52ee5f35831af54b4e6c5bb4a8378e1bddeee43643663be637d07",
+      "e0aab1ddcdb15c971f59f78c693a0b448ec125bb94275c555c29264aa1fde183",
+      "75bc5e94ab9bee1653ceb2940bea8a6eadb0ebef5effbdb151cd54f710f796e1"
+    ],
+    [
+      "1fb204d8b8043e99a4ac370e8dd1d55fdd260e6ac04e19c85cbb6e53e02b5e8a",
+      "50f643b036a52ee5f35831af54b4e6c5bb4a8378e1bddeee43643663be637d07",
+      "e0aab1ddcdb15c971f59f78c693a0b448ec125bb94275c555c29264aa1fde183",
+      "75bc5e94ab9bee1653ceb2940bea8a6eadb0ebef5effbdb151cd54f710f796e1"
+    ]
+  ],
+  "tips": {
+    "35152e61279a5eefcffefcb66ca00a664ef6cf0b": "50c39d1e9fcf48249c81575bbb5c94daa7311c85",
+    "c7e3642cf26515316bb34760918d9b1b0ba7f381": "b8e63d35ff1c8daa3cd0dd508e253d8cffada6dc",
+    "b8455c44623cd07553e598aee3ed69bcaac8170a": "6278b4edbfbf8c02bdee4f72858d1e9777d2ec18",
+    "8ac5a77c1cbf8cd6f6b5a9384a4f17b5d3890abe": "ed10ac8be9fa0af78c742eebbbd5567a7875154b"
+  }
+}

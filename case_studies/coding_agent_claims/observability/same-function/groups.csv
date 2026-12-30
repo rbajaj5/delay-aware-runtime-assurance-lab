@@ -1,0 +1,18 @@
+project,group,function,A,B,C,AB,AC,BC,ABC,result,pairs_pass,all_hit,common_passes,changes_joint_body,joint_body_sha256
+etcd-io/etcd,1,etcdmain/config.go:newConfig,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,incomplete,False,False,0,ABC,38b038b1edfb3ca445a0855d1d7ec2a2000d5941aa122a1a158feab90e667cb2
+etcd-io/etcd,2,etcdmain/config.go:NewConfig,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,incomplete,False,False,0,ABC,abde919c89684fbefd5605b6c7e5093bd5cb938b2323c50295965872f81350d6
+etcd-io/etcd,3,etcdserver/server.go:NewServer,pass,pass,pass,pass,pass,pass,pass,all pass,True,False,4,ABC,bf091a16452dbc43f3468818a76080c6e25d1bd22f4d1fe3726972e0b3ff7165
+etcd-io/etcd,4,server/etcdserver/server.go:NewServer,pass,pass,pass,pass,pass,pass,pass,all pass,True,False,4,ABC,6fa5263a98d109c27f770e401e6fba479ae2ae1e05ccd8af96424af294dbc652
+etcd-io/etcd,5,server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,2,ABC,0a6f24d04a5be55062a8bb7e9827bd6de5ce9f111af343a1962e3e41102667a6
+gofiber/fiber,1,res.go:(*DefaultRes).SendFile,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,23,ABC,75bc5e94ab9bee1653ceb2940bea8a6eadb0ebef5effbdb151cd54f710f796e1
+gofiber/fiber,2,res.go:(*DefaultRes).SendFile,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,23,ABC,75bc5e94ab9bee1653ceb2940bea8a6eadb0ebef5effbdb151cd54f710f796e1
+json-iterator/go,1,reflect_map.go:(*sortKeysMapEncoder).Encode,runtime-abort,runtime-abort,runtime-abort,runtime-abort,runtime-abort,runtime-abort,runtime-abort,incomplete,False,False,0,ABC,65edc9bb6dbc7aa70d40ace8a2f701ac7cee8a3f161e7299cdf1d254c78e3a96
+prometheus/prometheus,1,cmd/prometheus/main.go:(*flagConfig).setFeatureListOptions,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,5,ABC,3ddb30fb529a663c25af228e3f30ecad30e0a9f970179e1a8e8055ea33c2bb20
+prometheus/prometheus,2,cmd/prometheus/main.go:(*flagConfig).setFeatureListOptions,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,5,ABC,fd6f9a3fac7d3312e22651f94e7c651a44f5c97d04964d970cd611b1815b0723
+prometheus/prometheus,3,cmd/prometheus/main.go:main,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,incomplete,False,False,0,ABC,19a43e295d3a23ffae4ee9889a80c4f0dfb3662157d63303c6d1d30665dcff91
+prometheus/prometheus,4,cmd/prometheus/main.go:main,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,incomplete,False,False,0,ABC,73aaf29fe772d75c953bbb50f3bedae2c989c0886f3eb8ffff3fa20abe1855ee
+prometheus/prometheus,5,cmd/prometheus/main.go:main,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,incomplete,False,False,0,ABC,d591b24db26f0a5c5651b15d96fd0605f67629e3909355209297a6e3601e8e88
+prometheus/prometheus,6,cmd/prometheus/main.go:main,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,incomplete,False,False,0,ABC,e8adc4888a6cfbe5fd2cab31a748f325acdff80519451fee013b5d68dc4098d0
+prometheus/prometheus,7,cmd/prometheus/main.go:main,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,not-measured,incomplete,False,False,0,ABC,c559798456009acd50fbc57b44b17d57df641ec0ea68453e5bc09c75de2b3a71
+prometheus/prometheus,8,scrape/scrape.go:(*scrapePool).restartLoops,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,2,ABC,75b7be022c64e7cd1c98f6c367a090534f68a21e2bf4a6bc15cbc1ba047206f0
+prometheus/prometheus,9,tsdb/querier.go:(*blockBaseSeriesSet).Next,pass,pass,pass,pass,pass,pass,pass,all pass,True,True,1,ABC,7240fe2421980aeb2ee505d6a9a49c7ff44d3716c81eae26db87372b44c84d67

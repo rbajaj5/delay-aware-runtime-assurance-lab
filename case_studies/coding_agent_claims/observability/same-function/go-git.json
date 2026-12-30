@@ -1,0 +1,17 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "go-git/go-git",
+      "Tip": "fbc7276a924ced83560e1fbfea964c282b87372e"
+    },
+    "Commits": 4310,
+    "Merges": 1173,
+    "Files": 539,
+    "CommonFile": 16,
+    "Unreadable": 0,
+    "Groups": null,
+    "Functions": null
+  },
+  "merges": [],
+  "runs": null
+}

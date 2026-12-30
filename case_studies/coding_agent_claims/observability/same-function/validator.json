@@ -1,0 +1,17 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "go-playground/validator",
+      "Tip": "ac401e613143ada3023fab90a2d777d603501da4"
+    },
+    "Commits": 1254,
+    "Merges": 174,
+    "Files": 34,
+    "CommonFile": 10,
+    "Unreadable": 0,
+    "Groups": null,
+    "Functions": null
+  },
+  "merges": [],
+  "runs": null
+}

@@ -1,0 +1,17 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "stretchr/testify",
+      "Tip": "87a7b9d57689f6579db2da795ab8deeab29cb724"
+    },
+    "Commits": 1313,
+    "Merges": 282,
+    "Files": 59,
+    "CommonFile": 82,
+    "Unreadable": 0,
+    "Groups": null,
+    "Functions": null
+  },
+  "merges": [],
+  "runs": null
+}

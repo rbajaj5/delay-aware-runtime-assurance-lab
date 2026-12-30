@@ -1,0 +1,908 @@
+{
+  "screen": {
+    "Source": {
+      "Project": "etcd-io/etcd",
+      "Tip": "ebc79446e22b1771bc940bc5833cb7f5ecf01383"
+    },
+    "Commits": 25560,
+    "Merges": 9339,
+    "Files": 3231,
+    "CommonFile": 74,
+    "Unreadable": 0,
+    "Groups": [
+      {
+        "Tips": [
+          "5f7ce4f7e1e1306d27ba150817b652b0ae8756de",
+          "0e1993f13130315d6f8a8df9d8f690fb979e523f",
+          "4b3d4000af64b8ed6b3220203b984f1e755eb7a7"
+        ],
+        "Bases": [
+          "554298d429a17d69e7da3eb0c6adefcd1d6429cc",
+          "554298d429a17d69e7da3eb0c6adefcd1d6429cc",
+          "554298d429a17d69e7da3eb0c6adefcd1d6429cc"
+        ]
+      },
+      {
+        "Tips": [
+          "7ba352d9ca7aef662ef5c766c5e86327493f1160",
+          "d1ee12566bdf007109456bd6405b72243edc0d34",
+          "67c2384bdf2314705286b089b940d772e4b9fb2e"
+        ],
+        "Bases": [
+          "533e728b64ac519f33b40bd693a9145534f8c01e",
+          "533e728b64ac519f33b40bd693a9145534f8c01e",
+          "7879429a941ae5b57d6b8bc2bacffeae3ec73bc3"
+        ]
+      },
+      {
+        "Tips": [
+          "cf7690cb5150daaf1aa202f8ef553e4eba80c03d",
+          "836ccabad27da5634074cb8feb78ac6eb4a3bbfc",
+          "2593914973b6081355d6c6c8765c0548b03cffdb"
+        ],
+        "Bases": [
+          "e4c0f5c1a8861eb5e3a7405c5af46e65d29400fb",
+          "e4c0f5c1a8861eb5e3a7405c5af46e65d29400fb",
+          "e4c0f5c1a8861eb5e3a7405c5af46e65d29400fb"
+        ]
+      },
+      {
+        "Tips": [
+          "d69e46ea47cb59d1076bc349c5cd4df9a27e44d3",
+          "28a490b09ca508335da6f3c89379522faaf26231",
+          "08ea9cb756245ff35c2cfb73a4dfb65cb85c03b4"
+        ],
+        "Bases": [
+          "bad0b4d5131629f0d7fe3d572cb7953548f54afd",
+          "bad0b4d5131629f0d7fe3d572cb7953548f54afd",
+          "bad0b4d5131629f0d7fe3d572cb7953548f54afd"
+        ]
+      },
+      {
+        "Tips": [
+          "7fb484cd8aee0eef3a6c2b5118d36c05f619c207",
+          "03839c99c74ca2a56b749226ba65a23ec40bb2c9",
+          "818dec3f2f264303714b7e9ce2171812a2e897ae"
+        ],
+        "Bases": [
+          "68e712276bb8a8f35f7f077add143b28422e8d66",
+          "68e712276bb8a8f35f7f077add143b28422e8d66",
+          "5122d43d879803e2d3fc150cc8754870aec55b7e"
+        ]
+      }
+    ],
+    "Functions": [
+      [
+        "etcdmain/config.go:newConfig"
+      ],
+      [
+        "etcdmain/config.go:NewConfig"
+      ],
+      [
+        "etcdserver/server.go:NewServer"
+      ],
+      [
+        "server/etcdserver/server.go:NewServer"
+      ],
+      [
+        "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction"
+      ]
+    ]
+  },
+  "merges": [
+    {
+      "Tips": [
+        "5f7ce4f7e1e1306d27ba150817b652b0ae8756de",
+        "0e1993f13130315d6f8a8df9d8f690fb979e523f",
+        "4b3d4000af64b8ed6b3220203b984f1e755eb7a7"
+      ],
+      "Pairs": [
+        {
+          "Tree": "ad5ddf1e364cfde26f7363590f7fe6a4d506f5b0"
+        },
+        {
+          "Tree": "26534080900b06e5099ed870e08428c692715e42"
+        },
+        {
+          "Tree": "db8b1be1090e67f140c677d32f13b23589a7e745"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "50a7d25b3aea714714363411b712582a3072209a"
+        },
+        {
+          "Tree": "50a7d25b3aea714714363411b712582a3072209a"
+        },
+        {
+          "Tree": "50a7d25b3aea714714363411b712582a3072209a"
+        }
+      ]
+    },
+    {
+      "Tips": [
+        "7ba352d9ca7aef662ef5c766c5e86327493f1160",
+        "d1ee12566bdf007109456bd6405b72243edc0d34",
+        "67c2384bdf2314705286b089b940d772e4b9fb2e"
+      ],
+      "Pairs": [
+        {
+          "Tree": "af5c5379abb6685742690307a6a0698058786215"
+        },
+        {
+          "Tree": "0e6c95e95222db448627bd7953a752de6bc6e9ee"
+        },
+        {
+          "Tree": "5b3f8479feab2091f6a43ce02316412547c8f398"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "58d5c04403b47011e879e23bd416effbdcc0d15d"
+        },
+        {
+          "Tree": "58d5c04403b47011e879e23bd416effbdcc0d15d"
+        },
+        {
+          "Tree": "58d5c04403b47011e879e23bd416effbdcc0d15d"
+        }
+      ]
+    },
+    {
+      "Tips": [
+        "cf7690cb5150daaf1aa202f8ef553e4eba80c03d",
+        "836ccabad27da5634074cb8feb78ac6eb4a3bbfc",
+        "2593914973b6081355d6c6c8765c0548b03cffdb"
+      ],
+      "Pairs": [
+        {
+          "Tree": "04ff90b068cdb0702d36eed9be2c6531b398caa1"
+        },
+        {
+          "Tree": "815f03e03d3e46e8f4796fbdb7522dfb0969d58c"
+        },
+        {
+          "Tree": "c45853d65ebce000432a756b4ce22dc0749f3ff6"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499"
+        },
+        {
+          "Tree": "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499"
+        },
+        {
+          "Tree": "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499"
+        }
+      ]
+    },
+    {
+      "Tips": [
+        "d69e46ea47cb59d1076bc349c5cd4df9a27e44d3",
+        "28a490b09ca508335da6f3c89379522faaf26231",
+        "08ea9cb756245ff35c2cfb73a4dfb65cb85c03b4"
+      ],
+      "Pairs": [
+        {
+          "Tree": "8f2c574799a9df24a76f737a963b88bc4507e142"
+        },
+        {
+          "Tree": "d33d3dfd10ed50b94854ca3e383e3d7844037546"
+        },
+        {
+          "Tree": "87fefe2ab7684a4c60d3fdbcc1aca08ab3e40da4"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "f060d2b2115cd7c66604afab5fa7f1a1b51d1967"
+        },
+        {
+          "Tree": "f060d2b2115cd7c66604afab5fa7f1a1b51d1967"
+        },
+        {
+          "Tree": "f060d2b2115cd7c66604afab5fa7f1a1b51d1967"
+        }
+      ]
+    },
+    {
+      "Tips": [
+        "7fb484cd8aee0eef3a6c2b5118d36c05f619c207",
+        "03839c99c74ca2a56b749226ba65a23ec40bb2c9",
+        "818dec3f2f264303714b7e9ce2171812a2e897ae"
+      ],
+      "Pairs": [
+        {
+          "Tree": "6e001b57492e233cfe4b80769ffd6ef0bd9ff12d"
+        },
+        {
+          "Tree": "a0c96f900d77274591e84fe3b2a05d08259b6d13"
+        },
+        {
+          "Tree": "f94cfac0f2fe7df9a26a469946c2d3f1678a41ff"
+        }
+      ],
+      "Joint": [
+        {
+          "Tree": "704ef99c635355d8450aabba21e5325300c94da8"
+        },
+        {
+          "Tree": "704ef99c635355d8450aabba21e5325300c94da8"
+        },
+        {
+          "Tree": "704ef99c635355d8450aabba21e5325300c94da8"
+        }
+      ]
+    }
+  ],
+  "runs": {
+    "Source": {
+      "Project": "etcd-io/etcd",
+      "Tip": "ebc79446e22b1771bc940bc5833cb7f5ecf01383"
+    },
+    "Go": "go1.27.5",
+    "Git": "git version 2.55.0.windows.5",
+    "OS": "windows",
+    "Arch": "amd64",
+    "Groups": [
+      {
+        "Group": 1,
+        "Cells": [
+          "a59ae803acd0957c1b3a40277279e7e63427a8b6 etcdmain/config.go:newConfig",
+          "b0e8df61135ec9360faad582e24bab892f83d27f etcdmain/config.go:newConfig",
+          "3efa5cbe2604b3391c1afadb3660ef907630e23b etcdmain/config.go:newConfig",
+          "ad5ddf1e364cfde26f7363590f7fe6a4d506f5b0 etcdmain/config.go:newConfig",
+          "26534080900b06e5099ed870e08428c692715e42 etcdmain/config.go:newConfig",
+          "db8b1be1090e67f140c677d32f13b23589a7e745 etcdmain/config.go:newConfig",
+          "50a7d25b3aea714714363411b712582a3072209a etcdmain/config.go:newConfig"
+        ]
+      },
+      {
+        "Group": 2,
+        "Cells": [
+          "a27b46cbf5ebcc6200b3a4cdcd0c132f722e4226 etcdmain/config.go:NewConfig",
+          "1e33580e2220cea33c1c5b9a7de858f4d4935019 etcdmain/config.go:NewConfig",
+          "5440a178d7578f283816dec2acd11016f971da91 etcdmain/config.go:NewConfig",
+          "af5c5379abb6685742690307a6a0698058786215 etcdmain/config.go:NewConfig",
+          "0e6c95e95222db448627bd7953a752de6bc6e9ee etcdmain/config.go:NewConfig",
+          "5b3f8479feab2091f6a43ce02316412547c8f398 etcdmain/config.go:NewConfig",
+          "58d5c04403b47011e879e23bd416effbdcc0d15d etcdmain/config.go:NewConfig"
+        ]
+      },
+      {
+        "Group": 3,
+        "Cells": [
+          "2afb9c525197d3fd26b351b959b57e6eb733e1c9 etcdserver/server.go:NewServer",
+          "b7d82f7ebb568f698d68d41ec2dd1a001815b810 etcdserver/server.go:NewServer",
+          "b03e7ec8084d76ac564aad94fee22dfc194b2830 etcdserver/server.go:NewServer",
+          "04ff90b068cdb0702d36eed9be2c6531b398caa1 etcdserver/server.go:NewServer",
+          "815f03e03d3e46e8f4796fbdb7522dfb0969d58c etcdserver/server.go:NewServer",
+          "c45853d65ebce000432a756b4ce22dc0749f3ff6 etcdserver/server.go:NewServer",
+          "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499 etcdserver/server.go:NewServer"
+        ]
+      },
+      {
+        "Group": 4,
+        "Cells": [
+          "2a1bee9f60a8f8d6d96d6f30b2a96d689750c0ce server/etcdserver/server.go:NewServer",
+          "0265e555f71c59bdb54b93dc6eca237a476d2d42 server/etcdserver/server.go:NewServer",
+          "b359852b713f5910c9700cbc70e8e24e7c5f4155 server/etcdserver/server.go:NewServer",
+          "8f2c574799a9df24a76f737a963b88bc4507e142 server/etcdserver/server.go:NewServer",
+          "d33d3dfd10ed50b94854ca3e383e3d7844037546 server/etcdserver/server.go:NewServer",
+          "87fefe2ab7684a4c60d3fdbcc1aca08ab3e40da4 server/etcdserver/server.go:NewServer",
+          "f060d2b2115cd7c66604afab5fa7f1a1b51d1967 server/etcdserver/server.go:NewServer"
+        ]
+      },
+      {
+        "Group": 5,
+        "Cells": [
+          "0ad4dbd54fcf067ba7ac647cb8cc3d85df6cd94b server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "49e89a033843ec4c1eca4a85d9e50f0a7cd04baa server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "19c51933b15f9e7c7260f9c3c9060aa62ae6103d server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "6e001b57492e233cfe4b80769ffd6ef0bd9ff12d server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "a0c96f900d77274591e84fe3b2a05d08259b6d13 server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "f94cfac0f2fe7df9a26a469946c2d3f1678a41ff server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+          "704ef99c635355d8450aabba21e5325300c94da8 server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction"
+        ]
+      }
+    ],
+    "Checks": {
+      "0265e555f71c59bdb54b93dc6eca237a476d2d42 server/etcdserver/server.go:NewServer": {
+        "Tree": "0265e555f71c59bdb54b93dc6eca237a476d2d42",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 116
+      },
+      "04ff90b068cdb0702d36eed9be2c6531b398caa1 etcdserver/server.go:NewServer": {
+        "Tree": "04ff90b068cdb0702d36eed9be2c6531b398caa1",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 44
+      },
+      "0ad4dbd54fcf067ba7ac647cb8cc3d85df6cd94b server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "0ad4dbd54fcf067ba7ac647cb8cc3d85df6cd94b",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 18,
+        "Blocks": 24
+      },
+      "0e6c95e95222db448627bd7953a752de6bc6e9ee etcdmain/config.go:NewConfig": {
+        "Tree": "0e6c95e95222db448627bd7953a752de6bc6e9ee",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "19c51933b15f9e7c7260f9c3c9060aa62ae6103d server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "19c51933b15f9e7c7260f9c3c9060aa62ae6103d",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 18,
+        "Blocks": 24
+      },
+      "1e33580e2220cea33c1c5b9a7de858f4d4935019 etcdmain/config.go:NewConfig": {
+        "Tree": "1e33580e2220cea33c1c5b9a7de858f4d4935019",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499 etcdserver/server.go:NewServer": {
+        "Tree": "1f2bbfc30658ea9fde3822ff2f4b0ae07122e499",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 44
+      },
+      "26534080900b06e5099ed870e08428c692715e42 etcdmain/config.go:newConfig": {
+        "Tree": "26534080900b06e5099ed870e08428c692715e42",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "2a1bee9f60a8f8d6d96d6f30b2a96d689750c0ce server/etcdserver/server.go:NewServer": {
+        "Tree": "2a1bee9f60a8f8d6d96d6f30b2a96d689750c0ce",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 113
+      },
+      "2afb9c525197d3fd26b351b959b57e6eb733e1c9 etcdserver/server.go:NewServer": {
+        "Tree": "2afb9c525197d3fd26b351b959b57e6eb733e1c9",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 47
+      },
+      "3efa5cbe2604b3391c1afadb3660ef907630e23b etcdmain/config.go:newConfig": {
+        "Tree": "3efa5cbe2604b3391c1afadb3660ef907630e23b",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "49e89a033843ec4c1eca4a85d9e50f0a7cd04baa server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "49e89a033843ec4c1eca4a85d9e50f0a7cd04baa",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 19,
+        "Blocks": 25
+      },
+      "50a7d25b3aea714714363411b712582a3072209a etcdmain/config.go:newConfig": {
+        "Tree": "50a7d25b3aea714714363411b712582a3072209a",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "5440a178d7578f283816dec2acd11016f971da91 etcdmain/config.go:NewConfig": {
+        "Tree": "5440a178d7578f283816dec2acd11016f971da91",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "58d5c04403b47011e879e23bd416effbdcc0d15d etcdmain/config.go:NewConfig": {
+        "Tree": "58d5c04403b47011e879e23bd416effbdcc0d15d",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "5b3f8479feab2091f6a43ce02316412547c8f398 etcdmain/config.go:NewConfig": {
+        "Tree": "5b3f8479feab2091f6a43ce02316412547c8f398",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "6e001b57492e233cfe4b80769ffd6ef0bd9ff12d server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "6e001b57492e233cfe4b80769ffd6ef0bd9ff12d",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 19,
+        "Blocks": 25
+      },
+      "704ef99c635355d8450aabba21e5325300c94da8 server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "704ef99c635355d8450aabba21e5325300c94da8",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 19,
+        "Blocks": 25
+      },
+      "815f03e03d3e46e8f4796fbdb7522dfb0969d58c etcdserver/server.go:NewServer": {
+        "Tree": "815f03e03d3e46e8f4796fbdb7522dfb0969d58c",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 47
+      },
+      "87fefe2ab7684a4c60d3fdbcc1aca08ab3e40da4 server/etcdserver/server.go:NewServer": {
+        "Tree": "87fefe2ab7684a4c60d3fdbcc1aca08ab3e40da4",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 116
+      },
+      "8f2c574799a9df24a76f737a963b88bc4507e142 server/etcdserver/server.go:NewServer": {
+        "Tree": "8f2c574799a9df24a76f737a963b88bc4507e142",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 116
+      },
+      "a0c96f900d77274591e84fe3b2a05d08259b6d13 server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "a0c96f900d77274591e84fe3b2a05d08259b6d13",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 18,
+        "Blocks": 24
+      },
+      "a27b46cbf5ebcc6200b3a4cdcd0c132f722e4226 etcdmain/config.go:NewConfig": {
+        "Tree": "a27b46cbf5ebcc6200b3a4cdcd0c132f722e4226",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "a59ae803acd0957c1b3a40277279e7e63427a8b6 etcdmain/config.go:newConfig": {
+        "Tree": "a59ae803acd0957c1b3a40277279e7e63427a8b6",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "ad5ddf1e364cfde26f7363590f7fe6a4d506f5b0 etcdmain/config.go:newConfig": {
+        "Tree": "ad5ddf1e364cfde26f7363590f7fe6a4d506f5b0",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "af5c5379abb6685742690307a6a0698058786215 etcdmain/config.go:NewConfig": {
+        "Tree": "af5c5379abb6685742690307a6a0698058786215",
+        "Function": "etcdmain/config.go:NewConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "startup panic"
+      },
+      "b03e7ec8084d76ac564aad94fee22dfc194b2830 etcdserver/server.go:NewServer": {
+        "Tree": "b03e7ec8084d76ac564aad94fee22dfc194b2830",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 45
+      },
+      "b0e8df61135ec9360faad582e24bab892f83d27f etcdmain/config.go:newConfig": {
+        "Tree": "b0e8df61135ec9360faad582e24bab892f83d27f",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "b359852b713f5910c9700cbc70e8e24e7c5f4155 server/etcdserver/server.go:NewServer": {
+        "Tree": "b359852b713f5910c9700cbc70e8e24e7c5f4155",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 113
+      },
+      "b7d82f7ebb568f698d68d41ec2dd1a001815b810 etcdserver/server.go:NewServer": {
+        "Tree": "b7d82f7ebb568f698d68d41ec2dd1a001815b810",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 42
+      },
+      "c45853d65ebce000432a756b4ce22dc0749f3ff6 etcdserver/server.go:NewServer": {
+        "Tree": "c45853d65ebce000432a756b4ce22dc0749f3ff6",
+        "Function": "etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "legacy"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 42
+      },
+      "d33d3dfd10ed50b94854ca3e383e3d7844037546 server/etcdserver/server.go:NewServer": {
+        "Tree": "d33d3dfd10ed50b94854ca3e383e3d7844037546",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 113
+      },
+      "db8b1be1090e67f140c677d32f13b23589a7e745 etcdmain/config.go:newConfig": {
+        "Tree": "db8b1be1090e67f140c677d32f13b23589a7e745",
+        "Function": "etcdmain/config.go:newConfig",
+        "Suite": {
+          "Package": "etcdmain",
+          "Pattern": "^TestConfigParsing",
+          "Module": "legacy"
+        },
+        "Status": "unavailable",
+        "Covered": 0,
+        "Blocks": 0,
+        "Reason": "missing dependency"
+      },
+      "f060d2b2115cd7c66604afab5fa7f1a1b51d1967 server/etcdserver/server.go:NewServer": {
+        "Tree": "f060d2b2115cd7c66604afab5fa7f1a1b51d1967",
+        "Function": "server/etcdserver/server.go:NewServer",
+        "Suite": {
+          "Package": "server/etcdserver",
+          "Pattern": "^Test(DoLocalAction|ApplyRequest|DoBadLocalAction)",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestApplyRequest",
+          "TestApplyRequestOnAdminMemberAttributes",
+          "TestDoBadLocalAction",
+          "TestDoLocalAction"
+        ],
+        "Covered": 0,
+        "Blocks": 116
+      },
+      "f94cfac0f2fe7df9a26a469946c2d3f1678a41ff server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction": {
+        "Tree": "f94cfac0f2fe7df9a26a469946c2d3f1678a41ff",
+        "Function": "server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction",
+        "Suite": {
+          "Package": "server/storage/mvcc",
+          "Pattern": "^Test(ScheduleCompaction|CompactAllAndRestore)$",
+          "Module": "server"
+        },
+        "Status": "pass",
+        "Passed": [
+          "TestCompactAllAndRestore",
+          "TestScheduleCompaction"
+        ],
+        "Covered": 19,
+        "Blocks": 25
+      }
+    }
+  },
+  "body_sha256_AB_AC_BC_ABC": [
+    [
+      "d00eb9ea2c724d326e6f5e4a8a402b28b10d0838f7f9fd4892523a7d81849c5f",
+      "779798743292560bbb1850efd8bf5ec2a5f88a3f82581d8c47e5ed13b6455c03",
+      "a016cda2962e8d04cad3e6bcb78727fe4d9d7c0d8f69705c5cc277029aadf61b",
+      "38b038b1edfb3ca445a0855d1d7ec2a2000d5941aa122a1a158feab90e667cb2"
+    ],
+    [
+      "e45c0c1ca71434fd00be253c87eef6671b9cc3f33fcbe4fa5ee186fa148d18ea",
+      "19656d48d68f4cdc2a5b1779950cabc703c7c230a5c1f302bca7c355fdd91bea",
+      "9361304dd1ad8765fae9673e8b2a7c78c23a35f66f350a335f7cb3ef669f8e30",
+      "abde919c89684fbefd5605b6c7e5093bd5cb938b2323c50295965872f81350d6"
+    ],
+    [
+      "c09f4773c55b223a3d1ec3ba85e6b41b5efdc5a771b14a56de12c21edf4213a0",
+      "e534af9c8fd56547374527f2b599441a6e274fca7d205f3f62da42fdd89d8462",
+      "b7e61565af99d914dbf3fbf926d56bede466081aa8668a798a21646fbac973dd",
+      "bf091a16452dbc43f3468818a76080c6e25d1bd22f4d1fe3726972e0b3ff7165"
+    ],
+    [
+      "9da579430801aedfe4fba37d21f904f8a32d641ae93e0b02cb1e8014b1616cfe",
+      "ff6bfb410423c0157c702a8ed333069f9e8c1b9d3f51f2bc2792c33c87ddadf9",
+      "3923a4893a30c692468673da17dc91cbf1a22b8b11ed34bff01f0027bcaf5826",
+      "6fa5263a98d109c27f770e401e6fba479ae2ae1e05ccd8af96424af294dbc652"
+    ],
+    [
+      "8de3e7343fff4e8d10b9e8ea22f47317c4581d084639520e8d4d6edad7bc7d69",
+      "a53a7869be8ff1af7219450ccd89b96a48067a15033e746d8b68f8d81e96ee07",
+      "4a8370ff70f15b0138d534a89defd4230ffe35a1ac0f2b7775d6b0ed7921104f",
+      "0a6f24d04a5be55062a8bb7e9827bd6de5ce9f111af343a1962e3e41102667a6"
+    ]
+  ],
+  "tips": {
+    "5f7ce4f7e1e1306d27ba150817b652b0ae8756de": "a59ae803acd0957c1b3a40277279e7e63427a8b6",
+    "0e1993f13130315d6f8a8df9d8f690fb979e523f": "b0e8df61135ec9360faad582e24bab892f83d27f",
+    "4b3d4000af64b8ed6b3220203b984f1e755eb7a7": "3efa5cbe2604b3391c1afadb3660ef907630e23b",
+    "7ba352d9ca7aef662ef5c766c5e86327493f1160": "a27b46cbf5ebcc6200b3a4cdcd0c132f722e4226",
+    "d1ee12566bdf007109456bd6405b72243edc0d34": "1e33580e2220cea33c1c5b9a7de858f4d4935019",
+    "67c2384bdf2314705286b089b940d772e4b9fb2e": "5440a178d7578f283816dec2acd11016f971da91",
+    "cf7690cb5150daaf1aa202f8ef553e4eba80c03d": "2afb9c525197d3fd26b351b959b57e6eb733e1c9",
+    "836ccabad27da5634074cb8feb78ac6eb4a3bbfc": "b7d82f7ebb568f698d68d41ec2dd1a001815b810",
+    "2593914973b6081355d6c6c8765c0548b03cffdb": "b03e7ec8084d76ac564aad94fee22dfc194b2830",
+    "d69e46ea47cb59d1076bc349c5cd4df9a27e44d3": "2a1bee9f60a8f8d6d96d6f30b2a96d689750c0ce",
+    "28a490b09ca508335da6f3c89379522faaf26231": "0265e555f71c59bdb54b93dc6eca237a476d2d42",
+    "08ea9cb756245ff35c2cfb73a4dfb65cb85c03b4": "b359852b713f5910c9700cbc70e8e24e7c5f4155",
+    "7fb484cd8aee0eef3a6c2b5118d36c05f619c207": "0ad4dbd54fcf067ba7ac647cb8cc3d85df6cd94b",
+    "03839c99c74ca2a56b749226ba65a23ec40bb2c9": "49e89a033843ec4c1eca4a85d9e50f0a7cd04baa",
+    "818dec3f2f264303714b7e9ce2171812a2e897ae": "19c51933b15f9e7c7260f9c3c9060aa62ae6103d"
+  }
+}

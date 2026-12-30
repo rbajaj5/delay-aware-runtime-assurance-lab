@@ -1,0 +1,12 @@
+project,commits,merges,file_groups,function_groups,unreadable,pin
+klauspost/compress,1413,65,0,0,0,ba49eb8291791805be9fc1f0a63f3fc9322e74f1
+etcd-io/etcd,25560,9339,74,5,0,ebc79446e22b1771bc940bc5833cb7f5ecf01383
+gofiber/fiber,10388,1625,56,2,0,3823fc369894280029eba5a4979330610688b50a
+gin-gonic/gin,2077,65,2,0,0,83c3daf63456e7c05774e27678c345cad2f11a8d
+json-iterator/go,812,84,1,1,0,71ac16282d122fdd1e3a6d3e7f79b79b4cc3b50e
+go-git/go-git,4310,1173,16,0,0,fbc7276a924ced83560e1fbfea964c282b87372e
+goccy/go-yaml,820,173,0,0,0,edee2f91616c6d73112a13e7c0dbde72ce938877
+go-sql-driver/mysql,1043,145,1,0,0,ecd0b6f093c6713588a52e27eae1216098146ed5
+prometheus/prometheus,19698,4206,127,9,0,6aea7b8faf8afab2bc49c1466eb2978a8523ca48
+stretchr/testify,1313,282,82,0,0,87a7b9d57689f6579db2da795ab8deeab29cb724
+go-playground/validator,1254,174,10,0,0,ac401e613143ada3023fab90a2d777d603501da4
