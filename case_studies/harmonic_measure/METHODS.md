@@ -36,10 +36,10 @@ The retained endpoint hits are censored and discretized. They are **not** an unb
 
 ## Measuring one affine ReLU gate
 
-For a nonzero gate normal $w$ and bias $c$, set $n=w/\|w\|$, $q=-cn/\|w\|$, and $u=Jn$ where $J$ rotates each consecutive coordinate pair by 90 degrees. Then $u$ is a unit tangent orthogonal to $n$. At width eight this picks one reproducible plane, not a canonical projection of the full boundary. The rule is fixed even as weights move.
+For a nonzero gate normal $w$ and bias $c$, set $n=w/\Vert w\Vert$, $q=-cn/\Vert w\Vert$, and $u=Jn$ where $J$ rotates each consecutive coordinate pair by 90 degrees. Then $u$ is a unit tangent orthogonal to $n$. At width eight this picks one reproducible plane, not a canonical projection of the full boundary. The rule is fixed even as weights move.
 
 $$
-a=u^\top(z-q)=u^\top z,\quad s=n^\top z+c/\|w\|,\quad b=|s|.
+a=u^\top(z-q)=u^\top z,\quad s=n^\top z+c/\Vert w\Vert,\quad b=|s|.
 $$
 
 A signed distance baseline retains the side lost by folding $s$. Brownian motion is an auxiliary probe. At a hit the ReLU itself is zero. We measure the position **along** a selected boundary, not the first gate to fire among competitors, not an ordinary activation and not stochastic gradient noise. The origin, gate identity and tangent convention matter.

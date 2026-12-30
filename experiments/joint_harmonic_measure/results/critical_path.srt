@@ -1,0 +1,111 @@
+1
+00:00:00,300 --> 00:00:04,700
+The last job finishes almost exactly when we expected.
+
+2
+00:00:05,000 --> 00:00:09,400
+So, would you still trust the old schedule?
+
+3
+00:00:09,800 --> 00:00:14,100
+Watch the two lines. They end at the same job,
+
+4
+00:00:14,100 --> 00:00:18,800
+but they tell very different stories about what held
+it up.
+
+5
+00:00:19,800 --> 00:00:23,900
+Each square is one job at one server.
+
+6
+00:00:24,300 --> 00:00:29,000
+To start, the job must arrive, and the server must be
+free.
+
+7
+00:00:30,400 --> 00:00:34,000
+Whichever happens later determines the wait.
+
+8
+00:00:34,400 --> 00:00:39,200
+Trace those dependencies back from the finish. That's
+the critical path.
+
+9
+00:00:40,300 --> 00:00:45,100
+Now give each operation a ten percent chance of a
+fresh service time.
+
+10
+00:00:45,500 --> 00:00:50,200
+The blue line shows the original path. Orange shows
+the new one.
+
+11
+00:00:50,600 --> 00:00:55,100
+In this run, they share just over a third of their
+operations.
+
+12
+00:00:55,500 --> 00:00:59,700
+The finish moves by less than half a percent.
+
+13
+00:01:00,800 --> 00:01:06,300
+Across one thousand and twenty-four matched pairs,
+sixty-five percent of the critical path changed, on
+average.
+
+14
+00:01:06,700 --> 00:01:11,900
+The average absolute change in finish time was just
+zero point five three percent.
+
+15
+00:01:12,300 --> 00:01:16,300
+But add up the new times along the old path alone,
+
+16
+00:01:16,500 --> 00:01:21,200
+and you underestimate the finish by nearly five
+percent.
+
+17
+00:01:22,300 --> 00:01:26,200
+Here's what that means for runtime assurance.
+
+18
+00:01:26,500 --> 00:01:32,200
+Back in our example, suppose the deadline is two
+thousand and twenty time units.
+
+19
+00:01:32,500 --> 00:01:35,400
+The old path says there's time to spare.
+
+20
+00:01:36,500 --> 00:01:41,700
+Check the whole queue, and the finish is actually
+eight units late.
+
+21
+00:01:42,800 --> 00:01:47,600
+A queue-aware monitor could hold the next release and
+ask for a new schedule.
+
+22
+00:01:48,000 --> 00:01:52,800
+That assumes we know the updated times. In practice
+we'd need bounds.
+
+23
+00:01:53,200 --> 00:01:57,400
+We measured the timing error, not the safety of that
+policy.
+
+24
+00:01:57,700 --> 00:02:01,700
+When the queue changes, check what's doing the
+blocking.

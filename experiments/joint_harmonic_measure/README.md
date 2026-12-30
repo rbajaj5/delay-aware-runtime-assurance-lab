@@ -12,6 +12,10 @@
 
 Using the fastest-moving gate instead of the mean gave no clear forecast gain on any task, even near a gate. In a separate 512-job tandem queue, resampling 10% of service times changed the finish by only 0.53% on average, but the old and new critical paths shared just 35% of their operations. The note explains what Yair Minsky's product metric suggests, how to resolve small exit shifts and why finite path sensitivity does not establish black noise.
 
+[![Watch the narrated replay: two critical paths, nearly the same finish](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
+
+**[Watch the narrated MP4 (2:03)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [How the old path can miss a deadline](PASSAGE.md#when-would-the-old-path-give-the-wrong-answer)
+
 ## What changed
 
 A single line gives an angular probability. In an activation cell the first facet reached by **one shared path** wins. A whole hyperplane may have no accessible face. In 120 stored cells, deleting gate four changed the law of the remaining exits even after renormalization. Mean total variation was 0.193 on circles, 0.144 on moons and 0.194 on the mixture (119 cells retained with at least 1% reference mass outside gate four). This is real competition, but that does not mean it predicts future learning. [Path-budget audit](results/budget.csv)

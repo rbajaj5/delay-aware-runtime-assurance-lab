@@ -4,6 +4,7 @@ import csv
 import itertools
 import math
 import unittest
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -19,6 +20,30 @@ def read(name):
 
 
 class Checks(unittest.TestCase):
+    def test_github_math(self):
+        # GitHub blocks operatorname and consumes a row break outside a math fence.
+        here = Path(__file__).resolve().parent
+        note = (here / "PASSAGE.md").read_text(encoding="utf-8")
+        first = here.parents[1] / "case_studies/harmonic_measure/METHODS.md"
+        for text in (
+            note,
+            (here / "METHODS.md").read_text(encoding="utf-8"),
+            first.read_text(encoding="utf-8"),
+        ):
+            self.assertNotIn(r"\operatorname", text)
+        fences = [s.split("```", 1)[0] for s in note.split("```math")[1:]]
+        (matrix,) = (s for s in fences if r"\begin{pmatrix}" in s)
+        body = matrix.split(r"\begin{pmatrix}")[1].split(r"\end{pmatrix}")[0]
+        self.assertEqual([row.count("&") for row in body.split(r"\\")], [1, 1])
+
+    def test_deadline_example(self):
+        pairs = [
+            r for r in read("passage_pairs") if r["n"] == "512" and float(r["p"]) == 0.1
+        ]
+        self.assertEqual(len(pairs), 1024)
+        self.assertTrue(all(float(r["old_path_repriced"]) <= 2020 for r in pairs))
+        self.assertEqual(sum(float(r["new"]) > 2020 for r in pairs), 329)
+
     def test_path_oracle(self):
         g = torch.Generator().manual_seed(567)
         for n in (1, 2, 3, 5, 7):
