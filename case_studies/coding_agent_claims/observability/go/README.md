@@ -1,5 +1,9 @@
 # Two writers, one file: Go replay
 
+For the [25 historical merges across three public Go projects](history/README.md),
+use the separate `history` command. Its upstream tests are opt-in and
+are not executed by the default simulation or the unit tests below.
+
 Run from this directory with Go 1.22 or later. Tested with Go 1.27.5 on Windows amd64.
 The executable and tests use only the Go standard library. There is no connection
 to an agent, a production file store or a network service.

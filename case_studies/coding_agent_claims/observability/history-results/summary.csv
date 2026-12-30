@@ -1,0 +1,8 @@
+rule,accepted,reviews,passed,failed,unavailable,same_tree,owner_pass,topic_pass
+review,0,25,0,0,0,0,0,0
+git,22,3,17,1,4,22,17,9
+combined,17,8,17,0,0,17,17,9
+suite,15,10,15,0,0,15,15,9
+test_union,13,12,13,0,0,13,13,9
+functions,13,12,13,0,0,13,13,9
+cross_check,9,16,9,0,0,9,9,9

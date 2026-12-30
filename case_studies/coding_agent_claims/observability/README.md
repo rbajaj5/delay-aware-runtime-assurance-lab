@@ -1,17 +1,91 @@
 # When both coding agents report success, did both changes survive?
 
-**[Run the Git experiment](go/README.md#git-source-experiment)** · [Policy results](git-results/summary.csv)
-· [Commit and test records](git-results/runs.json) · [ATIF adapter checks](evidence/README.md)
+**[Replay the histories](go/history/README.md)** · [Policy table](history-results/summary.csv)
+· [25 merge IDs and decisions](history-results/pairs.csv) · [ATIF adapter checks](evidence/README.md)
 
-[![Play the narrated Git experiment: both edits survive in the source, but a priority request goes to the wrong queue.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Play the narrated replay of 25 open-source Go merges. Two branches passed 219 tests each. Can a late write undo a tested fix?](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: A clean Git merge can lose behavior (2:39)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
-· [English captions](two-green-checks.srt) · [Video source](git_film.py)
+**[Watch: Can a late write undo a tested fix? (2:49)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [English captions](two-green-checks.srt) · [Video source](history_film.py)
 
-**0:08** Parallel branches · **0:36** Retry budget · **0:58** Lost routing behavior
-· **1:28** Full queue · **1:56** Policy comparison · **2:24** Decision log
+**0:00** Two green branches · **0:28** Selection · **0:46** Recorded trees
+· **1:10** Cross-tests · **1:34** A deliberate revert · **1:49** Late writes · **2:17** Reviews
+
+## What held up on open-source code?
+
+**The revision check protected newer commits. The extra tests traded fewer
+automatic merges for more evidence about compatibility.** In a retrospective
+replay, nine of 25 pairs qualified under the strictest rule, leaving **16
+reviews instead of 25**. That is 36% fewer review decisions than reviewing
+everything, not a measured reduction in staff time. Checking the merged
+package alone would have required just eight reviews.
+
+Two goroutines tested the parents of real historical Git merges. We assigned
+the first parent the current-owner role and the other a late arrival. The
+commit histories are real; the agents and timing are modeled.
+
+| Public library | Screened | Eligible | Git clean | Merged suite passed | Strictest rule accepted |
+|---|---:|---:|---:|---:|---:|
+| [spf13/pflag](https://github.com/spf13/pflag) | 15 | 12 | 12 | 12 | 7 |
+| [julienschmidt/httprouter](https://github.com/julienschmidt/httprouter) | 21 | 3 | 2 | 0 | 0 |
+| [google/uuid](https://github.com/google/uuid) | 33 | 10 | 8 | 5 | 2 |
+| **Total** | **69** | **25** | **22** | **17** | **9** |
+
+Both sides had to change root-package implementation code since the common
+base. Git reproduced the maintainers' entire tree for **all 22** clean
+merges. The other three conflicted. With our current toolchain, one clean
+result failed a test that also failed on a parent. Four others had build or
+vet errors, so we have no runtime verdict on them. We found **no new merged
+suite failure when both parents were green**. This is not evidence that
+every accepted behavior is correct.
+
+### What did the checks buy?
+
+In [pflag #592](https://github.com/spf13/pflag/commit/db39167e52b6b5752418474a9c37159ce659f317),
+one branch fixed flag ordering and the other trimmed whitespace in boolean
+lists. Each passed 219 tests. Substituting the late code failed the current
+branch's sorting test. The actual merge passed 220 tests.
+
+Across the **same 15** clean pairs where both parents and the combined
+package passed, we reran the original suites separately:
+
+| Code tested | Original tests used | Passed | Failed | Could not run |
+|---|---|---:|---:|---:|
+| Late branch alone | Current branch | 3 | 10 | 2 |
+| Merged implementation | Current branch | 15 | 0 | 0 |
+| Merged implementation | Late branch | 9 | 5 | 1 |
+
+The extra test-name check reduced 15 accepts to 13. Comparing changed
+function bodies eliminated no more. Requiring both original suites as well
+reduced 13 to nine. This last rule was developed during the analysis.
+**Passing its own checks is not independent validation.** For instance,
+two pairs lacked the same three test names after an [explicit
+revert](https://github.com/spf13/pflag/commit/226db18e8810b68265da42f89c7d1df79ce5e067).
+Restoring an old expectation can be the wrong fix.
+
+### What did queue awareness buy?
+
+In a separate [forced late-delivery replay](history-results/delivery.json),
+21 of the clean merges had a later commit. We advanced a disposable ref to
+that successor before delivering the older merge. An unconditional update
+moved the ref backward in 21/21 cases. Checking the expected commit blocked
+21/21 stale updates. Sixteen successors changed Go files. This is Git's
+expected-revision check under an imposed ordering, not the frequency of
+such events, a comparison with normal Git push, or permanent object loss.
+
+**Practical rule:** check the revision at publication, re-read a changed
+head before retrying, and send contradictory expectations to review.
+The sample includes only landed merges from three libraries. It cannot
+establish production error rates, actual review savings or general superiority
+to ordinary Git plus CI.
+
+[Selection and exclusions](history-results/selection.json) · [Package tests](history-results/runs.json)
+· [Separate suite results](history-results/audits.json) · [Methods and limitations](go/history/README.md)
 
 ## Can we reduce reviews without losing an edit?
+
+**Earlier, constructed Go service:** [Watch the 2:39 film](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/873d53e990f55f1b65e095ad31f096a919a9354e/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+· [Reproduce](go/README.md#git-source-experiment) · [Data](git-results/summary.csv)
 
 **Five of ten pairs merged automatically. All five built, passed the existing
 tests, preserved both writers' tested behaviors and passed the later audit.**
@@ -313,23 +387,21 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [Git film](git_film.py) reads the [saved outcomes](git-results/runs.json)
-and [policy table](git-results/summary.csv). It illustrates the experiments
-with code excerpts, diagrams and locally synthesized narration. The commits
-are real, but the edits are scripted; this is not a live agent recording.
-The Go decision records are separate from the earlier ATIF replay.
-The [previous film script](trajectory_film.py) supplies shared rendering
-helpers. Both scripts target the same output filenames.
+The [Git history film](history_film.py) checks the saved data through
+[history_report.py](history_report.py) before drawing the diagrams and
+adding locally synthesized narration. It is not a live agent recording.
+The older scripts supply rendering helpers and target the same output filenames.
 
 With the [original film dependencies](../README.md#rebuild-the-video),
 run from this directory:
 
 ```sh
-python git_film.py --voice PATH_TO_KOKORO_ASSETS
-python git_film.py --preview
-python git_film.py --render
+python history_report.py
+python history_film.py --voice PATH_TO_KOKORO_ASSETS
+python history_film.py --preview
+python history_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
 captions, a separate SRT, and a PNG poster. Rendering and muxing the
-3,808 frames took 47.77 s, excluding simulation and speech synthesis.
+4,060 frames took 40.34 s, excluding simulation and speech synthesis.

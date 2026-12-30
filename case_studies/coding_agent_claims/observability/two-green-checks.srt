@@ -1,109 +1,109 @@
 1
-00:00:00,000 --> 00:00:07,583
-Both writers passed their tests. Git merged their code.
-So why did a VIP request miss the priority queue?
+00:00:00,000 --> 00:00:06,625
+These two branches each passed two hundred and nineteen tests.
+Could a late delivery still undo a fix?
 
 2
-00:00:07,583 --> 00:00:14,417
-We built a small dispatch service in Go.
-Two goroutines edit separate Git worktrees from one starting commit.
+00:00:06,625 --> 00:00:13,333
+One branch fixed the order of flags after renaming.
+The other trimmed spaces around boolean values.
 
 3
-00:00:14,417 --> 00:00:22,083
-The first writer's claim expires. The second takes ownership.
-The old commit can be reviewed, but it cannot publish itself.
+00:00:13,333 --> 00:00:19,208
+We tried replacing the current code with the late branch.
+The current branch's sorting test failed.
 
 4
-00:00:22,083 --> 00:00:29,625
-The owner tries a real Git merge in an isolated checkout.
-We compare five rules for deciding whether to accept it.
+00:00:19,208 --> 00:00:27,500
+Merging instead kept both changes. All two hundred and twenty
+tests passed. The result matched the maintainers' tree exactly.
 
 5
-00:00:29,625 --> 00:00:36,375
-We tested ten deliberately chosen pairs of edits.
-Each of the twenty branches passed on its own.
+00:00:27,500 --> 00:00:36,208
+We screened sixty-nine historical merges in three open source
+Go libraries. Both sides had to change implementation code.
 
 6
-00:00:36,375 --> 00:00:42,083
-Here's one pair. The original code allows two attempts,
-each lasting thirty milliseconds.
+00:00:36,208 --> 00:00:45,500
+Twenty-five qualified. Two goroutines tested the parents
+independently. Git then gave us three conflicts and twenty-two clean merges.
 
 7
-00:00:42,083 --> 00:00:49,625
-One writer adds a third attempt. The other raises the timeout.
-Each change alone stays within a hundred milliseconds.
+00:00:45,500 --> 00:00:52,875
+Each square is one merge. All twenty-two clean results
+matched the recorded trees. But could we run their tests today?
 
 8
-00:00:49,625 --> 00:00:58,000
-Git accepts both edits. Together, they allow a hundred and twenty
-milliseconds. The existing test catches that regression.
+00:00:52,875 --> 00:01:01,167
+Seventeen passed. One failed a test that also failed on a parent.
+Four could not run here. We did not count those as passes.
 
 9
-00:00:58,000 --> 00:01:05,125
-Now look at the priority customer. One writer handles empty names,
-but returns every other name directly.
+00:01:01,167 --> 00:01:09,750
+Requiring both parents to pass as well left fifteen candidates.
+We checked those against each parent's original tests, separately.
 
 10
-00:01:05,125 --> 00:01:12,875
-The other writer adds a priority label for VIP requests.
-Git keeps both functions. The existing tests pass.
+00:01:09,750 --> 00:01:18,208
+Here are the same fifteen cases. The late branch alone passed
+the current tests only three times. Ten failed, and two could not run.
 
 11
-00:01:12,875 --> 00:01:21,000
-Follow the call. It returns VIP without consulting the label.
-The code is still there, but its behavior has disappeared.
+00:01:18,208 --> 00:01:25,667
+After merging, all fifteen passed the current tests.
+But only nine also passed the other branch's original tests.
 
 12
-00:01:21,000 --> 00:01:28,125
-We added a test for what each writer meant to change.
-This one fails, so the proposed merge goes to review.
+00:01:25,667 --> 00:01:33,875
+Five failed those older tests. One could not run them.
+A disagreement can mean a changed requirement, not a lost edit.
 
 13
-00:01:28,125 --> 00:01:35,167
-Even those checks missed a different interaction.
-One writer introduced a shortcut for queues below twelve jobs.
+00:01:33,875 --> 00:01:40,708
+For example, one project deliberately reversed a change
+to how short flags consume the next argument.
 
 14
-00:01:35,167 --> 00:01:40,667
-The other reduced capacity to eight.
-At eight jobs, the shortcut would admit one more.
+00:01:40,708 --> 00:01:48,750
+Two merges lacked the same three old test names.
+Automatically restoring them could restore a superseded expectation.
 
 15
-00:01:40,667 --> 00:01:47,917
-We gave the owner one more rule. A full queue must reject a job.
-That rule blocks the merge before publication.
+00:01:48,750 --> 00:01:54,875
+Now for a different question. What if the branch moves
+while a tested result is waiting to publish?
 
 16
-00:01:47,917 --> 00:01:55,875
-After each decision, separate tests checked routing and queue depths
-from zero through one hundred. They did not choose the commit.
+00:01:54,875 --> 00:02:03,250
+We injected that delay using real successor commits.
+An unconditional write moved the branch back in all twenty-one trials.
 
 17
-00:01:55,875 --> 00:02:02,250
-Sending everything to review meant ten reviews.
-Accepting every clean Git merge left only one.
+00:02:03,250 --> 00:02:10,042
+Checking the expected revision blocked every stale write.
+Sixteen of those newer commits changed Go files.
 
 18
-00:02:02,250 --> 00:02:09,583
-But two of those merges broke the build or existing tests.
-Two others passed those tests and failed the later audit.
+00:02:10,042 --> 00:02:17,292
+This was a forced race in disposable repositories.
+It does not measure how often developers see this problem.
 
 19
-00:02:09,583 --> 00:02:15,708
-Checking both writers' intentions caught the routing mistake.
-The full queue rule caught the other failure.
+00:02:17,292 --> 00:02:25,458
+Back to the original twenty-five. Reviewing everything
+sends twenty-five cases to people. Testing the merged package leaves eight.
 
 20
-00:02:15,708 --> 00:02:23,500
-In the end, five pairs merged automatically and five needed review.
-No published result failed the checks we ran.
+00:02:25,458 --> 00:02:33,625
+Requiring green parents as well leaves ten reviews.
+Checking test names leaves twelve. Comparing functions added no more.
 
 21
-00:02:23,500 --> 00:02:30,833
-These are ten constructed examples, not a production success rate.
-One pair even made the same change twice.
+00:02:33,625 --> 00:02:40,875
+Our strictest rule also requires both original suites.
+Nine merges qualify, and sixteen go to review.
 
 22
-00:02:30,833 --> 00:02:38,667
-The lesson is to check what the program still does.
-A clean merge alone cannot tell you which behavior survived.
+00:02:40,875 --> 00:02:49,167
+Check the revision to prevent a stale write. Use tests to check
+behavior. Ask a reviewer when the requirements disagree.

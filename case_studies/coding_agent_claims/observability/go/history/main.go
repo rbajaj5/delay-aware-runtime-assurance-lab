@@ -1,0 +1,64 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+)
+
+func main() {
+	mirrors := flag.String("mirrors", "../.cache/history", "directory with bare mirrors")
+	replay := flag.Bool("test-history", false, "execute root package tests on the pinned histories")
+	auditInput := flag.String("cross-check", "", "selection.json for separate cross-testing of parent suites")
+	late := flag.String("late", "", "runs.json for the delayed publication stress test")
+	out := flag.String("out", "", "new output folder")
+	flag.Parse()
+	if flag.NArg() != 0 || *replay && (*auditInput != "" || *late != "") || *late != "" && *auditInput != "" {
+		panic("choose one mode")
+	}
+	if *out == "" {
+		panic("provide -out")
+	}
+	dir, err := filepath.Abs(*mirrors)
+	must(err)
+	must(os.Mkdir(*out, 0755))
+	root, err := os.MkdirTemp("", "replay-")
+	must(err)
+	defer os.RemoveAll(root)
+	if *late != "" {
+		runLate(root, dir, *out, *late)
+		return
+	}
+	if *auditInput != "" {
+		runAudit(root, dir, *out, *auditInput)
+		return
+	}
+	var picked []sample
+	for _, s := range sources {
+		h := openHistory(root, dir, s)
+		sel := selectPairs(h, s)
+		picked = append(picked, sel)
+		fmt.Println(s.Project, "screened", len(sel.Scanned))
+	}
+	writeJSON(filepath.Join(*out, "selection.json"), picked)
+	if !*replay {
+		return
+	}
+	var runs []result
+	for _, s := range picked {
+		name := filepath.Base(s.Source.Project)
+		h := history{filepath.Join(root, name), filepath.Join(dir, name+".git", "objects")}
+		for _, p := range s.Scanned {
+			if p.Skip != "" {
+				continue
+			}
+			r := h.replay(s.Source, p)
+			runs = append(runs, r)
+			fmt.Println(name, r.Merge[:9], r.Left.Status, r.Right.Status, r.Decisions["functions"], r.Tree == r.RecordedTree)
+			writeJSON(filepath.Join(*out, "runs.json"), runs)
+		}
+		writeJSON(filepath.Join(*out, "environment.json"), map[string]string{"go": runtime.Version(), "git": h.git("--version"), "os": runtime.GOOS, "arch": runtime.GOARCH})
+	}
+}

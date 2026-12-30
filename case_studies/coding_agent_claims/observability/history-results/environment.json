@@ -1,0 +1,6 @@
+{
+  "arch": "amd64",
+  "git": "git version 2.55.0.windows.5",
+  "go": "go1.27.5",
+  "os": "windows"
+}
