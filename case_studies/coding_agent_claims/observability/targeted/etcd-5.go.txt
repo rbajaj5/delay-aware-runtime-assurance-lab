@@ -1,0 +1,86 @@
+package mvcc
+
+import (
+	"fmt"
+	"go.etcd.io/etcd/server/v3/lease"
+	betesting "go.etcd.io/etcd/server/v3/storage/backend/testing"
+	"go.etcd.io/etcd/server/v3/storage/schema"
+	"go.uber.org/zap/zaptest"
+	"testing"
+	"time"
+)
+
+func TestQueueTarget(t *testing.T) {
+	check := func(batch int, limit, step int64) {
+		t.Run(fmt.Sprintf("batch_%d_cut_%d_keep_every_%d", batch, limit, step), func(t *testing.T) {
+			b, _ := betesting.NewDefaultTmpBackend(t)
+			s := NewStore(zaptest.NewLogger(t), b, &lease.FakeLessor{}, StoreConfig{CompactionBatchLimit: batch, CompactionSleepInterval: time.Millisecond})
+			defer cleanup(s, b)
+			keep := map[Revision]struct{}{}
+			tx := b.BatchTx()
+			tx.Lock()
+			for i := int64(1); i <= 6; i++ {
+				rev := Revision{Main: i}
+				tx.UnsafePut(schema.Key, RevToBytes(rev, NewRevBytes()), []byte{byte(i)})
+				if i <= limit && step > 0 && i%step == 0 {
+					keep[rev] = struct{}{}
+				}
+			}
+			tx.Unlock()
+			idx := newFakeIndex()
+			idx.indexCompactRespc <- keep
+			s.kvindex = idx
+			if _, err := s.scheduleCompaction(limit, 0); err != nil {
+				t.Fatal(err)
+			}
+			tx.Lock()
+			defer tx.Unlock()
+			for i := int64(1); i <= 6; i++ {
+				k, v := tx.UnsafeRange(schema.Key, RevToBytes(Revision{Main: i}, NewRevBytes()), nil, 0)
+				want := i > limit || (step > 0 && i%step == 0)
+				if (len(k) > 0) != want || (want && (len(v) != 1 || string(v[0]) != string([]byte{byte(i)}))) {
+					t.Errorf("revision %d retained incorrectly", i)
+				}
+			}
+			if done, _ := UnsafeReadFinishedCompact(tx); done != limit {
+				t.Error("wrong completion marker")
+			}
+		})
+	}
+	check(1, 1, 0)
+	check(1, 1, 2)
+	check(1, 1, 3)
+	check(1, 3, 0)
+	check(1, 3, 2)
+	check(1, 3, 3)
+	check(1, 6, 0)
+	check(1, 6, 2)
+	check(1, 6, 3)
+	check(2, 1, 0)
+	check(2, 1, 2)
+	check(2, 1, 3)
+	check(2, 3, 0)
+	check(2, 3, 2)
+	check(2, 3, 3)
+	check(2, 6, 0)
+	check(2, 6, 2)
+	check(2, 6, 3)
+	check(4, 1, 0)
+	check(4, 1, 2)
+	check(4, 1, 3)
+	check(4, 3, 0)
+	check(4, 3, 2)
+	check(4, 3, 3)
+	check(4, 6, 0)
+	check(4, 6, 2)
+	check(4, 6, 3)
+	check(9, 1, 0)
+	check(9, 1, 2)
+	check(9, 1, 3)
+	check(9, 3, 0)
+	check(9, 3, 2)
+	check(9, 3, 3)
+	check(9, 6, 0)
+	check(9, 6, 2)
+	check(9, 6, 3)
+}

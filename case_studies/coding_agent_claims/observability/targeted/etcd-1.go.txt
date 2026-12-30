@@ -1,0 +1,12 @@
+package etcdmain
+
+import "testing"
+
+func TestQueueTarget(t *testing.T) {
+	t.Run("distinct", func(t *testing.T) {
+		a, b := newConfig(), newConfig()
+		if a == nil || b == nil || a == b {
+			t.Error("configuration instances must be independent")
+		}
+	})
+}

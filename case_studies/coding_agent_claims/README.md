@@ -6,7 +6,7 @@
 | [Captions](coding-agent-claims.srt) | [Trace data](results.json) | [Replay code](replay.py)
 
 **[ATIF v2.0: both agents got success responses. Which edit survived?](observability/README.md)**
-| [Watch: Three coding agents edit the same Go function (2:17)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+| [Watch: What targeted Go tests caught in three queued edits (2:08)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
 Inspect the two trajectories and the destination's write history. In four
 timeout runs, both write calls reported success but one accepted line vanished.

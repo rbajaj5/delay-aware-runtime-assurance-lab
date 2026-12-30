@@ -9,6 +9,7 @@ import (
 )
 
 func main() {
+	target := flag.Bool("targeted", false, "generate fixed contract checks for the selected same-function groups")
 	only := flag.String("only", "", "comma-separated one-based group IDs for a bounded -same-tests run")
 	retry := flag.String("retry", "", "retry only the process timeouts from a previous checks.json")
 	suites := flag.String("same-tests", "", "execute or prepare same-function test suites")
@@ -28,6 +29,9 @@ func main() {
 	late := flag.String("late", "", "runs.json for the delayed publication stress test")
 	out := flag.String("out", "", "new output folder")
 	flag.Parse()
+	if *target && (*suites == "" || *fetch || *only == "" || *retry != "") {
+		panic("use -targeted with -same-tests and explicit -only groups")
+	}
 	if *only != "" && (*suites == "" || *fetch || *retry != "") {
 		panic("use -only with -same-tests alone")
 	}
@@ -60,7 +64,7 @@ func main() {
 			if *overlap != "" || *workers < 1 || *workers > 8 {
 				panic("choose one mode and 1 to 8 workers")
 			}
-			runSame(root, dir, *out, *suites, *workers, *fetch, *retry, *only)
+			runSame(root, dir, *out, *suites, *workers, *fetch, *retry, *only, *target)
 		} else {
 			screenOverlap(root, dir, *out, *overlap)
 		}

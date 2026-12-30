@@ -78,7 +78,7 @@ and delayed replies that arrive after a bay changes hands.
 
 **[What happens when two coding agents claim the same file?](case_studies/coding_agent_claims/README.md)**
 | [Watch the narrated replay (2:52)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/coding-agent-claims.mp4)
-| [Three coding agents edit one Go function: 11 public histories, test coverage and narrated replay (2:17)](case_studies/coding_agent_claims/observability/README.md)
+| [Three coding agents edit one function: generated Go tests, a historical Fiber failure and narrated replay (2:08)](case_studies/coding_agent_claims/observability/README.md)
 | [Independent agents, shared curbs: GPU tensor replay (2:20)](case_studies/fleet_interactions/README.md)
 
 In 13 synthetic schedules, checking ownership and revision at publication

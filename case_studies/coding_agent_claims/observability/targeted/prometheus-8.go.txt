@@ -1,0 +1,93 @@
+package scrape
+
+import (
+	"fmt"
+	"github.com/prometheus/common/model"
+	"github.com/prometheus/prometheus/config"
+	"github.com/prometheus/prometheus/model/labels"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+type queueOld struct {
+	testLoop
+	cache *scrapeCache
+}
+
+func (l *queueOld) getCache() *scrapeCache { return l.cache }
+func TestQueueTarget(t *testing.T) {
+	check := func(n int, reuse bool, limit uint, compressed bool) {
+		t.Run(fmt.Sprintf("targets_%d_reuse_%t_limit_%d_zip_%t", n, reuse, limit, compressed), func(t *testing.T) {
+			cfg := &config.ScrapeConfig{ScrapeInterval: model.Duration(3 * time.Second), ScrapeTimeout: model.Duration(time.Second), TargetLimit: limit, EnableCompression: compressed}
+			sp := &scrapePool{config: cfg, activeTargets: map[uint64]*Target{}, loops: map[uint64]loop{}, metrics: newTestScrapeMetrics(t)}
+			ends := map[*Target]*atomic.Bool{}
+			caches := map[*Target]*scrapeCache{}
+			for i := 0; i < n; i++ {
+				label := labels.FromStrings(model.AddressLabel, fmt.Sprintf("localhost:%d", 4000+i))
+				node := &Target{labels: label, discoveredLabels: label}
+				stopped := new(atomic.Bool)
+				old := &queueOld{cache: newScrapeCache(sp.metrics)}
+				old.stopFunc = func() { stopped.Store(true) }
+				ends[node] = stopped
+				caches[node] = old.cache
+				sp.loops[node.hash()] = old
+				sp.activeTargets[node.hash()] = node
+			}
+			done := make(chan *Target, n)
+			sp.newLoop = func(o scrapeLoopOptions) loop {
+				if o.interval != 3*time.Second || o.timeout != time.Second || o.enableCompression != compressed || o.cache == nil || (o.cache == caches[o.target]) != reuse {
+					t.Error("incorrect options")
+				}
+				l := &testLoop{}
+				l.startFunc = func(_, _ time.Duration, _ chan<- error) {
+					if !ends[o.target].Load() {
+						t.Error("overlapping loops")
+					}
+					if (l.getForcedError() != nil) != (limit > 0 && n > int(limit)) {
+						t.Error("limit not enforced")
+					}
+					done <- o.target
+				}
+				return l
+			}
+			sp.restartLoops(reuse)
+			seen := map[*Target]bool{}
+			for i := 0; i < n; i++ {
+				select {
+				case node := <-done:
+					if seen[node] {
+						t.Fatal("duplicate start")
+					}
+					seen[node] = true
+				case <-time.After(3 * time.Second):
+					t.Fatal("restart not observed")
+				}
+			}
+		})
+	}
+	check(1, false, 0, false)
+	check(1, false, 0, true)
+	check(1, false, 2, false)
+	check(1, false, 2, true)
+	check(1, true, 0, false)
+	check(1, true, 0, true)
+	check(1, true, 2, false)
+	check(1, true, 2, true)
+	check(3, false, 0, false)
+	check(3, false, 0, true)
+	check(3, false, 2, false)
+	check(3, false, 2, true)
+	check(3, true, 0, false)
+	check(3, true, 0, true)
+	check(3, true, 2, false)
+	check(3, true, 2, true)
+	check(12, false, 0, false)
+	check(12, false, 0, true)
+	check(12, false, 2, false)
+	check(12, false, 2, true)
+	check(12, true, 0, false)
+	check(12, true, 0, true)
+	check(12, true, 2, false)
+	check(12, true, 2, true)
+}

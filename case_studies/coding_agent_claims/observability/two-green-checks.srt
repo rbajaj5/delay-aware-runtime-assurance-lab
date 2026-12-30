@@ -1,94 +1,84 @@
 1
-00:00:00,000 --> 00:00:06,792
-Three coding agents edit the same function.
-Would testing every pair catch a problem that needs all three?
+00:00:00,000 --> 00:00:07,667
+One file, two requests. One response is plain text.
+The other is compressed. Look at the two labels on the right.
 
 2
-00:00:06,792 --> 00:00:14,708
-Here are three real branches of Fiber. One changes the
-attachment name. Another changes how the file path is buffered.
+00:00:07,667 --> 00:00:14,833
+The same strong tag says these bytes are identical.
+They clearly aren't. Did three edits together cause this?
 
 3
-00:00:14,708 --> 00:00:21,917
-The third adjusts a cache validator for compressed files.
-They all touch the same method, but not the same lines.
+00:00:14,833 --> 00:00:21,667
+We replayed public Go commits as queued edits.
+Each group has three branches that changed the same function.
 
 4
-00:00:21,917 --> 00:00:28,458
-We screened eleven public Go histories. Three hundred
-and sixty-nine groups touched a common source file.
+00:00:21,667 --> 00:00:29,167
+Go routines built the merges in different orders.
+We tested the individual branches, the pairs, and the final tree.
 
 5
-00:00:28,458 --> 00:00:36,292
-Only seventeen passed our stricter check. Each branch had
-to change the same function body relative to both partners.
+00:00:29,167 --> 00:00:37,083
+For a three way conflict, the very same test must pass
+on all six simpler versions, then fail on the combined version.
 
 6
-00:00:36,292 --> 00:00:42,333
-We treated the commits as queued proposals. Three goroutines
-each picked a different last arrival.
+00:00:37,083 --> 00:00:44,333
+The queue looks up the edited function in the Go syntax tree.
+We wrote rules for how specific functions should behave.
 
 7
-00:00:42,333 --> 00:00:50,125
-For every group, all three orders merged cleanly and agreed
-on the final tree. Now, does that tree pass its tests?
+00:00:44,333 --> 00:00:52,625
+For Fiber's file server, the generator crossed six file names
+with four yes or no choices. That's ninety six tests per tree.
 
 8
-00:00:50,125 --> 00:00:57,083
-First, leave out one branch at a time. In every group,
-dropping any branch changed the merged function itself.
+00:00:52,625 --> 00:00:59,708
+Here's one real group. The project's selected tests passed
+on every version. Now try our focused tests.
 
 9
-00:00:57,083 --> 00:01:03,625
-Start with the three branches. These are real test runs,
-not predictions from the history of the project.
+00:00:59,708 --> 00:01:08,167
+Twelve cases failed on A alone, B alone, and their pair.
+All twelve requested an entire compressed file with a preset tag.
 
 10
-00:01:03,625 --> 00:01:09,917
-Each pair passed. Notice the counts differ, because
-the branches bring their own tests along with the code.
+00:01:08,167 --> 00:01:14,875
+Here is that pair again. After decompression the text matches.
+But the bytes sent over the wire are different.
 
 11
-00:01:09,917 --> 00:01:16,708
-The queue check ran the proposed three-way merge.
-All twenty-four tests passed. Nothing new to block here.
+00:01:14,875 --> 00:01:22,667
+Now include branch C. That little W marks a weak tag.
+The server no longer promises identical bytes.
 
 12
-00:01:16,708 --> 00:01:24,375
-But did those tests exercise the function that changed?
-In Fiber they reached forty-six of fifty-two instrumented blocks.
+00:01:22,667 --> 00:01:29,917
+Every version with C passed. The targeted test exposed
+historical behavior, but the pair already showed it.
 
 13
-00:01:24,375 --> 00:01:31,208
-Now look at an older server constructor. The selected tests
-passed, yet never entered the edited function.
+00:01:29,917 --> 00:01:35,958
+What about functions the old tests never called?
+Look at these two versions of a server constructor.
 
 14
-00:01:31,208 --> 00:01:38,458
-Same green check. Very different evidence.
-Coverage shows what ran, not whether every behavior was correct.
+00:01:35,958 --> 00:01:43,875
+Testing invalid configurations reached both constructors.
+In Fiber we caught the problem while covering fewer blocks.
 
 15
-00:01:38,458 --> 00:01:46,083
-Here is every group, including the ones we couldn't evaluate.
-A missing dependency or a runtime abort is not a pass.
+00:01:43,875 --> 00:01:52,375
+Only seven of seventeen groups had complete comparisons.
+Missing builds, interrupted runs, and untested groups stay unknown.
 
 16
-00:01:46,083 --> 00:01:52,292
-The two amber groups passed every test we ran.
-But the tests never called the shared constructor.
+00:01:52,375 --> 00:02:00,458
+Four hundred and twenty cases passed all six controls.
+Not one failed only on the triple. These cases aren't independent.
 
 17
-00:01:52,292 --> 00:01:59,875
-Nine groups passed throughout. Only seven reached the edited
-function in every run. We found no new three-way failure.
-
-18
-00:01:59,875 --> 00:02:07,583
-For a live queue, check the proposed tree against the current
-revision. When coverage is missing, request a targeted test.
-
-19
-00:02:07,583 --> 00:02:16,833
-These are recombinations of public commits, not recorded agent
-sessions. This experiment cannot establish that pairs are enough.
+00:02:00,458 --> 00:02:07,750
+The useful change here was what we tested.
+The queue tells us which edits to combine, not what's correct.

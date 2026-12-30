@@ -1,0 +1,47 @@
+package etcdserver
+
+import (
+	"fmt"
+	"go.etcd.io/etcd/server/v3/config"
+	"go.uber.org/zap"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestQueueTarget(t *testing.T) {
+	check := func(name string, size uint, blocked bool) {
+		t.Run(fmt.Sprintf("node_%s_size_%d_file_%t", name, size, blocked), func(t *testing.T) {
+			path := t.TempDir()
+			if blocked {
+				path = filepath.Join(path, "file")
+				if err := os.WriteFile(path, []byte("sentinel"), 0600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			cfg := config.ServerConfig{Logger: zap.NewNop(), Name: name, DataDir: path, NewCluster: true, MaxRequestBytes: size}
+			srv, err := NewServer(cfg)
+			if err == nil || srv != nil {
+				t.Fatal("accepted invalid bootstrap configuration")
+			}
+			if !blocked && !strings.Contains(err.Error(), name) {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if blocked {
+				b, e := os.ReadFile(path)
+				if e != nil || string(b) != "sentinel" {
+					t.Fatal("overwrote regular file")
+				}
+			}
+		})
+	}
+	check("node-1", 1024, false)
+	check("node-1", 1024, true)
+	check("local node", 1024, false)
+	check("local node", 1024, true)
+	check("node-1", 16777216, false)
+	check("node-1", 16777216, true)
+	check("local node", 16777216, false)
+	check("local node", 16777216, true)
+}

@@ -1,6 +1,6 @@
 # Three proposals, one Go function
 
-[Watch the narrated replay](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4) · [Captions](../two-green-checks.srt) · [Case study](../README.md)
+[Watch the narrated replay](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/4356d415049338c9b13814d442105ebef13454ec/case_studies/coding_agent_claims/observability/two-green-checks.mp4) · [Captions](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/4356d415049338c9b13814d442105ebef13454ec/case_studies/coding_agent_claims/observability/two-green-checks.srt) · [Case study](../README.md)
 
 **Question.** When the individual branches and every pair pass, does adding the
 third branch expose a new failing test? Use the same named suite on A, B, C,

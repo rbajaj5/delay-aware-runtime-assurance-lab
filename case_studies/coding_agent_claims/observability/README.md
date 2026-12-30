@@ -1,14 +1,49 @@
-# Three coding agents edit the same Go function
+# Three coding agents edit one function. What should the queue test?
+
+**A new test caught a real historical problem, but it did not take three
+edits to expose it.** In Fiber, two different responses carried the same
+strong cache tag. The selected upstream tests passed. Our generated test
+failed on A, B and the pair AB, then passed with C included.
+
+[![Compare the two HTTP responses and their identical tags.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+
+**[Watch the narrated replay (2:08)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [Captions](two-green-checks.srt) · [Results and reproduction](targeted/)
+· [Generated Fiber test](targeted/fiber-1.go.txt) · [Go verifier](go/verifyqueue/)
+
+**0:00** Two responses · **0:15** Three branches · **0:37** Test generation
+· **0:53** Seven snapshots · **1:08** The tag change · **1:30** Coverage
+· **1:44** Results and limits
+
+The Go harness used public commits as proposals, not recorded agent sessions.
+It selected a hand-written rule for the shared function, generated test
+inputs, then ran the same test source on individual branches, pairs and the
+combined tree. **Seven of 17 groups** had complete targeted runs. Of 444
+group and test combinations, **420** passed all six simpler versions.
+**None** failed only on the triple. The other ten groups remain inconclusive.
+The cases are not independent; this is not a production failure rate.
+
+**What helped?** Testing a specific behavior, not covering more lines.
+The generated tests reached fewer blocks in Fiber's `SendFile` than the
+selected upstream tests (33 vs. 46 of 52), but compared both representations.
+In two etcd constructors they reached code that the earlier tests missed.
+The queue identifies which edits belong together. These data do not show
+that joint testing outperforms pairwise testing.
+
+**Check locally without running any upstream code:** from [go/](go/),
+`go run ./verifyqueue` checks the saved tree references, test hashes, tags
+and verdicts. It checks consistency, not the authenticity of a run.
+See [all 119 slots](targeted/cells.csv) or [replay public commits](targeted/).
+
+## Earlier study: three coding agents edit the same Go function
 
 **Did all three pairs pass while the combined change failed?** No, not in
 the **9 groups** with complete test results. Of those, only **7** exercised
 the shared function on all seven snapshots. Another **8** groups have no
 test verdict. No bug was injected.
 
-[![Watch the replay comparing test coverage in Fiber and etcd.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
-
-**[Watch the narrated replay (2:17)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
-· [Captions](two-green-checks.srt) · [Results and reproduction](same-function/)
+**[Watch the earlier replay (2:17)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/4356d415049338c9b13814d442105ebef13454ec/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [Captions](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/4356d415049338c9b13814d442105ebef13454ec/case_studies/coding_agent_claims/observability/two-green-checks.srt) · [Results and reproduction](same-function/)
 · [All 17 groups](same-function/groups.csv) · [Go worker code](go/history/same_tests.go)
 
 **0:00** Fiber edits · **0:22** Screening · **0:36** Concurrent merges
@@ -476,8 +511,8 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [same-function film](same_film.py) checks the saved data through
-[same_report.py](same_report.py) before drawing the diagrams and
+The [targeted test film](target_film.py) checks the saved data through
+[target_report.py](target_report.py) before drawing the diagrams and
 adding locally synthesized narration. It is not a live agent recording.
 The older scripts supply rendering helpers and target the same output filenames.
 
@@ -485,12 +520,12 @@ With the [original film dependencies](../README.md#rebuild-the-video),
 run from this directory:
 
 ```sh
-python same_report.py
-python same_film.py --voice PATH_TO_KOKORO_ASSETS
-python same_film.py --preview
-python same_film.py --render
+python target_report.py
+python target_film.py --voice PATH_TO_KOKORO_ASSETS
+python target_film.py --preview
+python target_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
 captions, a separate SRT, and a PNG poster. Rendering and muxing the
-3,284 frames took 46.36 s, excluding replay and speech synthesis.
+3,066 frames took 41.75 s, excluding replay and speech synthesis.

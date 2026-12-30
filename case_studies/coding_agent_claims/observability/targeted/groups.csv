@@ -1,0 +1,18 @@
+group,function,expected,A,B,C,AB,AC,BC,ABC,result,clean_controls,joint_only,new_cases,hit,blocks,diff_span_overlap,source
+etcd-1,etcdmain/config.go:newConfig,1,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,incomplete,0,0,,0,0,,5c635c03364fa35654f42f9e20638a78e7f33bf902ed2c69a830bd91ef6d1e8e
+etcd-2,etcdmain/config.go:NewConfig,1,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,incomplete,0,0,,0,0,,50d6fa28d450b20fbd027167830bdf733820eab0c016ae9c4793c0e89f76245e
+etcd-3,etcdserver/server.go:NewServer,4,pass,pass,pass,pass,pass,pass,pass,all pass,4,0,,8,44,A,20d78cacdf955bcd5f2bd9ffedf20725e500dd5d301760d5edbf343c16949490
+etcd-4,server/etcdserver/server.go:NewServer,8,pass,pass,pass,pass,pass,pass,pass,all pass,8,0,,20,116,B,1245f8b7c122602f395921f9a34578f33f39396cde187679d06d7e049116e101
+etcd-5,server/storage/mvcc/kvstore_compaction.go:(*store).scheduleCompaction,36,pass,pass,pass,pass,pass,pass,pass,all pass,36,0,,24,25,ABC,0adc1684bd419b4c459b8de3fde7da1305bf8d53f1c2d0530b0b0044c527273b
+fiber-1,res.go:(*DefaultRes).SendFile,96,failed,failed,pass,failed,pass,pass,pass,earlier failure only,84,0,,33,52,ABC,9298af1ceaf2e94f851cec373ebdb1d3ba7ced6dc2192e712013f223795affe7
+fiber-2,res.go:(*DefaultRes).SendFile,96,failed,failed,pass,failed,pass,pass,pass,earlier failure only,84,0,,33,52,ABC,9298af1ceaf2e94f851cec373ebdb1d3ba7ced6dc2192e712013f223795affe7
+go-1,reflect_map.go:(*sortKeysMapEncoder).Encode,5,failed,failed,failed,failed,failed,failed,failed,incomplete,0,0,,0,0,,9f3e7fc81de40efb3371197a6d72b4fb0df4a89cf0b687cdc1bb0a080cd4fb38
+prometheus-1,cmd/prometheus/main.go:(*flagConfig).setFeatureListOptions,336,timeout,timeout,timeout,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,46d2bf1d505cb8400d987fc5916915627c6cab9643c87335b5edd34cc961144c
+prometheus-2,cmd/prometheus/main.go:(*flagConfig).setFeatureListOptions,336,timeout,timeout,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,46d2bf1d505cb8400d987fc5916915627c6cab9643c87335b5edd34cc961144c
+prometheus-3,cmd/prometheus/main.go:main,,no-result,no-result,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,
+prometheus-4,cmd/prometheus/main.go:main,,no-result,no-result,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,
+prometheus-5,cmd/prometheus/main.go:main,,no-result,no-result,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,
+prometheus-6,cmd/prometheus/main.go:main,,no-result,no-result,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,
+prometheus-7,cmd/prometheus/main.go:main,,no-result,no-result,no-result,no-result,no-result,no-result,no-result,incomplete,0,0,,,,,
+prometheus-8,scrape/scrape.go:(*scrapePool).restartLoops,24,pass,pass,pass,pass,pass,pass,pass,all pass,24,0,,16,17,ABC,51d428396e90599756e4b4bbe0c4134018074b7df49f4b80c85025cb42b4e9a3
+prometheus-9,tsdb/querier.go:(*blockBaseSeriesSet).Next,180,pass,pass,pass,pass,pass,pass,pass,all pass,180,0,,35,38,ABC,922b8d495b473b160f8977d05a48f4aef25066e8dcddb726626e8c92e9234c1b

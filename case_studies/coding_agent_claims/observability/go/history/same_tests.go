@@ -81,6 +81,11 @@ func (h history) exportTree(tree, dir string) {
 }
 
 type evaluation struct {
+	Observations            map[string]string `json:",omitempty"`
+	Generated               string            `json:",omitempty"`
+	Cases                   []string          `json:",omitempty"`
+	Failures                []string          `json:",omitempty"`
+	HitLines                []int             `json:",omitempty"`
 	Tree, Function          string
 	Suite                   suiteSpec
 	Status                  string
@@ -136,13 +141,18 @@ func coverage(dir, profile string, ev *evaluation) {
 				ev.Blocks++
 				if v > 0 {
 					ev.Covered++
+					if ev.Generated != "" {
+						for lineNo := a; lineNo <= c; lineNo++ {
+							ev.HitLines = append(ev.HitLines, lineNo)
+						}
+					}
 				}
 			}
 		}
 	}
 }
 
-func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time.Duration) evaluation {
+func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time.Duration, generated []byte) evaluation {
 	work, err := os.MkdirTemp(root, "s-")
 	must(err)
 	defer os.RemoveAll(work)
@@ -152,6 +162,16 @@ func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time
 		dir = filepath.Join(work, "src", "github.com", "coreos", "etcd")
 	}
 	h.exportTree(ev.Tree, dir)
+	if ev.Generated != "" {
+		if len(generated) == 0 {
+			panic("missing generated test")
+		}
+		f, err := os.OpenFile(filepath.Join(dir, ev.Suite.Package, "zz_queue_target_test.go"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+		must(err)
+		_, err = f.Write(generated)
+		must(err)
+		must(f.Close())
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	profile := filepath.Join(work, "blocks.out")
@@ -191,8 +211,27 @@ func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time
 	ok := false
 	if !fetch {
 		for _, line := range bytes.Split(out, []byte{'\n'}) {
-			var v struct{ Test, Action string }
-			if json.Unmarshal(line, &v) != nil || strings.Contains(v.Test, "/") {
+			var v struct{ Test, Action, Output string }
+			if json.Unmarshal(line, &v) != nil {
+				continue
+			}
+			if strings.Contains(v.Test, "/") {
+				if ev.Generated != "" {
+					if _, tags, ok := strings.Cut(v.Output, "queue-tags "); ok {
+						if ev.Observations == nil {
+							ev.Observations = map[string]string{}
+						}
+						ev.Observations[v.Test] = strings.TrimSpace(tags)
+					}
+					switch v.Action {
+					case "pass":
+						ev.Cases = append(ev.Cases, v.Test)
+					case "fail":
+						ev.Failures = append(ev.Failures, v.Test)
+					case "skip":
+						ev.Skipped = append(ev.Skipped, v.Test)
+					}
+				}
 				continue
 			}
 			if v.Test == "" {
@@ -211,6 +250,8 @@ func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time
 			}
 		}
 		coverage(dir, profile, &ev)
+		slices.Sort(ev.HitLines)
+		ev.HitLines = slices.Compact(ev.HitLines)
 		if err == nil && ok && len(ev.Passed) > 0 {
 			ev.Status = "pass"
 		} else if len(ev.Failed) > 0 {
@@ -226,10 +267,12 @@ func (h history) suite(root, cache string, ev evaluation, fetch bool, limit time
 		fmt.Printf("%s: diagnostic in ignored cache\n", ev.Tree[:9])
 	}
 	slices.Sort(ev.Passed)
+	slices.Sort(ev.Cases)
+	slices.Sort(ev.Failures)
 	return ev
 }
 
-func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, only string) {
+func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, only string, targeted bool) {
 	h, meta, rs := screenOverlap(root, mirrors, out, name)
 	book := runBook{meta.Source, runtime.Version(), h.git("--version"), runtime.GOOS, runtime.GOARCH, nil, map[string]evaluation{}}
 	var prior runBook
@@ -253,6 +296,10 @@ func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, on
 		eval evaluation
 	}
 	jobs := make(chan job, len(rs)*7)
+	sources := map[string][]byte{}
+	if targeted {
+		limit = 16 * time.Minute
+	}
 	seen := map[string]bool{}
 	keep := map[int]bool{}
 	if only != "" {
@@ -272,6 +319,15 @@ func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, on
 		ids := cells(r, tips)
 		fn := meta.Functions[i][0]
 		file, _, _ := strings.Cut(fn, ":")
+		if targeted && keep[i+1] {
+			src := h.generate(fn, ids[6])
+			if old := sources[fn]; old != nil && !bytes.Equal(old, src) {
+				panic("test source drift")
+			}
+			sources[fn] = src
+			must(os.WriteFile(filepath.Join(out, fmt.Sprintf("group-%02d.go.txt", i+1)), src, 0600))
+			writeJSON(filepath.Join(out, fmt.Sprintf("lines-%02d.json", i+1)), h.addedLines(ids, file))
+		}
 		item := observation{Group: i + 1}
 		for j, id := range ids {
 			key := id + " " + fn
@@ -280,7 +336,12 @@ func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, on
 				continue
 			}
 			seen[key] = true
-			jobs <- job{key, evaluation{Tree: id, Function: fn, Suite: spec(name, file)}}
+			ev := evaluation{Tree: id, Function: fn, Suite: spec(name, file)}
+			if targeted {
+				ev.Generated = sourceID(sources[fn])
+				ev.Suite.Pattern = "^TestQueueTarget$"
+			}
+			jobs <- job{key, ev}
 		}
 		book.Groups = append(book.Groups, item)
 	}
@@ -290,12 +351,13 @@ func runSame(root, mirrors, out, name string, workers int, fetch bool, retry, on
 	for range workers {
 		go func() {
 			for j := range jobs {
-				j.eval = h.suite(root, cache, j.eval, fetch, limit)
+				j.eval = h.suite(root, cache, j.eval, fetch, limit, sources[j.eval.Function])
 				done <- j
 			}
 		}()
 	}
 	counts := map[string]int{}
+	fmt.Println("scheduled:", len(seen), "workers:", workers)
 	for range seen {
 		j := <-done
 		book.Checks[j.key] = j.eval
