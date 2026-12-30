@@ -2,7 +2,21 @@
 
 **Cyber-physical security and control systems**  |  Ravi Bajaj
 
-**[New film: Beyond pairs, 16,384 simulated drones (3:37)](case_studies/swarm_scale/README.md)**
+**[New film: Who can write? Personal agents sharing workspaces (3:11)](case_studies/personal_agent_rta/README.md)**
+
+Two successful ATIF requests can conceal a single-writer violation.
+Across 512 synthetic outages, using a tensor to choose which owner to
+check finished 41.38 jobs versus 40.65 for oldest first, with no
+conflicting grants observed in either arm. A full lookup table finished
+41.47. Reversing job speeds made the learned ranking worse than oldest first.
+
+[![Who can write? Open the narrated personal-agent replay](case_studies/personal_agent_rta/who-can-write.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)
+
+[Watch the MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/personal_agent_rta/who-can-write.mp4)
+| [Experiment and results](case_studies/personal_agent_rta/README.md)
+| [ATIF v2.0 traces](case_studies/personal_agent_rta/traces/)
+
+**[Earlier film: Beyond pairs, 16,384 simulated drones (3:37)](case_studies/swarm_scale/README.md)**
 
 Can 512 block reports preserve the full queue monitor? They matched every
 decision in two GPU sweeps, but matching the monitor did not prevent

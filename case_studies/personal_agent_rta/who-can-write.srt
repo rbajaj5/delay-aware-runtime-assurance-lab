@@ -1,0 +1,134 @@
+1
+00:00:00,000 --> 00:00:06,833
+Two personal agents got permission to write.
+The trouble is, they got the same workspace at the same time.
+
+2
+00:00:06,833 --> 00:00:14,625
+Imagine forty eight people, each with their own assistant.
+No swarm, no group chat. Just four shared workspaces.
+
+3
+00:00:14,625 --> 00:00:22,250
+Here's one synthetic replay. Agent twelve starts a sync at tick six.
+Agent thirty three is waiting to run a build.
+
+4
+00:00:22,250 --> 00:00:28,583
+At tick nine, routine status reports disappear.
+The four tick timer expires a tick later.
+
+5
+00:00:28,583 --> 00:00:34,958
+Both requests look successful in the agent traces.
+The workspace audit shows three ticks of overlap.
+
+6
+00:00:34,958 --> 00:00:41,792
+A platform admin needs that shared view.
+A granted request is not the same thing as a finished job.
+
+7
+00:00:41,792 --> 00:00:47,458
+Could we check who actually finished?
+During the outage, we can afford one live check per tick.
+
+8
+00:00:47,458 --> 00:00:54,500
+We start with seven hundred and sixty eight timed tool calls
+recorded in the agent trajectory interchange format.
+
+9
+00:00:54,500 --> 00:01:03,000
+The tensor has three axes. Job type, last confirmed busy age,
+and time since the grant. We hide some cells before fitting.
+
+10
+00:01:03,000 --> 00:01:10,250
+The model estimates which jobs have finished.
+That score buys a place in line for a check, not permission to write.
+
+11
+00:01:10,250 --> 00:01:17,125
+Back at tick ten, the model picks workspace B.
+The live check confirms it's free. Agent five gets in.
+
+12
+00:01:17,125 --> 00:01:23,833
+At tick thirteen, workspace D is confirmed free.
+Now thirty three can start without overlapping twelve.
+
+13
+00:01:23,833 --> 00:01:30,083
+Two ticks later, D ranks first again.
+This time the check says busy. The next agent has to wait.
+
+14
+00:01:30,083 --> 00:01:35,167
+One tick later, the check comes back clear.
+The guard lets agent two start.
+
+15
+00:01:35,167 --> 00:01:41,875
+The same two requests still succeed.
+Only the second start time changed. The overlap is gone.
+
+16
+00:01:41,875 --> 00:01:49,792
+In this replay, both ways of choosing checks finish forty three jobs.
+One example can't tell us which scheduler does better.
+
+17
+00:01:49,792 --> 00:01:57,917
+We ran five hundred and twelve matched outage schedules on a GPU.
+Count finished jobs by tick forty eight, not just grants.
+
+18
+00:01:57,917 --> 00:02:04,583
+Timeouts finish almost forty three jobs on average.
+But every schedule has at least one conflicting grant.
+
+19
+00:02:04,583 --> 00:02:10,542
+Letting a prediction clear the lock on its own
+still causes violations in twenty five schedules.
+
+20
+00:02:10,542 --> 00:02:19,250
+Waiting for routine confirmation avoids those violations.
+It also leaves more than fourteen jobs unfinished, on average.
+
+21
+00:02:19,250 --> 00:02:26,792
+For a fairer test, give four policies fifteen live checks each.
+None grants an occupied workspace in this experiment.
+
+22
+00:02:26,792 --> 00:02:35,500
+Tensor ranking finishes point seven three more jobs than oldest first.
+Against a masked lookup table, the gain is just point one two.
+
+23
+00:02:35,500 --> 00:02:43,625
+Give that table all the calibration cells, and it wins by a little.
+A simpler method can work just as well with good records.
+
+24
+00:02:43,625 --> 00:02:50,875
+Now switch which job types run long, without retraining.
+The tensor loses nearly two jobs to oldest first.
+
+25
+00:02:50,875 --> 00:02:58,292
+Take away the live checks, and the protected gain disappears.
+A prediction can't substitute for a missing receipt.
+
+26
+00:02:58,292 --> 00:03:05,208
+For the builder, measure finished work and the cost of waiting.
+For the admin, check the grant against the actual owner.
+
+27
+00:03:05,208 --> 00:03:10,792
+Let inference choose where to look.
+Let current evidence decide who gets to write.
