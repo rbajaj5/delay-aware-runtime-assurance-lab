@@ -1,0 +1,41 @@
+{
+  "revision": "ffb6ee72272a7b4e3e63b5cd966f34f626a610be",
+  "node": "24.24.0",
+  "chunkBytes": 127,
+  "matchedWholeBuffer": true,
+  "files": {
+    "traces/all.atif-e.jsonl": [],
+    "traces/all.atif.jsonl": [],
+    "traces/q07-fenced.atif-e.jsonl": [],
+    "traces/q07-fenced.atif.jsonl": [],
+    "traces/q07-proof_only.atif-e.jsonl": [],
+    "traces/q07-proof_only.atif.jsonl": [],
+    "traces/q07-timeout.atif-e.jsonl": [],
+    "traces/q07-timeout.atif.jsonl": [],
+    "traces/q10-fenced.atif-e.jsonl": [],
+    "traces/q10-fenced.atif.jsonl": [],
+    "traces/q10-proof_only.atif-e.jsonl": [],
+    "traces/q10-proof_only.atif.jsonl": [],
+    "traces/q10-timeout.atif-e.jsonl": [],
+    "traces/q10-timeout.atif.jsonl": [],
+    "evidence/retry.atif-e.jsonl": [],
+    "evidence/retry.atif.jsonl": []
+  },
+  "controls": {
+    "missingDestination": [],
+    "replayedEvent": [
+      {
+        "rule_id": "duplicate-event-id",
+        "severity": "WARNING",
+        "line": 19
+      }
+    ],
+    "malformedJson": [
+      {
+        "rule_id": "invalid-json",
+        "severity": "ERROR",
+        "line": 19
+      }
+    ]
+  }
+}

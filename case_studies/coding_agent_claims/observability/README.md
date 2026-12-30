@@ -1,5 +1,8 @@
 # When both coding agents report success, did both changes survive?
 
+**[Run the Go replay](go/README.md)** · [One write or two?](#one-write-or-two)
+· [Harbor ATIF adapter checks](evidence/README.md)
+
 [![Watch the narrated ATIF replay: two coding agents report success while the cache setting disappears.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
 **[Watch: Two green checks, one lost edit (2:40)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
@@ -18,6 +21,44 @@ to review.
 [Watch the original 2:52 replay](../README.md) · [Open case 07: timeout](traces/q07-timeout.atif.jsonl) · [Open case 07: guarded](traces/q07-fenced.atif.jsonl) · [All 39 sessions](sessions.csv)
 
 ![Two agents, one file. A's claim expires while its base revision still matches. The timeout accepts its change, then B overwrites it. The guard rejects it for review.](case07.png)
+
+## One write or two?
+
+In [case 07](traces/q07-timeout.atif-e.jsonl), A writes at tick 6 and B
+overwrites A at tick 7. Suppose the collector sees B's request twice.
+Did B actually write again?
+
+| What the collector sees | B's write attempts | Total attempts, A + B | Final file |
+|---|---:|---:|---|
+| Original trace | 1 | 2 | B only |
+| Same request event and same destination record delivered twice | 1 | 2 | B only |
+| [B retries at tick 8](evidence/retry.atif-e.jsonl) with the same contents but a new action ID and commit record | 2 | 3 | B only |
+
+Counting deliveries overcounts the replay. Grouping by file contents hides
+the retry. **The final file cannot tell these histories apart.** The retry
+is a separate synthetic example, not a 40th trial or an extra lost edit.
+
+We challenged **all 69 write attempts** in the original 39 sessions, one
+at a time. Replaying a request and its destination record left **69/69**
+audits unchanged. Removing the destination record produced **69/69 unknown**
+outcomes. A conflicting second record under the same destination sequence
+number was rejected **69/69** times. These are deterministic checks of the
+audit rules, not field reliability estimates.
+
+**For an agent developer:** follow action IDs across retries. Two records can
+also describe different parts of one operation: in our Claude Code example,
+[Harbor #58](https://github.com/harbor-framework/atif/pull/58) grouped a
+compaction boundary and summary into one step and kept both source IDs.
+
+**For a platform operator:** trace who spawned the worker
+([Harbor #44](https://github.com/harbor-framework/atif/pull/44)), then
+check the destination separately. The [TypeScript validator in #57](https://github.com/harbor-framework/atif/pull/57)
+warned about a duplicate event ID but returned **no finding** when B's
+destination record was missing. That's valid format, insufficient evidence.
+Only the destination can enforce the claim and revision checks.
+
+[Per-write checks](evidence/challenges.csv) · [Go replay](go/delivery.go) ·
+[Three upstream proposals vs. the released SDK, with reproduction steps](evidence/README.md)
 
 ## Debug the handoff
 
@@ -101,6 +142,23 @@ the evidence; it does not enforce the policy.
 
 ## Reproduce and challenge the result
 
+**Go, standard library only.** From this directory:
+
+```sh
+cd go
+go test -count=1 ./...
+go run .
+go run . -audit ../traces/q07-timeout.atif-e.jsonl
+go run . -audit ../evidence/retry.atif-e.jsonl
+```
+
+The [Go implementation](go/README.md) regenerates all 39 sessions from
+the schedules, exports both ATIF forms and checks every write under three
+delivery faults. The last two commands read saved data instead. Look for
+`writes` changing from 2 to 3 while `lost=A` and `stored=B` stay fixed.
+
+### Independent Python reference
+
 From this directory, run the **standard-library audit** directly on the
 consolidated export. It does not read the simulation, its labels or the
 outcome tables. It regenerates both CSV files.
@@ -115,6 +173,7 @@ To rebuild in an isolated Python 3.12 environment:
 python -m pip install -r requirements.txt
 python export_replay.py
 python audit.py
+python delivery.py
 python -m unittest discover -s . -v
 python schema_check.py
 ```
@@ -130,8 +189,9 @@ uses Pillow and Segoe UI.
 
 **Validation:** 39 sessions, 78 trajectories, 147 steps and 142 destination
 records in the consolidated batch. Both forms of the batch and six example
-pairs passed the SDK and JSON Schema checks. Examples are excerpts, not
-additional trials. Validation of the file format is not verification of a
+pairs passed the SDK and JSON Schema checks, as did the separate retry
+pair. The six originals are excerpts, not additional trials. Validation
+of the file format is not verification of a
 controller. This is a single-file snapshot model without Git merges, real
 latencies, or review service. Missing lines are losses only because neither
 writer was meant to delete a line. The schedules are not a prevalence estimate.

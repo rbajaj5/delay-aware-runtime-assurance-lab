@@ -1,0 +1,68 @@
+{
+  "44": {
+    "compactions": [
+      {
+        "event_ids": [
+          "b"
+        ],
+        "summary": "Conversation compacted",
+        "tokens_after": null
+      },
+      {
+        "event_ids": [
+          "s"
+        ],
+        "summary": "Inspect settings before writing.",
+        "tokens_after": null
+      }
+    ],
+    "parents": {
+      "rollout-desk": null,
+      "rollout-peer": null,
+      "rollout-worker": "desk"
+    },
+    "version": "7ce19d6b04e1649c5c2c7891eb5f0eafb1e78123"
+  },
+  "58": {
+    "compactions": [
+      {
+        "event_ids": [
+          "b",
+          "s"
+        ],
+        "summary": "Inspect settings before writing.",
+        "tokens_after": 720
+      }
+    ],
+    "parents": {
+      "rollout-desk": null,
+      "rollout-peer": null,
+      "rollout-worker": null
+    },
+    "version": "c93bfb2ed9918b6b9657dc32e45ee796163b7c20"
+  },
+  "stock": {
+    "compactions": [
+      {
+        "event_ids": [
+          "b"
+        ],
+        "summary": "Conversation compacted",
+        "tokens_after": null
+      },
+      {
+        "event_ids": [
+          "s"
+        ],
+        "summary": "Inspect settings before writing.",
+        "tokens_after": null
+      }
+    ],
+    "parents": {
+      "rollout-desk": null,
+      "rollout-peer": null,
+      "rollout-worker": null
+    },
+    "version": "2.0.0"
+  }
+}
