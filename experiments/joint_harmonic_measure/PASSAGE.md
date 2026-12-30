@@ -2,7 +2,7 @@
 
 **Exploratory GPU follow-up.** Can one changing boundary dominate a learning signal? Can a queue look stable even after the critical path has changed? These are separate experiments. The first reuses the neural study's data. The second uses synthetic service times, not neural activations.
 
-**[Watch the narrated queue replay (MP4, 2:03)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer)
+**[Watch the narrated replay and policy test (MP4, 4:00)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer) · [GPU intervention results](POLICY.md)
 
 ![Critical path overlap versus finish changes, variance explained by time blocks, and paired forecast gains](results/passage.png)
 
@@ -90,7 +90,7 @@ The finish $T=T_{nn}$ is a maximum over up/right path sums. The maximizing path 
 | 128 | 47.92% | 1.20% | 4.79% |
 | 512 | 35.00% | 0.53% | 4.89% |
 
-For 1,024 independent pairs per size, the columns average $|\pi\cap\pi'|/(2n-1)$, $|T'-T|/T$ and $(T'-\sum_{v\in\pi} W'_v)/T'$. At 512, the respective pointwise 95% bootstrap intervals are [33.91, 36.10]%, [0.501, 0.550]% and [4.84, 4.95]%. The last gap is nonnegative by maximization: it is a **retrospective undercount**, not delay caused by an intervention. A stable relative finish alone is weak evidence; at full resampling that change is still just 1.02%, but finish correlation falls from .719 at 10% to −.036 at 100%. A monitor that relies on a stale dependency chain should consider recomputing it. No policy or failure-prevention effect was tested.
+For 1,024 independent pairs per size, the columns average $|\pi\cap\pi'|/(2n-1)$, $|T'-T|/T$ and $(T'-\sum_{v\in\pi} W'_v)/T'$. At 512, the respective pointwise 95% bootstrap intervals are [33.91, 36.10]%, [0.501, 0.550]% and [4.84, 4.95]%. The last gap is nonnegative by maximization: it is a **retrospective undercount**, not delay caused by an intervention. A stable relative finish alone is weak evidence; at full resampling that change is still just 1.02%, but finish correlation falls from .719 at 10% to −.036 at 100%. A monitor that relies on a stale dependency chain should consider recomputing it. That comparison was observational. The [subsequent policy test](POLICY.md) changes the order before the first release.
 
 ### When would the old path give the wrong answer?
 
@@ -104,7 +104,7 @@ The [film](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assuran
 
 **Why this matters for runtime assurance (RTA).** The old path gives a lower bound: if it is already late, the queue is late. The converse fails. At this **post hoc** deadline the old path cleared all 1,024 updated queues, but **329** actually finished late. This count depends on the chosen deadline. It is not a measured improvement from deploying a controller.
 
-A proposed monitor would refresh service bounds and recompute both dependencies (job arrival and server availability) before the next release. If it cannot establish an on-time finish, it could hold and replan. The replay knows every updated service time. A live system would need valid bounds, time to compute, and an evaluation of the cost of holding.
+**Follow-up intervention.** A [separate GPU experiment](POLICY.md) tests whether holding and replanning can help when service updates are incomplete. On 1,024 fresh queues with half the updates visible, the original order missed 337 deadlines. Waiting alone missed 380; selectively comparing a second release order missed 227. Higher overhead reversed the result. The forecasts are estimates, not certified service bounds.
 
 ### What survives aggregation?
 
@@ -114,7 +114,13 @@ A proposed monitor would refresh service bounds and recompute both dependencies 
 
 With 8,192 pairs **per block**, the estimated shares at 1, 2, 4, 8 and 16 blocks were 1, .921, .843, .725 and .737. At 16 the interval is [.651, .822], versus 1.006 [.926, 1.094] for a fixed path whose true share is one. The estimator is not clipped; sampling error can give values above one or nonmonotone estimates. The 2-block fixed-path interval narrowly missed one. Use pointwise intervals, not simultaneous bands. [Block results](results/passage_blocks.csv)
 
+### Blackness of the noise
+
+**Foundations.** Boris Tsirelson and Anatoly Vershik constructed [examples of non-Fock factorizations](https://doi.org/10.1142/S0129055X98000045) in 1998. The direct link to our block calculation is [Tsirelson's 2004 survey, Corollary 7a3(b) and (c)](https://arxiv.org/pdf/math/0402431#page=70); see also [Himwich and Parekh, Proposition 2.1 and Corollary 2.2](https://arxiv.org/pdf/2404.16801#page=9). For a centered square-integrable observable on the unit interval, the sum of its conditional expectations on successively finer dyadic time intervals converges in mean square to its projection onto the linear part of the noise (the first chaos). Blackness means this projection vanishes for every such observable. A single finite partition is not that limit.
+
 [Himwich and Parekh](https://arxiv.org/abs/2404.16801) prove blackness for the **directed landscape**: its time-noise factorization admits no nonzero square-integrable additive random variable. This does not mean that observable values must be uncorrelated, or that a finite grid has no linear component. One statistic at fixed size, path changes and a declining workload correlation do not prove blackness. In particular, our 16-block result still has substantial additive signal. No such theorem is asserted for the ReLU meter.
+
+**Why this differs from stochastic resonance.** Blackness concerns what can be decomposed additively across every split of time. [Stochastic resonance](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.70.223) concerns the response of a system to a weak input: can an intermediate noise level improve detection compared with less or more noise? Our replacement sweep keeps the marginal service law fixed and changes how closely two grids agree. It does not inject a weak signal or measure its detectability. Neither the scheduling improvement nor the loss of path overlap establishes resonance.
 
 [All probabilities and intervals](results/passage.csv) · [Paired runs](results/passage_pairs.csv) · [GPU run](results/passage_run.json). Resample independent pairs (4,000 bootstrap draws for path and workload summaries, 1,000 for block projections). Different probabilities on a single grid are coupled. The three scales are not a scaling-limit test.
 

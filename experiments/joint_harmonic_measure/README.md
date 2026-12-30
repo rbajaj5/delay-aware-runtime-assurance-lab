@@ -14,7 +14,9 @@ Using the fastest-moving gate instead of the mean gave no clear forecast gain on
 
 [![Watch the narrated replay: two critical paths, nearly the same finish](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
 
-**[Watch the narrated MP4 (2:03)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [How the old path can miss a deadline](PASSAGE.md#when-would-the-old-path-give-the-wrong-answer)
+**[Watch the narrated MP4 (4:00)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [GPU policy test](POLICY.md) · [All 216 settings](results/policy_summary.csv)
+
+**Can the monitor actually help?** From 2:03, the film tests a release decision on 1,024 fresh synthetic queues with half the service updates visible. Holding and sometimes swapping the two job blocks cut late batches from **337 to 227**, with **+0.20%** throughput. Every job ran. Holding alone made 380 batches late. At five times the modeled overhead, even selective replanning did worse than FIFO. [See the matched comparisons and limits](POLICY.md).
 
 ## What changed
 

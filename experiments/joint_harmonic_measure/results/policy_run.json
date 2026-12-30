@@ -1,0 +1,56 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.12.0.dev20260408+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.2",
+  "seconds_including_bootstrap": 33.61214039986953,
+  "peak_mib": 914.1953125,
+  "service_seeds": {
+    "replay": 381722,
+    "fresh": 1381722
+  },
+  "report_seed_offset": 9000,
+  "bootstrap_seed": 73191,
+  "bootstrap_draws": 4000,
+  "n": 512,
+  "pairs": 1024,
+  "batch": 64,
+  "p": 0.1,
+  "visibility": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "deadlines": [
+    2000,
+    2020,
+    2040
+  ],
+  "review_hold": [
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      5,
+      10
+    ]
+  ],
+  "primary": [
+    "fresh",
+    0.5,
+    2020,
+    1,
+    2
+  ],
+  "service": "unit exponential",
+  "dtype": "torch.float64"
+}

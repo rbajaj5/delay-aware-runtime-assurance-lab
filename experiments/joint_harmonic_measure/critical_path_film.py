@@ -1,6 +1,7 @@
 """Render the filmed example from the released trace, data and soundtrack."""
 
 import argparse
+import csv
 import json
 import subprocess
 import textwrap
@@ -17,7 +18,7 @@ from passage_replay import ROOT, TRACE, fifo, metrics, rows, verify
 W, H, F = 1920, 1080, 24
 cache = Path("cache")
 out = ROOT / "critical_path.mp4"
-durations = [19.5, 20.5, 20.5, 21.5, 20.5, 20]
+durations = [19.5, 20.5, 20.5, 21.5, 20.5, 20, 19, 12, 21.5, 21, 21.5, 22.5]
 starts = np.cumsum([0, *durations])
 script = [
     [
@@ -89,6 +90,94 @@ script = [
         [15.2, 19.2, "When the queue changes, check what's doing the blocking."],
     ],
 ]
+script.extend(
+    [
+        [
+            [0.3, 4.5, "Can a monitor actually prevent a late finish?"],
+            [4.9, 9.2, "We tested that on a thousand and twenty-four fresh queues."],
+            [
+                9.6,
+                14.5,
+                "Before release, the monitor sees about half the service time changes.",
+            ],
+            [14.9, 18.45, "If the batch looks late, it checks a second order."],
+        ],
+        [
+            [
+                0.75,
+                5.9,
+                "We charge one time unit for review, and two more to reconsider.",
+            ],
+            [
+                6.25,
+                11.25,
+                "Even after that delay, this batch finishes twenty-nine units early.",
+            ],
+        ],
+        [
+            [0.6, 3.3, "Every job runs. Nothing gets dropped."],
+            [
+                4.8,
+                10.3,
+                "With the original order, three hundred and thirty-seven batches finished late.",
+            ],
+            [
+                10.6,
+                15.1,
+                "With queue-aware replanning, that fell to two hundred and twenty-seven.",
+            ],
+            [
+                15.5,
+                20.6,
+                "Throughput barely moved. It rose by about a fifth of one percent.",
+            ],
+        ],
+        [
+            [1.05, 4.8, "Look at what changed, one batch at a time."],
+            [
+                5.2,
+                10,
+                "We rescued a hundred and forty-four batches, but made thirty-four late.",
+            ],
+            [10.4, 14.6, "Sometimes just paying for the check cost us the deadline."],
+            [
+                15,
+                20.2,
+                "And holding without changing the order did worse than doing nothing.",
+            ],
+        ],
+        [
+            [
+                0.3,
+                5.5,
+                "When checks were cheap, comparing both orders every time did even better.",
+            ],
+            [6.4, 10.4, "Tripling the costs favored the selective check."],
+            [10.8, 15.5, "At five times the cost, both lost to the original queue."],
+            [
+                15.9,
+                20.8,
+                "The monitor helps only if there's time to act on what it finds.",
+            ],
+        ],
+    ]
+)
+script.append(
+    [
+        [0.35, 4.1, "Blackness of the noise is a different question."],
+        [
+            4.4,
+            10.5,
+            "For the directed landscape, no nonzero additive component survives every time split.",
+        ],
+        [
+            10.9,
+            15.4,
+            "Our finite queue still shows a strong additive signal at sixteen blocks.",
+        ],
+        [17.1, 21.9, "Can adding noise make a weak signal easier to detect?"],
+    ]
+)
 ink = (19, 35, 53)
 muted = (76, 99, 121)
 rule = (206, 216, 222)
@@ -121,6 +210,12 @@ chapters = [
     "Across runs",
     "Deadline check",
     "Runtime assurance",
+    "Release decision",
+    "Changed order",
+    "Policy test",
+    "Paired outcomes",
+    "Cost sensitivity",
+    "Mathematical limits",
 ]
 headings = [
     "Same finish? Look at the path.",
@@ -129,6 +224,12 @@ headings = [
     "A small shift in time hides a large shift in the path",
     "Would the queue meet the deadline?",
     "Check the queue before releasing more work",
+    "Can a different release order prevent a miss?",
+    "Two blocks of jobs trade places",
+    "Fewer late batches, almost the same throughput",
+    "Who benefits, and who finishes late?",
+    "The cost of a check can reverse the result",
+    "Blackness of the noise",
 ]
 labels = [
     f"REPLAY   /   PAIR {case}",
@@ -136,7 +237,13 @@ labels = [
     f"REPLAY   /   PAIR {case}",
     "CUDA   /   1,024 PAIRS",
     f"ILLUSTRATION   /   PAIR {case}",
-    "PROPOSED MONITOR   /   NOT VALIDATED",
+    "FIRST STUDY   /   NO INTERVENTION",
+    "FRESH QUEUES   /   HALF THE UPDATES VISIBLE",
+    "FRESH QUEUE 12   /   DEADLINE 2,020",
+    "1,024 FRESH QUEUES   /   HALF THE UPDATES VISIBLE",
+    "QUEUE-AWARE VS. FIFO   /   SAME 1,024 BATCHES",
+    "1,024 FRESH QUEUES   /   HALF THE UPDATES VISIBLE",
+    "SEPARATE BLOCK STUDY   /   64 x 64 GRID",
 ]
 
 
@@ -198,9 +305,19 @@ def base_frame(i):
         True,
         "right",
     )
-    txt(76, 162, headings[i], 54 if i == 3 else 59, ink, True)
+    txt(76, 162, headings[i], 54 if i in (3, 8) else 59, ink, True)
     txt(80, 241, labels[i], 25, teal, True)
-    txt(1840, 241, "SYNTHETIC   /   FIFO TANDEM QUEUE", 24, muted, True, "right")
+    txt(
+        1840,
+        241,
+        "SYNTHETIC   /   FIFO TANDEM QUEUE"
+        if i < 6 or i == 11
+        else "SYNTHETIC   /   CUDA POLICY TEST",
+        24,
+        muted,
+        True,
+        "right",
+    )
     line(80, 281, 1840, 281)
 
 
@@ -510,12 +627,353 @@ def rta(t):
         txt(1136, 858, "Deadline chosen after the runs.", 30, red, True)
 
 
+def read_policy(name):
+    with (ROOT / (name + ".csv")).open() as f:
+        return [
+            {k: float(v) if k not in ("cohort", "arm") else v for k, v in r.items()}
+            for r in csv.DictReader(f)
+            if r["cohort"] == "fresh" and float(r["visible"]) == 0.5
+        ]
+
+
+table = read_policy("policy_summary")
+episodes = read_policy("policy_pairs")
+
+
+def summary_at(arm, c=1):
+    (row,) = [
+        r
+        for r in table
+        if r["deadline"] == deadline
+        and r["review"] == c
+        and r["hold"] == 2 * c
+        and r["arm"] == arm
+    ]
+    return row
+
+
+fifo_row = summary_at("fifo")
+mon = summary_at("queue")
+rescue = next(r for r in episodes if r["actual"] > deadline >= r["queue_finish"])
+loss = next(
+    r
+    for r in episodes
+    if r["actual"] <= deadline < r["queue_finish"] and not r["queue_held"]
+)
+assert rescue["pair"] == 12 and loss["pair"] == 60
+assert (fifo_row["misses"], mon["misses"], mon["saved"], mon["harmed"]) == (
+    337,
+    227,
+    144,
+    34,
+)
+assert (
+    round(mon["throughput_pct"], 1) == 0.2
+    and round(deadline - rescue["queue_finish"]) == 29
+)
+
+
+def blocks(y, t):
+    # Only the batch order changes; IDs and all per-server service times move together.
+    p = ramp(t, 0.65, 2.35)
+    lift = 58 * (ramp(t, 0, 0.65) - ramp(t, 2.35, 3))
+    for j, (name, col) in enumerate(
+        [("A   /   Jobs 1 to 256", blue), ("B   /   Jobs 257 to 512", teal)]
+    ):
+        x = 365 + 695 * (p if not j else 1 - p)
+        v = y + (-1 if not j else 1) * lift
+        box(x, v - 46, x + 663, v + 46, col)
+        txt(x + 331, v, name, 32, white, True, "center")
+
+
+def decision(t):
+    txt(80, 343, "Original order", 36, ink, True)
+    txt(1810, 342, "512 jobs   /   512 servers", 29, muted, False, "right")
+    blocks(439, 0)
+    txt(80, 592, "Before release", 32, ink, True)
+    line(372, 593, 1828, 593, rule, 3)
+    for j, (name, sub, col, start) in enumerate(
+        [
+            ("Refresh", "Keep old estimates for missing updates.", blue, 4.6),
+            ("Predict", "Recompute the full queue finish.", teal, 9.6),
+            ("If late", "Compare both orders. Pick the faster forecast.", orange, 14.6),
+        ]
+    ):
+        x = 84 + 610 * j
+        dot(x + 14, 675, col if t >= start else rule, 13)
+        txt(x + 48, 676, name, 36, col if t >= start else muted, True)
+        for n, s in enumerate(textwrap.wrap(sub, 30)):
+            txt(x, 756 + 44 * n, s, 30, ink)
+    txt(
+        82,
+        875,
+        "10% redraw probability. Unreported changes stay hidden until execution.",
+        28,
+        muted,
+    )
+
+
+def switched(t):
+    r = rescue
+    blocks(408, t)
+    txt(80, 401, "Release", 34, ink, True)
+    txt(80, 448, "order", 34, ink, True)
+    for j, (title, key, col) in enumerate(
+        [
+            ("A first  /  no monitor", "actual", blue),
+            ("B first  /  hold and swap", "queue_finish", teal),
+        ]
+    ):
+        x = 80 + 920 * j
+        txt(x, 563, title, 38, col, True)
+        line(x, 610, x + 820, 610, rule, 3)
+        label = "Forecast: " + format(
+            r["forecast" if j == 0 else "alternative"], ",.1f"
+        )
+        txt(
+            x,
+            660,
+            label + "     |     " + ("No overhead" if j == 0 else "1 review + 2 hold"),
+            30,
+            muted,
+        )
+        if t >= 5.6:
+            val = r[key]
+            txt(x, 759, f"{val:,.1f}", 66, col, True)
+            txt(
+                x + 364,
+                762,
+                f"{abs(deadline - val):.1f} units "
+                + ("late" if val > deadline else "early"),
+                36,
+                red if not j else teal,
+                True,
+            )
+    txt(
+        80,
+        865,
+        "The monitor uses forecasts. Actual finishes below the forecasts include all costs.",
+        28,
+        muted,
+    )
+
+
+def policy_plot(t):
+    txt(82, 350, "Late batches out of 1,024", 34, ink, True)
+    txt(1640, 350, "Jobs per 1,000 time units", 28, muted, True, "center")
+    for j, (key, name, c, start) in enumerate(
+        [("fifo", "Original FIFO", blue, 3.9), ("queue", "Hold and replan", teal, 10.2)]
+    ):
+        r = summary_at(key)
+        y = 477 + j * 163
+        txt(82, y, name, 35, c, True)
+        box(480, y - 32, 1320, y + 32, (226, 231, 233))
+        if t < start:
+            continue
+        p = ramp(t, start, start + 1.6)
+        box(480, y - 32, 480 + 840 * r["misses"] / 400 * p, y + 32, c)
+        if p >= 0.99:
+            txt(1355, y, str(int(r["misses"])), 45, c, True)
+        if t >= 14.65:
+            txt(1640, y, f"{r['jobs_per_1000']:.2f}", 46, c, True, "center")
+    for n in range(5):
+        txt(480 + 210 * n, 719, str(n * 100), 25, muted, False, "center")
+    if t > 13.5:
+        txt(
+            82,
+            817,
+            f"Miss rate down {mon['net_pp']:.2f} percentage points",
+            40,
+            teal,
+            True,
+        )
+        txt(
+            82,
+            876,
+            f"95% paired bootstrap interval: {mon['net_lo']:.2f} to {mon['net_hi']:.2f} points",
+            27,
+            muted,
+        )
+    if t >= 15.4:
+        txt(
+            1830,
+            817,
+            f"Throughput  +{mon['throughput_pct']:.2f}%",
+            40,
+            teal,
+            True,
+            "right",
+        )
+        txt(
+            1830,
+            876,
+            f"95% interval: +{mon['throughput_lo']:.2f}% to +{mon['throughput_hi']:.2f}%",
+            27,
+            muted,
+            False,
+            "right",
+        )
+
+
+def paired(t):
+    txt(82, 340, "Each square is one batch", 33, ink, True)
+    for i, r in enumerate(episodes):
+        y, x = divmod(i, 40)
+        after = r["queue_finish"] > deadline
+        before = r["actual"] > deadline
+        col = rule
+        if before != after and t >= 4.5 + i / 246:
+            col = red if after else teal
+        box(84 + 20 * x, 393 + 19 * y, 100 + 20 * x, 408 + 19 * y, col)
+    for j, (title, count, c) in enumerate(
+        [
+            ("late to on time", mon["saved"], teal),
+            ("on time to late", mon["harmed"], red),
+            ("unchanged status", len(episodes) - mon["saved"] - mon["harmed"], muted),
+        ]
+    ):
+        x = 939 + 310 * j
+        txt(x, 423, str(int(count)), 55, c, True)
+        txt(x, 493, title, 26, c, True)
+    line(936, 554, 1820, 554)
+    if t >= 9.5:
+        txt(940, 625, "Batch 60   /   review alone", 34, ink, True)
+        txt(
+            940,
+            693,
+            f"{loss['actual']:,.2f}  +  1  =  {loss['queue_finish']:,.2f}    (late)",
+            35,
+            red,
+            True,
+        )
+    if t >= 14.6:
+        txt(940, 800, "Holding without a new order", 32, ink, True)
+        txt(
+            940,
+            856,
+            f"{int(summary_at('hold_only')['misses'])} misses vs. {int(fifo_row['misses'])} for FIFO",
+            32,
+            muted,
+        )
+
+
+def sensitivity(t):
+    legend(80, 345, "Hold and replan", teal)
+    legend(540, 345, "Always compare both orders", orange)
+    legend(1375, 345, "FIFO", blue)
+    txt(82, 403, "Late batches", 25, muted, True)
+
+    def yy(v):
+        return 756 - (v - 150) * 0.87
+
+    for v in (200, 300, 400, 500):
+        line(308, yy(v), 1810, yy(v), rule, 2)
+        txt(260, yy(v), v, 25, muted, False, "right")
+    y = yy(fifo_row["misses"])
+    line(308, y, 1810, y, blue, 4)
+    txt(260, y, int(fifo_row["misses"]), 26, blue, True, "right")
+    for arm, c in [("always", orange), ("queue", teal)]:
+        prev = None
+        for j, (cost, at) in enumerate([(1, 0), (3, 5.65), (5, 10.5)]):
+            x = 530 + j * 565
+            if arm == "queue":
+                txt(x, 816, f"{cost}  +  {cost * 2}", 31, ink, True, "center")
+            if t < at:
+                continue
+            v = summary_at(arm, cost)["misses"]
+            y = yy(v)
+            p = ramp(t, at, at + 1.1)
+            if prev:
+                line(
+                    *prev,
+                    prev[0] + (x - prev[0]) * p,
+                    prev[1] + (y - prev[1]) * p,
+                    c,
+                    6,
+                )
+            if p >= 0.99:
+                dot(x, y, c, 11)
+                txt(
+                    x - 40 if cost == 3 and arm == "always" else x + 28,
+                    y - 20
+                    if cost == 5
+                    else y + (-56 if (arm == "always") == (cost != 1) else 42),
+                    int(v),
+                    31,
+                    c,
+                    True,
+                )
+            prev = x, y
+    txt(
+        1060,
+        880,
+        "Cost per review  +  additional hold cost   /   simulation time units",
+        27,
+        muted,
+        False,
+        "center",
+    )
+
+
+with (ROOT / "passage_blocks.csv").open() as f:
+    shares = [r for r in csv.DictReader(f) if r["statistic"] == "last passage"]
+
+
+def blackness(t):
+    txt(82, 331, "Non-Fock factorizations: Tsirelson & Vershik (1998)", 27, muted)
+    txt(82, 376, "Projection: Tsirelson (2004), Corollary 7a3(b, c)", 27, muted)
+    txt(82, 453, "Directed landscape", 37, ink, True)
+    txt(82, 503, "Himwich & Parekh  /  arXiv:2404.16801", 26, muted)
+    for j, s in enumerate(
+        [
+            "No nonzero square-integrable component",
+            "is additive across every time split.",
+        ]
+    ):
+        txt(82, 568 + 44 * j, s, 32, teal if t >= 4 else muted, True)
+    txt(82, 683, "This does not require zero correlation.", 28, ink)
+    txt(82, 726, "No such claim for this grid or the ReLU meter.", 28, ink)
+    line(970, 340, 970, 738, rule, 3)
+    txt(1030, 355, "Additive share of finish variance", 36, ink, True)
+    for i, row in enumerate(shares):
+        y = 433 + i * 64
+        value = float(row["additive_share"])
+        c = teal if i == 4 else blue
+        txt(1030, y, row["blocks"] + (" block" if not i else " blocks"), 26, muted)
+        box(1200, y - 14, 1660, y + 14, rule)
+        p = ramp(t, 8 + i * 0.85, 9.4 + i * 0.85)
+        box(1200, y - 14, 1200 + 460 * value * p, y + 14, c)
+        if p >= 0.98:
+            txt(1830, y, f"{value:.1%}", 30, c, True, "right")
+    if t >= 15.6:
+        box(78, 775, 1840, 893, (222, 236, 243))
+        txt(108, 835, "Stochastic resonance", 35, ink, True)
+        txt(
+            597,
+            835,
+            "Can noise improve weak-signal detection?  Not tested here.",
+            33,
+            ink,
+        )
+
+
 def frame(i, t):
     base_frame(i)
     if i in (0, 2):
         route_chart(t, i == 2)
     else:
-        {1: dependency, 3: summary, 4: check, 5: rta}[i](t)
+        {
+            1: dependency,
+            3: summary,
+            4: check,
+            5: rta,
+            6: decision,
+            7: switched,
+            8: policy_plot,
+            9: paired,
+            10: sensitivity,
+            11: blackness,
+        }[i](t)
     captions(i, t)
     return im
 
@@ -539,11 +997,11 @@ def extras():
     cv2.fillConvexPoly(
         im, np.array([[78, 974], [78, 1022], [117, 998]], np.int32), white, cv2.LINE_AA
     )
-    txt(140, 997, "Watch   02:03", 33, white, True)
+    txt(140, 997, "Watch   04:00", 33, white, True)
     txt(
         1830,
         997,
-        f"Batch means:  {displaced:.0%} path change    /    {change:.2%} absolute finish change",
+        f"New policy test:   {int(summary_at('fifo')['misses'])} to {int(summary_at('queue')['misses'])} late batches    /    All jobs served",
         32,
         white,
         True,
@@ -564,14 +1022,20 @@ def main():
         extras()
         snaps = [
             cv2.resize(frame(i, t), (736, 414), interpolation=cv2.INTER_AREA)
-            for i, t in enumerate([14, 17, 16, 18, 19, 15.6])
+            for i, t in enumerate([14, 17, 16, 18, 19, 15.6, 16, 9, 19, 18, 17])
         ]
         Image.fromarray(
             np.vstack([np.hstack(snaps[i : i + 2]) for i in (0, 2, 4)])
         ).save(cache / "critical_preview.png")
+        snaps.append(
+            cv2.resize(frame(11, 19), (736, 414), interpolation=cv2.INTER_AREA)
+        )
+        Image.fromarray(
+            np.vstack([np.hstack(snaps[i : i + 2]) for i in (6, 8, 10)])
+        ).save(cache / "policy_preview.png")
         return
     dest = cache / "critical_path.mp4"
-    narration = cache / "critical.wav"
+    narration = cache / "policy_mix.wav"
     enc = (
         ["h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19", "-b:v", "0"]
         if args.nvenc

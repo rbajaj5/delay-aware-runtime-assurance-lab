@@ -109,3 +109,106 @@ policy.
 00:01:57,700 --> 00:02:01,700
 When the queue changes, check what's doing the
 blocking.
+
+25
+00:02:02,800 --> 00:02:07,000
+Can a monitor actually prevent a late finish?
+
+26
+00:02:07,400 --> 00:02:11,700
+We tested that on a thousand and twenty-four fresh
+queues.
+
+27
+00:02:12,100 --> 00:02:17,000
+Before release, the monitor sees about half the
+service time changes.
+
+28
+00:02:17,400 --> 00:02:20,950
+If the batch looks late, it checks a second order.
+
+29
+00:02:22,250 --> 00:02:27,400
+We charge one time unit for review, and two more to
+reconsider.
+
+30
+00:02:27,750 --> 00:02:32,750
+Even after that delay, this batch finishes twenty-nine
+units early.
+
+31
+00:02:34,100 --> 00:02:36,800
+Every job runs. Nothing gets dropped.
+
+32
+00:02:38,300 --> 00:02:43,800
+With the original order, three hundred and thirty-
+seven batches finished late.
+
+33
+00:02:44,100 --> 00:02:48,600
+With queue-aware replanning, that fell to two hundred
+and twenty-seven.
+
+34
+00:02:49,000 --> 00:02:54,100
+Throughput barely moved. It rose by about a fifth of
+one percent.
+
+35
+00:02:56,050 --> 00:02:59,800
+Look at what changed, one batch at a time.
+
+36
+00:03:00,200 --> 00:03:05,000
+We rescued a hundred and forty-four batches, but made
+thirty-four late.
+
+37
+00:03:05,400 --> 00:03:09,600
+Sometimes just paying for the check cost us the
+deadline.
+
+38
+00:03:10,000 --> 00:03:15,200
+And holding without changing the order did worse than
+doing nothing.
+
+39
+00:03:16,300 --> 00:03:21,500
+When checks were cheap, comparing both orders every
+time did even better.
+
+40
+00:03:22,400 --> 00:03:26,400
+Tripling the costs favored the selective check.
+
+41
+00:03:26,800 --> 00:03:31,500
+At five times the cost, both lost to the original
+queue.
+
+42
+00:03:31,900 --> 00:03:36,800
+The monitor helps only if there's time to act on what
+it finds.
+
+43
+00:03:37,850 --> 00:03:41,600
+Blackness of the noise is a different question.
+
+44
+00:03:41,900 --> 00:03:48,000
+For the directed landscape, no nonzero additive
+component survives every time split.
+
+45
+00:03:48,400 --> 00:03:52,900
+Our finite queue still shows a strong additive signal
+at sixteen blocks.
+
+46
+00:03:54,600 --> 00:03:59,400
+Can adding noise make a weak signal easier to detect?
