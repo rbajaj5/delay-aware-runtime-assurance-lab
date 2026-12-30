@@ -1,5 +1,13 @@
 # Does motion at a ReLU boundary predict learning?
 
+[![Watch the first-hit paths and forecast comparison](results/boundary_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/harmonic_measure/results/boundary_motion.mp4)
+
+**[Watch or download the narrated MP4](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/harmonic_measure/results/boundary_motion.mp4)** · 2:20, captioned · [Joint-boundary follow-up](../../experiments/joint_harmonic_measure/README.md) · [Interactive figure](../../experiments/joint_harmonic_measure/explore.html)
+
+At **0:52**, compare updates 10 to 20. The meter raised both average forecasts. On circles that corrected an underestimate (0.490 to 0.553, observed 0.615); on moons it amplified an overestimate (0.230 to 0.268, observed 0.192). Mean absolute error across seeds fell from 0.4651 to 0.4463 on circles and rose from 0.2710 to 0.2948 on moons in that interval. This illustrates the error pattern, not a causal law about shapes. At **1:25** the film switches to competing boundaries. The final four-gate experiment uses a different network and a stronger baseline.
+
+The [render script](../../experiments/joint_harmonic_measure/film.py) uses saved forecasts, illustrative discretized paths and synthetic narration. Run it from the follow-up folder to reuse the published audio.
+
 **Sometimes, but not reliably enough to stop training.** On concentric circles with a two-dimensional bottleneck, adding the boundary features reduced the error in forecasting the next gain by 3.2%. On two moons at the same width it increased error by 3.8%. On a held-out Gaussian mixture, simply predicting no change beat both models.
 
 The most useful comparison was also the cheapest to understand: an exact Brownian hit probability and a rescaled deterministic angle gave **identical forecasts**. Simulating extra hits did not establish a reproducible advantage.

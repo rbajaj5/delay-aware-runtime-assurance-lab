@@ -1,0 +1,22 @@
+{
+  "matched": 16384,
+  "rotation_disagreement": 0,
+  "scale_disagreement": 0,
+  "redundant_disagreement": 0,
+  "duplicated_ambiguous": 7656,
+  "laplace": {
+    "grids": [
+      10,
+      20,
+      40,
+      80
+    ],
+    "estimated": [
+      0.46559568804111157,
+      0.46729057016138703,
+      0.4677469092564278,
+      0.46786323252549006
+    ],
+    "exact": 0.46790221040873675
+  }
+}

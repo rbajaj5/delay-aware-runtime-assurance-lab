@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First exit | Harmonic measure lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#14213c;background:#f9fafc}main{max-width:1100px;margin:auto;padding:32px 4%}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #cdd4df;padding-bottom:14px;color:#254679;font-weight:600}
+h1{font-size:34px;margin:22px 0 2px}p{margin:4px 0 18px;color:#49576b}
+section{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:center}
+canvas{width:100%;display:block;touch-action:none;cursor:crosshair}label{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+input{width:100%;accent-color:#174ca9}button,select{font:inherit;border:1px solid #a8b3c5;color:inherit;background:white;border-radius:5px;padding:6px 12px}
+button{cursor:pointer;margin-right:8px}button:hover{background:#e8f1ff}output,td{font-variant-numeric:tabular-nums}
+table{width:100%;text-align:right;border-collapse:collapse;margin:20px 0 8px}td,th{padding:6px;border-bottom:1px solid #d6ddea}th:first-child,td:first-child{text-align:left}
+small{display:block;color:#49576b;margin:12px 0 20px}#compare{background:#e1f4ef;padding:12px;font-weight:600;color:#03564e}
+footer{border-top:1px solid #cdd4df;padding-top:16px;margin-top:28px}h2{font-size:21px;margin:0 0 8px}
+@media(max-width:750px){section{display:block}main{padding:16px}header{font-size:13px}h1{font-size:27px}canvas{max-width:460px;margin:auto}}
+</style>
+<main>
+<header><span>Assured Autonomy Lab</span><span>Joint harmonic measure</span></header>
+<h1>Which edge will the path hit first?</h1>
+<p>Four ReLU boundaries enclose the starting point. A fifth line sits behind the right edge.</p>
+<section>
+<div><canvas width="920" height="920" aria-label="Square with a draggable start and sampled walk-on-spheres paths. Coordinate controls follow."></canvas>
+<small>Black dot: start. Green traces connect sphere exits, not the continuous Brownian path. The dashed red constraint is redundant.</small></div>
+<div>
+<label>Horizontal coordinate <output id="xx"></output></label><input aria-label="Horizontal coordinate" type="range" id="x" min="-.96" max=".96" step=".01" value=".4">
+<label>Vertical coordinate <output id="yy"></output></label><input aria-label="Vertical coordinate" type="range" id="y" min="-.96" max=".96" step=".01" value="0">
+<label>Paths per estimate<select id="count"><option>64</option><option>256</option><option selected>1024</option><option>4096</option><option>16384</option></select></label>
+<table><thead><tr><th>Facet</th><th>Laplace</th><th>Sampled</th><th>Count</th></tr></thead><tbody></tbody></table>
+<small id="stats"></small><button id="again">Resample</button><button id="reset">Reset</button>
+</div></section>
+<footer><h2>How small is too small?</h2>
+<p>In a right-angle wedge, compare (1, 1) with (1, 1 + ε). Use the same uniform thresholds for both exact angular probabilities.</p>
+<label>Perturbation <output id="power"></output></label><input aria-label="Perturbation exponent" id="eps" type="range" min="1" max="21" value="15">
+<div id="compare"></div>
+<small>When no paired threshold changes side, the estimate is zero even though the exact change is positive. This is not a viscosity solver.</small></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),can=$('canvas'),ctx=can.getContext('2d'),pi=Math.PI;
+let seed=930,drag=false;
+function random(k){return ()=>{k=(Math.imul(k,1664525)+1013904223)>>>0;return (k+.5)/4294967296}}
+function right(x,y){
+ let v=0;
+ for(let i=1;i<501;i+=2){
+  const a=i*pi/2;
+  v+=4/(i*pi)*Math.sin(a*(1+y))*Math.exp(a*(x-1))*(-Math.expm1(-2*a*(x+1)))/(-Math.expm1(-4*a))
+ }
+ return v;
+}
+function wedge(){
+ const k=+$('#eps').value,n=+$('#count').value,p=2*Math.atan(1+2**(-k))/pi-.5,r=random(seed+1009);
+ let dif=0;for(let i=0;i<n;i++){let u=r();dif+=u>=.5&&u<.5+p}
+ $('#power').value='ε = 2⁻'+k.toString().split('').map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[x]).join('');
+ $('#compare').textContent='Exact Δp = '+p.toFixed(8)+'   ·   '+dif+' of '+n+' draws changed side   ·   '+(100*(1-p)**n).toFixed(1)+'% chance of no change';
+}
+function draw(){
+ const x=+$('#x').value,y=+$('#y').value,n=+$('#count').value;
+ $('#xx').value=x.toFixed(2);$('#yy').value=y.toFixed(2);
+ const truth=[right(x,y),right(-x,y),right(y,x),right(-y,x),0], counts=[0,0,0,0,0,0];
+ const px=x=>430+341*x,py=y=>452-341*y;
+ ctx.clearRect(0,0,920,920);ctx.fillStyle='#e5effe';ctx.fillRect(89,111,682,682);
+ ctx.lineWidth=5;ctx.strokeStyle='#265ccc';ctx.strokeRect(89,111,682,682);
+ ctx.setLineDash([14,10]);ctx.strokeStyle='#b34129';ctx.beginPath();ctx.moveTo(878,111);ctx.lineTo(878,793);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#14213c';ctx.font='bold 29px system-ui';ctx.textAlign='center';
+ for(const [s,a,b] of [['Top',430,74],['Left',39,450],['Right',822,450],['Bottom',430,850]])ctx.fillText(s,a,b);
+ for(let i=0;i<n;i++){
+  let a=x,b=y,hit=5;const r=random((seed+Math.imul(i,2654435769))>>>0);
+  if(i<32){ctx.beginPath();ctx.moveTo(px(a),py(b))}
+  for(let j=0;j<120;j++){
+   const d=1-Math.max(Math.abs(a),Math.abs(b));
+   if(d<=1e-5){if(Math.abs(Math.abs(a)-Math.abs(b))>1e-5)hit=Math.abs(a)>Math.abs(b)?(a>0?0:1):(b>0?2:3);break}
+   let t=r()*2*pi;a+=d*Math.cos(t);b+=d*Math.sin(t);if(i<32)ctx.lineTo(px(a),py(b));
+  }counts[hit]++;
+  if(i<32){ctx.strokeStyle='rgba(0,106,86,0.43)';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(px(a),py(b),7,0,2*pi);ctx.fillStyle='#007b68';ctx.fill()}
+ }
+ ctx.beginPath();ctx.arc(px(x),py(y),15,0,2*pi);ctx.fillStyle='#14213c';ctx.fill();
+ $('tbody').innerHTML=['Right','Left','Top','Bottom','Hidden'].map((k,i)=>'<tr><td>'+k+'</td><td>'+(truth[i]*100).toFixed(2)+'%</td><td>'+(counts[i]/n*100).toFixed(2)+'%</td><td>'+counts[i]+'</td></tr>').join('');
+ $('#stats').textContent=counts[5]+' unresolved · seed '+seed+' · '+n+' paths (32 drawn)';
+ wedge()
+}
+function move(e){const r=can.getBoundingClientRect();$('#x').value=((e.clientX-r.left)*920/r.width-430)/341;$('#y').value=(452-(e.clientY-r.top)*920/r.height)/341;draw()}
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag=true;move(e)};
+can.onpointermove=e=>{if(drag)move(e)};can.onpointerup=can.onpointercancel=()=>drag=false;
+for(const item of ['x','y','count'])$('#'+item).oninput=draw;
+$('#eps').oninput=wedge;$('#again').onclick=()=>{seed++;draw()};
+$('#reset').onclick=()=>{seed=930;$('#x').value=.4;$('#y').value=0;$('#count').value=1024;$('#eps').value=15;draw()};draw();
+</script></html>
