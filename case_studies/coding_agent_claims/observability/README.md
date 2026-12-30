@@ -1,25 +1,39 @@
-# Three coding agents: if every pair passes, can the group fail?
+# Three coding agents: what did pairwise tests miss?
 
-**[Three-agent protocol and data](triple-results/README.md)** · [Git screen](triple-results/summary.csv)
-· [Injected control](triple-results/control.json) · [ATIF adapter checks](evidence/README.md)
+**We tested all 339 triples. No combined package failed after all three pairs passed.**
+The queue-aware check tested the exact tree about to ship, but it caught no
+additional failure in this replay. No failure was injected.
 
-[![Three pairs pass 221 tests each. What happens to all three? Watch the narrated study of 339 historical combinations and one injected control.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Watch the Go replay: one failing merge, three pairs, three single commits.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: Every pair passed. What about all three? (2:30)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
-· [English captions](two-green-checks.srt) · [Video source](triple_film.py)
+**[Watch the narrated replay (2:15)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [Captions](two-green-checks.srt) · [All 339 groups](triple-results/full/groups.csv)
+· [Protocol and reruns](triple-results/full/README.md) · [Go runner](go/history/full.go)
 
-**0:12** Selection · **0:27** Parallel Git replay · **0:45** Executable sample
-· **1:15** Injected pflag case · **1:37** Tensor · **1:51** Queue decision
+**0:00** Trace a failing test · **0:36** Parallel merges · **0:59** All 339 outcomes
+· **1:18** A failure disappears · **1:31** Cobra reruns · **1:54** Queue decision
 
-**We caught a three-way failure in an injected control, not in the
-historical sample.** The useful step was testing the proposed combined tree.
-The tensor records which subsets passed. It cannot infer an untested outcome.
+| Same 339 groups | Three passing pairs | Also passed all singles | ABC failed after passing pairs |
+|---|---:|---:|---:|
+| [Primary Windows run](triple-results/full/summary.csv) | 221 | 212 | 0 |
+| [Cobra without test flags](triple-results/full/summary-plain.csv) | 241 | 232 | 0 |
+| [Also match pflag to the older Cobra code](triple-results/full/summary-era.csv) | 326 | 317 | 0 |
 
-| Evidence | What we ran | Result |
-|---|---|---|
-| Git histories | 339 groups of three incomparable commits, three choices of last arrival | All pairs merged cleanly. No new conflicts or different final trees within a group. |
-| Executable sample | 12 groups, not all 339 | Five passed throughout by default. Seven were incomplete. After separate compatibility reruns, nine passed throughout and three failed at or before the pair stage. |
-| Constructed control | Three test-harness edits on real pflag code | Each pair passed 221 tests. All three together failed one. |
+**Why the denominator matters.** In the primary run, 117 final packages failed.
+Every one already had a failing pair. For example, in uuid group 3,
+`TestScan` failed on C, AC, BC and ABC. In the opposite direction, nine
+pflag groups shared one failing single commit but passed every pair and ABC.
+
+The last two rows are follow-up compatibility checks, not new samples.
+Running the original Cobra tests with no arguments and an older dependency
+for spring 2015 turned all 105 Cobra groups green. The 12 remaining failing
+final packages were all in uuid, and all had earlier failures.
+
+The [root-package tests](triple-results/full/) covered 2,373 subset results
+via 567 distinct project/tree executions, plus two repeats of Cobra's 168
+trees. The groups share only 224 distinct final trees. The suites vary,
+and uuid skipped a race test. **This does not prove pairwise testing is sufficient.**
+The tensor records observed results; it does not predict missing ones.
 
 We screened six projects. [pflag](triple-results/pflag.json) supplied 205 groups,
 [cobra](triple-results/cobra.json) 105, [uuid](triple-results/uuid.json) 19
@@ -28,7 +42,10 @@ and [mux](triple-results/mux.json) 10. The other two supplied none.
 (BC)+A. These are recombinations of public commits, not observations of
 developers working concurrently. Groups share history.
 
-### Why a pair can miss the problem
+### Earlier experiment: an injected example, separate from the 339
+
+[Previous film: the 12-group sample and positive control (2:30)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/654d6458848acad4b7170cc033df2e266e73b2f9/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+· [Original protocol](triple-results/README.md) · [ATIF adapter checks](evidence/README.md)
 
 The [injected control](go/history/control.go) uses the real pflag API.
 Agent A registers `log-level`. B registers `log_level`. C makes underscores
@@ -427,8 +444,8 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [three-agent film](triple_film.py) checks the saved data through
-[triple_report.py](triple_report.py) before drawing the diagrams and
+The [full replay film](full_film.py) checks the saved data through
+[full_report.py](full_report.py) before drawing the diagrams and
 adding locally synthesized narration. It is not a live agent recording.
 The older scripts supply rendering helpers and target the same output filenames.
 
@@ -436,12 +453,12 @@ With the [original film dependencies](../README.md#rebuild-the-video),
 run from this directory:
 
 ```sh
-python triple_report.py
-python triple_film.py --voice PATH_TO_KOKORO_ASSETS
-python triple_film.py --preview
-python triple_film.py --render
+python full_report.py
+python full_film.py --voice PATH_TO_KOKORO_ASSETS
+python full_film.py --preview
+python full_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
 captions, a separate SRT, and a PNG poster. Rendering and muxing the
-3,609 frames took 49.23 s, excluding simulation and speech synthesis.
+3,251 frames took 26.67 s, excluding replay and speech synthesis.

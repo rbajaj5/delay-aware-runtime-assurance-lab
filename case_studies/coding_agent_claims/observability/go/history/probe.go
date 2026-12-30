@@ -127,6 +127,10 @@ func runTests(dir, project string) testResult {
 	return testPackage(dir, project, "", false)
 }
 func testPackage(dir, project, extra string, skipVet bool) testResult {
+	return exercise(dir, project, extra, skipVet, false)
+}
+
+func exercise(dir, project, extra string, skipVet, plain bool) testResult {
 	must(os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module github.com/"+project+"\n\ngo 1.22\n"+extra), 0600))
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
 	defer cancel()
@@ -138,6 +142,9 @@ func testPackage(dir, project, extra string, skipVet bool) testResult {
 	if skipVet {
 		args = append(args, "-vet=off")
 	}
+	if plain {
+		args = []string{"test", "-c", "-vet=off", "-buildvcs=false", "-o", "suite.exe", "-json"}
+	}
 	cmd := exec.CommandContext(ctx, filepath.Join(runtime.GOROOT(), "bin", binary), append(args, ".")...)
 	cmd.Dir = dir
 	for _, key := range []string{"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "TMPDIR", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "GOCACHE"} {
@@ -147,8 +154,11 @@ func testPackage(dir, project, extra string, skipVet bool) testResult {
 	}
 	cmd.Env = append(cmd.Env, "CGO_ENABLED=0", "GOWORK=off", "GOPROXY=off", "GOSUMDB=off", "GOTOOLCHAIN=local", "GOENV=off", "GOMAXPROCS=3")
 	out, err := cmd.CombinedOutput()
+	if plain && err == nil {
+		return noFlags(ctx, dir, cmd.Env)
+	}
 	if ctx.Err() != nil {
-		panic(ctx.Err())
+		return testResult{Status: "unavailable", Problems: []string{"test process deadline exceeded"}}
 	}
 	check := testResult{Status: "unavailable"}
 	done := false
@@ -187,7 +197,7 @@ func testPackage(dir, project, extra string, skipVet bool) testResult {
 		check.Problems = nil
 	}
 	if check.Status == "unavailable" && len(check.Problems) == 0 {
-		panic(string(out[:min(len(out), 700)]))
+		check.Problems = []string{"no completed package or named failure"}
 	}
 	slices.Sort(check.Tests)
 	return check

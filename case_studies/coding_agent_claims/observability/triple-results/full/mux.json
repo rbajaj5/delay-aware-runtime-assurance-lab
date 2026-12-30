@@ -1,0 +1,139 @@
+{
+  "Source": {
+    "Project": "gorilla/mux",
+    "Tip": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265"
+  },
+  "Dependencies": [
+    {
+      "Project": "gorilla/context",
+      "Tip": "6a490e2f9d5230449188a699ba53618c3364b26d"
+    }
+  ],
+  "Go": "go1.27.5",
+  "Git": "git version 2.55.0.windows.5",
+  "OS": "windows",
+  "Arch": "amd64",
+  "Workers": 3,
+  "Tips": {
+    "104068abd5cf50032c57aecbf2b8ce5b0a08a2cb": "133e1b0506b7522155e8922a7b97c375ac5d564b",
+    "13c8226081008f7ade9c619da744ed14e78eb8de": "128d5371c477a5e992041132dc463aa88a09ff54",
+    "19f0a91c4e299b8253f142001ad546110f3c1e84": "3831cc02a2379d00e4ef4cd030674506a3bbfbb1",
+    "3339267a853e3a855d6e415b96d6f3447b60a824": "ae6df4d47556e967e9519e0b666cc5c6a4751a6a",
+    "8ae7a23e03967d170fbd699eaf8e55883b99e94b": "d5e223be3f6ee95ffe80a321620df7ed8019cf1d",
+    "92ae1d67265b4cf52d659a340435398e8da2ad05": "67c2c9a431a75752f211f0ffc132c2a212731eab",
+    "98fb535d771e43021d337c156c78ab13d1a7f506": "79745074e4b2f900b8af652f3565dbddb112a67f",
+    "c3c5f0000f7b474738b08f34308c1e8a4060ce14": "dc7312b3914ef77112babdba1266ecaa64ca4751",
+    "e73f183699f8ab7d54609771e1fa0ab7ffddc21b": "d5abb136efd24771c13909a7aa1ec37b62099e9f",
+    "fe156cb197c7094648577e93c1734bb4c856969e": "3831cc02a2379d00e4ef4cd030674506a3bbfbb1"
+  },
+  "Checks": {
+    "128d5371c477a5e992041132dc463aa88a09ff54": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "133e1b0506b7522155e8922a7b97c375ac5d564b": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "1ee95bbfce8eeb3d748c2ad699af4a6370bde6bb": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "30c3c48f2904e2cd5ccfef0fbccc34a40e8d7088": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "34f4523bea26cc2e668b00270d7dd69b70eb70b6": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "3831cc02a2379d00e4ef4cd030674506a3bbfbb1": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "464530293e3118635632e472adb0269b3a542a9e": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "4ba87db8a3b13c02d388e0a65d7b8bbc59a78287": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "4ec7f72f31675e3d2c62aa965c891e507fda9056": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "60c9ac39fc0b1020fbba671f9743b302ddd0167b": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "67c2c9a431a75752f211f0ffc132c2a212731eab": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "6d837455055ca1bc750e5538b43789216d15868c": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "79745074e4b2f900b8af652f3565dbddb112a67f": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "879f4aa34f54ca007b01e03ddcc1cd9a0a638fd4": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "8ed5c7ab5b8b69e14548ff5e76852e2d03bf0192": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "931c09d77d04b126808f1befa8a6b61986d142f4": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "9ca06db5bf61cb82cd74de1638a8fe964c80b828": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "a0171dc579cb321dcf6c5e778e21a97190057191": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "ae6df4d47556e967e9519e0b666cc5c6a4751a6a": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "d5abb136efd24771c13909a7aa1ec37b62099e9f": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "d5e223be3f6ee95ffe80a321620df7ed8019cf1d": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "dc7312b3914ef77112babdba1266ecaa64ca4751": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "de8cbb9e2ee7f7fac6868fcad87170cae8925b79": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "e243f0314bf676bad55666c491a36f09168b7563": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "e2867baf98644c49d19c760f5eac2275f39d114b": {
+      "Status": "pass",
+      "Passed": 28
+    },
+    "f4e0b3bc24fdb41db1213d6e4899a58a1f452a66": {
+      "Status": "pass",
+      "Passed": 30
+    },
+    "f88264313a7b9681bd2f28241118d497864870f7": {
+      "Status": "pass",
+      "Passed": 30
+    }
+  }
+}

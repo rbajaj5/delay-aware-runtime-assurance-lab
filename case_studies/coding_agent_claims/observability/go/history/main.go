@@ -9,6 +9,10 @@ import (
 )
 
 func main() {
+	full := flag.String("full", "", "test every frozen triple of one project by short name")
+	plain := flag.Bool("plain", false, "cobra sensitivity run: compile tests, then launch without arguments")
+	era := flag.Bool("era", false, "in -plain, use an April pflag revision for spring cobra triples")
+	workers := flag.Int("workers", 6, "maximum concurrent Go test processes in full mode")
 	control := flag.Bool("control", false, "execute the constructed pflag registration control")
 	triads := flag.Bool("triples", false, "screen independent triples from the pinned histories")
 	extend := flag.Bool("expand", false, "Git-only triples on the two additional pins")
@@ -19,6 +23,9 @@ func main() {
 	late := flag.String("late", "", "runs.json for the delayed publication stress test")
 	out := flag.String("out", "", "new output folder")
 	flag.Parse()
+	if *plain && *full != "cobra" || *era && !*plain {
+		panic("use -plain only with -full cobra")
+	}
 	if flag.NArg() != 0 || *replay && (*auditInput != "" || *late != "") || *late != "" && *auditInput != "" {
 		panic("choose one mode")
 	}
@@ -31,6 +38,13 @@ func main() {
 	root, err := os.MkdirTemp("", "replay-")
 	must(err)
 	defer os.RemoveAll(root)
+	if *full != "" {
+		if *control || *triads || *extend || *legacy || *replay || *late != "" || *auditInput != "" || *workers < 1 || *workers > 16 {
+			panic("use -full alone with 1 to 16 workers")
+		}
+		runFull(root, dir, *out, *full, *workers, *plain, *era)
+		return
+	}
 	if *control {
 		if *triads || *extend || *legacy || *replay || *late != "" || *auditInput != "" {
 			panic("choose one mode")

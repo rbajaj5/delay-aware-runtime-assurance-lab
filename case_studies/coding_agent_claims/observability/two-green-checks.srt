@@ -1,104 +1,94 @@
 1
-00:00:00,000 --> 00:00:05,542
-Three coding agents. Every pair passes.
-Can the third edit still break the program?
+00:00:00,000 --> 00:00:08,125
+Three coding agents combine their work. Git accepts the merge.
+Then a test fails. Did it take all three edits to break it?
 
 2
-00:00:05,542 --> 00:00:12,458
-We looked for that pattern in public Git histories.
-Then we built one controlled example to test the monitor.
+00:00:08,125 --> 00:00:14,042
+Watch the scan test. It fails when we combine A and C.
+It fails with B and C, too.
 
 3
-00:00:12,458 --> 00:00:19,417
-We screened six Go libraries. Four supplied groups of three
-commits where no commit already contained another.
+00:00:14,042 --> 00:00:21,125
+In fact, C fails on its own. A pairwise test would have
+caught this problem before the third edit reached the queue.
 
 4
-00:00:19,417 --> 00:00:26,750
-That gave us three hundred and thirty-nine triples.
-The commits are real. The decision to combine them is ours.
+00:00:21,125 --> 00:00:28,417
+Last time we tested twelve groups. This time we tested
+all three hundred and thirty-nine, without planting a bug.
 
 5
-00:00:26,750 --> 00:00:31,833
-Here are three commits from the flag library.
-First, try each pair on its own.
+00:00:28,417 --> 00:00:36,375
+Four public Go projects supplied real commits.
+We chose the combinations. These are not recorded agent sessions.
 
 6
-00:00:31,833 --> 00:00:38,958
-Three goroutines then tried different queue orders.
-Each worker took one pair and merged in the remaining branch.
+00:00:36,375 --> 00:00:43,542
+Three Go routines replayed each group. Each worker picked
+a different last arrival and merged it into the waiting pair.
 
 7
-00:00:38,958 --> 00:00:45,333
-All three orders produced the same tree.
-That happened for every triple, with no new Git conflicts.
+00:00:43,542 --> 00:00:51,042
+All three orders produced identical files within every group.
+So we only had to test one final tree per group.
 
 8
-00:00:45,333 --> 00:00:53,583
-But a clean merge is not a passing program.
-We selected twelve groups for executable tests, not all three hundred and thirty-nine.
+00:00:51,042 --> 00:00:59,000
+We ran the project's own root package tests.
+The same tree can occur in several groups, so we reused exact matches.
 
 9
-00:00:53,583 --> 00:01:00,625
-Only five had complete, passing results at first.
-A missing dependency and older test code blocked the rest.
+00:00:59,000 --> 00:01:05,958
+Here is one mark per group. A hundred and seventeen
+combined packages failed. At first that sounds alarming.
 
 10
-00:01:00,625 --> 00:01:08,667
-We pinned the dependency and disabled a static check for the rerun.
-Nine groups passed throughout. Three already failed in pairs.
+00:01:05,958 --> 00:01:11,208
+Now highlight the groups with three passing pairs.
+None of those final packages failed.
 
 11
-00:01:08,667 --> 00:01:15,208
-So we found no failure unique to a triple in this sample.
-Would the monitor detect one if we created it?
+00:01:11,208 --> 00:01:18,500
+Requiring the individual commits to pass as well leaves
+two hundred and twelve groups. Again, no new failures.
 
 12
-00:01:15,208 --> 00:01:23,917
-This is our constructed control, using the real flag library.
-Agent A registers a name with a dash. B uses an underscore.
+00:01:18,500 --> 00:01:24,000
+Where did the other nine go? In the flag library,
+nine groups reused one failing tree.
 
 13
-00:01:23,917 --> 00:01:31,000
-Agent C makes those spellings equivalent.
-It changes the rule for comparing names, not either registration.
+00:01:24,000 --> 00:01:31,125
+Every pair passed, and so did the full merge.
+A failure on one branch does not always survive integration.
 
 14
-00:01:31,000 --> 00:01:37,042
-A and B without C have distinct names.
-The other two pairs each register just one name.
+00:01:31,125 --> 00:01:38,542
+One library deserves a closer look. All the Cobra groups
+failed before the last merge. Were we testing the test runner?
 
 15
-00:01:37,042 --> 00:01:43,958
-Every pair passed two hundred and twenty-one tests.
-But put all three together, and the second registration fails.
+00:01:38,542 --> 00:01:46,292
+Some old commands can read test flags as user input.
+Launching the same suites without arguments cleared twenty groups.
 
 16
-00:01:43,958 --> 00:01:51,208
-Think of an eight cell tensor. Each switch includes one edit.
-We measured the last cell by running the joint test.
+00:01:46,292 --> 00:01:54,167
+For the older groups we also tried a flag library from April
+of the same year. All one hundred and five groups now passed.
 
 17
-00:01:51,208 --> 00:01:58,083
-Suppose A and B are already accepted. The pair checks
-would let C through, publishing a broken combination.
+00:01:54,167 --> 00:02:01,417
+That took us from two hundred and twenty-one to three hundred
+and twenty-six groups with passing pairs. None broke at three.
 
 18
-00:01:58,083 --> 00:02:05,958
-The queue-aware check tests the proposed group before publishing.
-It retains the first two edits and holds the third for review.
+00:02:01,417 --> 00:02:07,292
+That does not prove pairwise tests are enough.
+Groups share commits, and the tests can miss bugs.
 
 19
-00:02:05,958 --> 00:02:14,667
-We tried all six arrival orders. The last edit waited in each.
-These are six schedules of one example, not six discoveries.
-
-20
-00:02:14,667 --> 00:02:21,125
-The control shows why a joint check can matter.
-Our historical sample did not show how often that happens.
-
-21
-00:02:21,125 --> 00:02:30,375
-Keep the revision check. Run tests on the proposed combined tree.
-Use the tensor to record outcomes, not to guess missing ones.
+00:02:07,292 --> 00:02:15,458
+For a live queue, test the exact tree you intend to publish.
+If the base moves, rebuild the candidate and check again.

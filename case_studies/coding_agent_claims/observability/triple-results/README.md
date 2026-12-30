@@ -1,5 +1,8 @@
 # Three-agent replay: protocol and evidence
 
+**Follow-up: [executable tests on all 339 groups, no injected failures](full/README.md).**
+The 12-group pilot and separate control below are retained for comparison.
+
 [Film and findings](../README.md) · [Count table](summary.csv) · [Go code](../go/history/) · [Recalculate](../triple_report.py)
 
 ## Selection and scope
