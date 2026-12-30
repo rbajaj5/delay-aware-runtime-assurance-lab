@@ -1,0 +1,18 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.12.0.dev20260408+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.2",
+  "seed": 381210,
+  "dtype": "torch.float64",
+  "sizes": [
+    32,
+    128,
+    512
+  ],
+  "pairs": 1024,
+  "slab_n": 64,
+  "pairs_per_slab": 8192,
+  "seconds": 42.56755220005289,
+  "peak_allocated_MiB": 665.2578125
+}
