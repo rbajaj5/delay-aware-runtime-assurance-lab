@@ -1,0 +1,18 @@
+{
+  "streams": [
+    710003,
+    720003,
+    730003,
+    740003,
+    750003,
+    760003,
+    770003,
+    780003
+  ],
+  "seed_bootstrap": 77701,
+  "bootstrap": 3000,
+  "selected_sigma": 2,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "seconds": 37.5079367000144,
+  "peak_mib": 897.25146484375
+}

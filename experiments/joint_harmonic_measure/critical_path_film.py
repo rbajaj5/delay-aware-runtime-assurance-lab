@@ -19,6 +19,7 @@ W, H, F = 1920, 1080, 24
 cache = Path("cache")
 out = ROOT / "critical_path.mp4"
 durations = [19.5, 20.5, 20.5, 21.5, 20.5, 20, 19, 12, 21.5, 21, 21.5, 22.5]
+durations.extend([18.5, 17.5, 15.5, 18.5])
 starts = np.cumsum([0, *durations])
 script = [
     [
@@ -178,6 +179,57 @@ script.append(
         [17.1, 21.9, "Can adding noise make a weak signal easier to detect?"],
     ]
 )
+script.extend(
+    [
+        [
+            [0.25, 4.3, "Imagine two forecasts, both just short of the deadline."],
+            [4.6, 8.2, "A yes or no alarm treats them alike."],
+            [
+                8.6,
+                14.1,
+                "Now add a little independent noise to each of thirty-two copies of that alarm.",
+            ],
+            [14.4, 17.6, "The closer forecast tends to get more votes."],
+        ],
+        [
+            [
+                0.35,
+                5.4,
+                "We ran four thousand and ninety-six new queues on the graphics processor.",
+            ],
+            [5.7, 10.1, "Close to the deadline, noisy voting improved the ranking."],
+            [
+                11.4,
+                16.4,
+                "The full forecast did just as well without adding any noise.",
+            ],
+        ],
+        [
+            [0.5, 3.8, "We aimed for a false alarm rate of ten percent."],
+            [
+                4,
+                8.95,
+                "The noisy votes caught more impending misses than a simple on or off alarm.",
+            ],
+            [9.3, 12.6, "Our existing monitor allowed more false alarms, though."],
+            [12.7, 14.9, "It still missed fewer deadlines."],
+        ],
+        [
+            [
+                0.25,
+                5.15,
+                "We checked again on eight thousand one hundred and ninety-two more queues.",
+            ],
+            [
+                5.5,
+                10,
+                "This time we calculated the exact probability of each vote count.",
+            ],
+            [10.4, 14.7, "Noisy voting and the full forecast were almost tied."],
+            [15, 17.9, "Keep the full forecast when you can."],
+        ],
+    ]
+)
 ink = (19, 35, 53)
 muted = (76, 99, 121)
 rule = (206, 216, 222)
@@ -216,6 +268,10 @@ chapters = [
     "Paired outcomes",
     "Cost sensitivity",
     "Mathematical limits",
+    "Stochastic resonance",
+    "Noise sweep",
+    "Alarm budget",
+    "Independent check",
 ]
 headings = [
     "Same finish? Look at the path.",
@@ -230,6 +286,10 @@ headings = [
     "Who benefits, and who finishes late?",
     "The cost of a check can reverse the result",
     "Blackness of the noise",
+    "Two quiet alarms can hide different risks",
+    "A little noise helps when 32 alarms vote",
+    "More warnings can mean fewer late batches",
+    "Keep the full forecast when you can",
 ]
 labels = [
     f"REPLAY   /   PAIR {case}",
@@ -244,6 +304,10 @@ labels = [
     "QUEUE-AWARE VS. FIFO   /   SAME 1,024 BATCHES",
     "1,024 FRESH QUEUES   /   HALF THE UPDATES VISIBLE",
     "SEPARATE BLOCK STUDY   /   64 x 64 GRID",
+    "TWO TEST QUEUES   /   DEADLINE 2,020",
+    "810 OF 4,096 QUEUES   /   WITHIN 5 TIME UNITS",
+    "4,096 TEST QUEUES   /   AVERAGE OF 16 TRIALS",
+    "8,192 NEW QUEUES   /   EXACT VOTE PROBABILITIES",
 ]
 
 
@@ -951,9 +1015,178 @@ def blackness(t):
         txt(
             597,
             835,
-            "Can noise improve weak-signal detection?  Not tested here.",
+            "Can noise improve weak-signal detection?  Let's test it.",
             33,
             ink,
+        )
+
+
+with (ROOT / "resonance.csv").open() as f:
+    noise = [
+        {k: float(v) if k != "kind" else v for k, v in row.items()}
+        for row in csv.DictReader(f)
+    ]
+with (ROOT / "resonance_check.csv").open() as f:
+    check2 = {
+        row["arm"]: {k: float(v) for k, v in row.items() if k != "arm"}
+        for row in csv.DictReader(f)
+    }
+with (ROOT / "resonance_pairs.csv").open() as f:
+    examples = list(csv.DictReader(f))
+near = [
+    min(examples, key=lambda row: abs(float(row["forecast"]) - target))
+    for target in (2015, 2018)
+]
+sweep = [r for r in noise if r["kind"] == "votes"]
+opt = max(sweep, key=lambda r: r["dev_weak_auc"])
+raw = next(r for r in noise if r["kind"] == "raw")
+meta = json.loads((ROOT / "resonance_run.json").read_text())
+assert opt["sigma"] == meta["selected_sigma"] == 2 and meta["weak"] == 810
+assert meta["queues"] == 4096 and check2["votes"]["n"] == 8192
+
+
+def votes_scene(t):
+    txt(82, 355, "Forecast after review", 34, ink, True)
+    txt(1082, 355, "32 threshold readings", 34, ink, True, "center")
+    txt(1810, 355, "Votes", 34, ink, True, "right")
+    j = min(15, int(max(0, t - 8.3) * 1.6))
+    for i, r in enumerate(near):
+        v = float(r["forecast"]) + 1
+        y = 487 + 187 * i
+        hits = int(r["votes"].split()[j]) if t >= 8.3 else 0
+        txt(82, y - 22, f"{v:,.2f}", 48, blue, True)
+        txt(82, y + 41, f"{2020 - v:.2f} units early", 30, muted)
+        for k in range(32):
+            x = 598 + (k % 16) * 62
+            yy = y - 28 + (k // 16) * 58
+            dot(x, yy, orange if k < hits else rule, 21)
+        txt(1810, y, f"{hits} / 32", 46, orange if hits else muted, True, "right")
+    txt(
+        82,
+        827,
+        "No added noise"
+        if t < 8.3
+        else f"Noise SD: 2 time units   /   Trial {j + 1} of 16",
+        34,
+        teal,
+        True,
+    )
+    txt(
+        82,
+        884,
+        "Each orange dot counts a threshold crossing. The service times never change.",
+        27,
+        muted,
+    )
+
+
+def noise_curve(t):
+    txt(81, 345, "Risk ranking near the deadline (AUC)", 32, ink, True)
+    for a in (0.50, 0.55, 0.60, 0.65):
+        y = 765 - (a - 0.5) * 2300
+        line(184, y, 1240, y, rule)
+        txt(147, y, f"{a:.2f}", 25, muted, False, "right")
+    prev = None
+    for i, r in enumerate(sweep):
+        x = 211 + 110 * i
+        y = 765 - (r["weak_auc"] - 0.5) * 2300
+        txt(x, 812, f"{r['sigma']:g}", 24, muted, False, "center")
+        p = ramp(t, 1 + 1.0 * i, 2.1 + 1.0 * i)
+        if prev:
+            line(
+                *prev, prev[0] + p * (x - prev[0]), prev[1] + p * (y - prev[1]), blue, 6
+            )
+        if p >= 0.99:
+            dot(x, y, orange if r == opt else blue, 12)
+        prev = x, y
+    txt(
+        715,
+        884,
+        "Noise SD in time units   /   doubling steps after zero",
+        26,
+        muted,
+        False,
+        "center",
+    )
+    for i, (name, r, c, at) in enumerate(
+        [
+            ("No noise", sweep[0], blue, 1.8),
+            ("32 votes, SD 2", opt, orange, 6.2),
+            ("Full forecast", raw, teal, 11.85),
+        ]
+    ):
+        y = 412 + i * 166
+        txt(1340, y, name, 32, c, True)
+        if t >= at:
+            txt(1340, y + 71, f"{r['weak_auc']:.3f}", 52, c, True)
+    if t >= 11.85:
+        y = 765 - (raw["weak_auc"] - 0.5) * 2300
+        line(184, y, 1240, y, teal, 2)
+        dot(651, 765 - (opt["weak_auc"] - 0.5) * 2300, orange, 11)
+
+
+def alarm_scene(t):
+    txt(80, 340, "Detection target: late after review if we do not hold", 33, ink, True)
+    for x, s in [
+        (80, "Alarm"),
+        (946, "Misses caught"),
+        (1390, "False alarms"),
+        (1813, "Late after action"),
+    ]:
+        txt(x, 442, s, 29, muted, True, "left" if x == 80 else "right")
+    for j, (name, r, c, at) in enumerate(
+        [
+            ("On / off", sweep[0], blue, 1),
+            ("Noisy votes", opt, orange, 4.1),
+            ("Full forecast", raw, teal, 7),
+            ("Original policy", meta["default"], ink, 9.3),
+        ]
+    ):
+        y = 519 + 88 * j
+        line(80, y - 44, 1813, y - 44, rule)
+        if t >= at:
+            txt(80, y, name, 34, c, True)
+            for x, v in [
+                (946, f"{r['tpr']:.1%}"),
+                (1390, f"{r['fpr']:.1%}"),
+                (1813, f"{r['miss_pct']:.2f}%"),
+            ]:
+                txt(x, y, v, 38, c, True, "right")
+    txt(
+        82,
+        875,
+        "First three rows: 10% false-alarm target. Original policy: no such constraint.",
+        29,
+        muted,
+    )
+
+
+def replication_scene(t):
+    txt(82, 342, "Late after intervention   /   lower is better", 34, ink, True)
+    for j, (name, key, c) in enumerate(
+        [
+            ("On / off", "bit", blue),
+            ("Noisy votes", "votes", orange),
+            ("Full forecast", "raw", teal),
+            ("Offset thresholds", "staggered", muted),
+        ]
+    ):
+        r = check2[key]
+        y = 457 + j * 99
+        txt(82, y, name, 33, c, True)
+        box(516, y - 22, 1456, y + 22, rule)
+        p = ramp(t, j * 1.3, 1.8 + j * 1.3)
+        box(516, y - 22, 516 + 940 * p * r["miss_pct"] / 25, y + 22, c)
+        if p >= 0.99:
+            txt(1790, y, f"{r['miss_pct']:.2f}%", 40, c, True, "right")
+    if t >= 8.7:
+        txt(
+            82,
+            856,
+            "Noisy votes minus full forecast: 95% interval from -0.07 to +0.05 percentage points.",
+            32,
+            ink,
+            True,
         )
 
 
@@ -973,6 +1206,10 @@ def frame(i, t):
             9: paired,
             10: sensitivity,
             11: blackness,
+            12: votes_scene,
+            13: noise_curve,
+            14: alarm_scene,
+            15: replication_scene,
         }[i](t)
     captions(i, t)
     return im
@@ -997,11 +1234,11 @@ def extras():
     cv2.fillConvexPoly(
         im, np.array([[78, 974], [78, 1022], [117, 998]], np.int32), white, cv2.LINE_AA
     )
-    txt(140, 997, "Watch   04:00", 33, white, True)
+    txt(140, 997, "Watch   05:10", 33, white, True)
     txt(
         1830,
         997,
-        f"New policy test:   {int(summary_at('fifo')['misses'])} to {int(summary_at('queue')['misses'])} late batches    /    All jobs served",
+        "At 04:00   /   Can noise reveal a weak deadline warning?",
         32,
         white,
         True,
@@ -1033,9 +1270,16 @@ def main():
         Image.fromarray(
             np.vstack([np.hstack(snaps[i : i + 2]) for i in (6, 8, 10)])
         ).save(cache / "policy_preview.png")
+        last = [
+            cv2.resize(frame(i, t), (768, 432), interpolation=cv2.INTER_AREA)
+            for i, t in enumerate([16, 15, 13, 16], 12)
+        ]
+        Image.fromarray(np.vstack([np.hstack(last[:2]), np.hstack(last[2:])])).save(
+            cache / "noise_preview.png"
+        )
         return
     dest = cache / "critical_path.mp4"
-    narration = cache / "policy_mix.wav"
+    narration = cache / "noise_mix.wav"
     enc = (
         ["h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19", "-b:v", "0"]
         if args.nvenc

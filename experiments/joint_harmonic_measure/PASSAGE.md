@@ -2,7 +2,7 @@
 
 **Exploratory GPU follow-up.** Can one changing boundary dominate a learning signal? Can a queue look stable even after the critical path has changed? These are separate experiments. The first reuses the neural study's data. The second uses synthetic service times, not neural activations.
 
-**[Watch the narrated replay and policy test (MP4, 4:00)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer) · [GPU intervention results](POLICY.md)
+**[Watch the narrated replay and policy test (MP4, 5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)** · [Captions](results/critical_path.srt) · [Deadline example](#when-would-the-old-path-give-the-wrong-answer) · [GPU intervention results](POLICY.md)
 
 ![Critical path overlap versus finish changes, variance explained by time blocks, and paired forecast gains](results/passage.png)
 
@@ -120,7 +120,7 @@ With 8,192 pairs **per block**, the estimated shares at 1, 2, 4, 8 and 16 blocks
 
 [Himwich and Parekh](https://arxiv.org/abs/2404.16801) prove blackness for the **directed landscape**: its time-noise factorization admits no nonzero square-integrable additive random variable. This does not mean that observable values must be uncorrelated, or that a finite grid has no linear component. One statistic at fixed size, path changes and a declining workload correlation do not prove blackness. In particular, our 16-block result still has substantial additive signal. No such theorem is asserted for the ReLU meter.
 
-**Why this differs from stochastic resonance.** Blackness concerns what can be decomposed additively across every split of time. [Stochastic resonance](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.70.223) concerns the response of a system to a weak input: can an intermediate noise level improve detection compared with less or more noise? Our replacement sweep keeps the marginal service law fixed and changes how closely two grids agree. It does not inject a weak signal or measure its detectability. Neither the scheduling improvement nor the loss of path overlap establishes resonance.
+**Why this differs from stochastic resonance.** Blackness concerns what can be decomposed additively across every split of time. [Stochastic resonance](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.70.223) concerns the response of a system to a weak input: can an intermediate noise level improve detection compared with less or more noise? Our replacement sweep keeps the marginal service law fixed and changes how closely two grids agree. It does not inject a weak signal or measure its detectability. Neither the scheduling improvement nor the loss of path overlap establishes resonance. The [follow-up detector experiment](RESONANCE.md) adds noise to the forecast before thresholding, not to service times.
 
 [All probabilities and intervals](results/passage.csv) · [Paired runs](results/passage_pairs.csv) · [GPU run](results/passage_run.json). Resample independent pairs (4,000 bootstrap draws for path and workload summaries, 1,000 for block projections). Different probabilities on a single grid are coupled. The three scales are not a scaling-limit test.
 

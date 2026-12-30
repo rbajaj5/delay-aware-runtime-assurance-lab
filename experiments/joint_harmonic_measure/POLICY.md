@@ -4,11 +4,11 @@
 
 [![Play: the critical path and the new pre-release controller](results/critical_path_preview.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4)
 
-[Download the narrated film (4:00)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · [Captions](results/critical_path.srt) · [Paired outcomes](results/policy_pairs.csv) · [All scenarios](results/policy_summary.csv) · [CUDA run](results/policy_run.json)
+[Download the narrated film (5:10)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/results/critical_path.mp4) · [Captions](results/critical_path.srt) · [Paired outcomes](results/policy_pairs.csv) · [All scenarios](results/policy_summary.csv) · [CUDA run](results/policy_run.json)
 
 **Skip to 2:02.5 for the controller.** The first part explains the [earlier observation](PASSAGE.md#when-would-the-old-path-give-the-wrong-answer): a small change in finish time can hide a large change in the chain of operations setting that finish. That replay alone could not establish whether intervening helped.
 
-**At 3:37.5: [Blackness of the noise](PASSAGE.md#blackness-of-the-noise).** The closing section separates [Tsirelson and Vershik's non-Fock examples](https://doi.org/10.1142/S0129055X98000045), [Tsirelson's projection criterion](https://arxiv.org/abs/math/0402431), and [Himwich and Parekh's directed-landscape theorem](https://arxiv.org/abs/2404.16801) from the finite queue measurements. These simulations do not test stochastic resonance.
+**At 3:37.5: [Blackness of the noise](PASSAGE.md#blackness-of-the-noise).** The mathematical section separates [Tsirelson and Vershik's non-Fock examples](https://doi.org/10.1142/S0129055X98000045), [Tsirelson's projection criterion](https://arxiv.org/abs/math/0402431), and [Himwich and Parekh's directed-landscape theorem](https://arxiv.org/abs/2404.16801) from the finite queue measurements. The [separate stochastic resonance test](RESONANCE.md) begins at 4:00.
 
 ## A decision before the first job starts
 

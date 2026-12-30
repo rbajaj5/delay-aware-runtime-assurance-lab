@@ -212,3 +212,72 @@ at sixteen blocks.
 46
 00:03:54,600 --> 00:03:59,400
 Can adding noise make a weak signal easier to detect?
+
+47
+00:04:00,250 --> 00:04:04,300
+Imagine two forecasts, both just short of the
+deadline.
+
+48
+00:04:04,600 --> 00:04:08,200
+A yes or no alarm treats them alike.
+
+49
+00:04:08,600 --> 00:04:14,100
+Now add a little independent noise to each of thirty-
+two copies of that alarm.
+
+50
+00:04:14,400 --> 00:04:17,600
+The closer forecast tends to get more votes.
+
+51
+00:04:18,850 --> 00:04:23,900
+We ran four thousand and ninety-six new queues on the
+graphics processor.
+
+52
+00:04:24,200 --> 00:04:28,600
+Close to the deadline, noisy voting improved the
+ranking.
+
+53
+00:04:29,900 --> 00:04:34,900
+The full forecast did just as well without adding any
+noise.
+
+54
+00:04:36,500 --> 00:04:39,800
+We aimed for a false alarm rate of ten percent.
+
+55
+00:04:40,000 --> 00:04:44,950
+The noisy votes caught more impending misses than a
+simple on or off alarm.
+
+56
+00:04:45,300 --> 00:04:48,600
+Our existing monitor allowed more false alarms,
+though.
+
+57
+00:04:48,700 --> 00:04:50,900
+It still missed fewer deadlines.
+
+58
+00:04:51,750 --> 00:04:56,650
+We checked again on eight thousand one hundred and
+ninety-two more queues.
+
+59
+00:04:57,000 --> 00:05:01,500
+This time we calculated the exact probability of each
+vote count.
+
+60
+00:05:01,900 --> 00:05:06,200
+Noisy voting and the full forecast were almost tied.
+
+61
+00:05:06,500 --> 00:05:09,400
+Keep the full forecast when you can.
