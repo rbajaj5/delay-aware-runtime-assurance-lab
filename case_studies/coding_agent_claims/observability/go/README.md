@@ -70,6 +70,50 @@ benchmark or evidence that a passing Go race check prevents lost updates.
 The [instrumented run](../contention/race/orders.csv) is a separate
 cross-check, not pooled with the [film's run](../contention/orders.csv).
 
+## Automatic merge
+
+```sh
+go run . -merge 4096 -out my-merge
+go run -race . -merge 4096 -out my-merge-race
+go test -count=1 ./...
+```
+
+This extension isolates the **publish** boundary, not the earlier handoff
+or lost-receipt cases. A starts with the base file. B takes ownership at
+tick 5 without any intervening commit. At tick 7 both workers submit private
+copies through the same gate as the [original test](workers.go). The setting
+values are synthetic inputs, not patches extracted from a live repository.
+
+In both policies A's expired claim prevents a write. A's base and proposal
+are saved. The guard-only policy stops there. Under `owner_merge`, B waits
+for both operations to finish and resolves the pending proposal. Under one
+lock it checks its own epoch and the revision returned by its save, then
+computes the [three-way merge](merge.go):
+
+1. Leave keys A never touched intact. If the requested value is already
+   present, do nothing. Absence is distinct from `false`.
+2. Apply A's other changes only where the current value matches the base.
+   On disagreement, retain the entire patch for review. No partial writes.
+3. Check the modeled cross-key constraint, if enabled. Commit a valid
+   changed file once, or clear an already-satisfied patch without writing.
+   An intervening commit or owner change stops resolution.
+
+The [runner](merge_study.go) forces both lock orders first, then checks
+every concurrent trace against its order's reference. The [CSV](../merge/orders.csv)
+counts staged patches, automatic checks, new commits, no-ops, human reviews,
+lost accepted changes, both requested states satisfied and rule violations.
+The [JSON](../merge/runs.json) retains one example per order, including
+the original file, both proposals, revision history and review outcome.
+Counts vary by scheduler. The [instrumented run](../merge/race/runs.json)
+is a cross-check, not additional independent workloads.
+
+[Tests](merge_test.go) cover both orders, stale authority, concurrent
+revision changes, and all 729 possible triples of two-key files over
+absent/false/true without the optional cross-key rule. A separate negative
+control exercises that rule. This is a trusted one-file store with one
+pending patch, not a general source merge, authorization service or Git
+integration. We measure neither merge latency nor test or review effort.
+
 ## Inspect events without running the simulator
 
 ```sh

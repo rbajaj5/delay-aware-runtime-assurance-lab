@@ -68,22 +68,30 @@ type writers struct {
 }
 
 func (w *writers) start(d *destination, who string, in <-chan task) {
+	var s snapshot
+	w.launch(in, func(job task) {
+		switch job.op {
+		case takeClaim:
+			s = d.acquire(who, job.tick)
+		case saveFile:
+			s.lines = append(s.lines, who)
+			d.publish(who, job.tick, s)
+		}
+	})
+}
+
+// The snapshot and key-level experiments share the same persistent workers,
+// readiness barrier and completion acknowledgments.
+func (w *writers) launch(in <-chan task, execute func(task)) {
 	w.wg.Add(1)
 	go func() {
 		defer w.wg.Done()
-		var s snapshot
 		for job := range in {
 			if job.gate != nil {
 				w.ready <- struct{}{}
 				<-job.gate
 			}
-			switch job.op {
-			case takeClaim:
-				s = d.acquire(who, job.tick)
-			case saveFile:
-				s.lines = append(s.lines, who)
-				d.publish(who, job.tick, s)
-			}
+			execute(job)
 			w.done <- struct{}{}
 		}
 	}()

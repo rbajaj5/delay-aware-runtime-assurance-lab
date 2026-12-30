@@ -1,16 +1,49 @@
 # When both coding agents report success, did both changes survive?
 
-**[Run the goroutine experiment](go/README.md#concurrent-writers)** · [One write or two?](#one-write-or-two)
+**[Run the merge experiment](go/README.md#automatic-merge)** · [One write or two?](#one-write-or-two)
 · [Harbor ATIF adapter checks](evidence/README.md)
 
-[![Two goroutines, one shared file. Watch the narrated ATIF replay and Go contention tests.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Two goroutines editing different keys: 4,096 pending reviews to zero. Watch the narrated Go merge test and ATIF replay.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: Two goroutines, one lost edit (3:28)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+**[Watch: Can the current owner merge the patch? (4:23)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
 · [English captions](two-green-checks.srt) · [Video source](trajectory_film.py)
 
-**0:49** Watch the first overwrite. **1:01** Join the ATIF calls to the
-file history. **1:29** Replay with a guard. **2:06** Release two Go
-workers together. **2:47** Move the race to the ownership handoff.
+**Skip to 3:13 for the new merge test** or **3:53 for the conflicts**.
+Earlier: **0:47** lost edit · **1:00** ATIF evidence · **1:28** guard
+· **2:05** simultaneous saves · **2:45** ownership handoff.
+
+## Can the guard clear the review queue?
+
+**For separate settings, yes: 4,096 pending reviews became zero.**
+Both `CACHE = True` and `RETRY = True` survived every run. The expired
+writer A still cannot publish. Instead, the current owner B checks A's
+patch against its original base and the latest file, then commits the
+combined settings only if its own claim and revision still match.
+
+| Simultaneous edits | Reviews with guard alone | Reviews after automatic check | Both requests satisfied after check | Accepted edits lost after check |
+|---|---:|---:|---:|---:|
+| Different keys | 4,096 | 0 | 4,096 | 0 |
+| Same key and same value | 4,096 | 0 | 4,096 | 0 |
+| Same key, opposite values | 4,096 | 4,096 | 0 | 0 |
+| Delete versus edit | 4,096 | 4,096 | 0 | 0 |
+| Different keys, forbidden combination | 4,096 | 4,096 | 0 | 0 |
+
+Equal requests need no second write. For the last row we explicitly
+forbid `FAST` and `SAFE` from both being true. Without that rule, a
+key-only check would miss the conflict. Each unresolved patch stays
+available for a human, and the already committed setting stays intact.
+
+Across this equally weighted mix, pending reviews fell from **20,480 to
+12,288 (40%)**. That percentage depends on the mix of edits. Two Go
+goroutines ran 4,096 times per policy and edit type (40,960 sessions).
+The [race-detector rerun](merge/race/orders.csv)
+gave the same results within each lock order. These are repeated tests
+of five synthetic Boolean configurations, not evidence that arbitrary
+code can merge safely. Each automated run added one check; its service
+time, testing cost and eventual labor savings are unmeasured.
+
+[Results by order](merge/orders.csv) · [Examples and configuration](merge/runs.json)
+· [Go implementation](go/merge.go) · [Exhaustive tests](go/merge_test.go)
 
 ## Does the result survive concurrency?
 
@@ -33,7 +66,8 @@ A's receipt arrives at tick 7, then saves at tick 9.
 | Queue-aware guard | 4,096 | 0 | 4,096 | 0 | 4 ticks |
 | Wait for proof | 4,096 | 0 | 0 | 4,096 | 6 ticks |
 
-**Zero lost edits does not mean both changes shipped.** The guard rejects
+**The table above is before automatic merging.** Zero lost edits does not
+mean both changes shipped. The guard rejects
 A's obsolete claim before committing. Waiting for proof is better here
 if keeping both changes matters more than the extra two ticks. It can
 also block indefinitely without a receipt; the original experiment stops
@@ -239,6 +273,9 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 The [film](trajectory_film.py) reads the consolidated case files, checks
 the original batch against the concurrent replay and uses the saved
 [contention results](contention/runs.json) for the two gate experiments.
+The final section uses the [merge histories](merge/runs.json) and
+[per-order counts](merge/orders.csv). The new merge events are separate
+Go records, not built-in ATIF operations.
 It reuses the first video's drawing and local speech helpers. Each case
 pauses the simulated clock for narration.
 The film is an illustration of these records, not a recording from a live
@@ -254,5 +291,5 @@ python trajectory_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
-captions, a separate SRT, and a PNG poster. The retained cut has 4,987
-frames; rendering and muxing took 56.23 s excluding simulation and voice synthesis.
+captions, a separate SRT, and a PNG poster. Rendering and muxing the
+6,304 frames took 85.49 s, excluding simulation and speech synthesis.

@@ -6,7 +6,7 @@
 | [Captions](coding-agent-claims.srt) | [Trace data](results.json) | [Replay code](replay.py)
 
 **[ATIF v2.0: both agents got success responses. Which edit survived?](observability/README.md)**
-| [Watch the side-by-side replay and Go contention tests (3:28)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+| [Watch the narrated Go contention and automatic merge tests (4:23)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
 Inspect the two trajectories and the destination's write history. In four
 timeout runs, both write calls reported success but one accepted line vanished.

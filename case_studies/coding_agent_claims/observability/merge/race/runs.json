@@ -1,0 +1,927 @@
+{
+  "go": "go1.27.5",
+  "platform": "windows/amd64",
+  "gomaxprocs": 24,
+  "repetitions_per_cell": 4096,
+  "scenarios": [
+    {
+      "name": "disjoint",
+      "base": {},
+      "proposed_a": {
+        "CACHE": true
+      },
+      "proposed_b": {
+        "RETRY": true
+      },
+      "exclusive": false
+    },
+    {
+      "name": "identical",
+      "base": {},
+      "proposed_a": {
+        "CACHE": true
+      },
+      "proposed_b": {
+        "CACHE": true
+      },
+      "exclusive": false
+    },
+    {
+      "name": "opposite",
+      "base": {},
+      "proposed_a": {
+        "CACHE": true
+      },
+      "proposed_b": {
+        "CACHE": false
+      },
+      "exclusive": false
+    },
+    {
+      "name": "delete_edit",
+      "base": {
+        "CACHE": false
+      },
+      "proposed_a": {},
+      "proposed_b": {
+        "CACHE": true
+      },
+      "exclusive": false
+    },
+    {
+      "name": "exclusive",
+      "base": {},
+      "proposed_a": {
+        "FAST": true
+      },
+      "proposed_b": {
+        "SAFE": true
+      },
+      "exclusive": true
+    }
+  ],
+  "orders": [
+    {
+      "case": "disjoint",
+      "policy": "fenced",
+      "first": "A",
+      "runs": 2003,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "disjoint",
+      "policy": "fenced",
+      "first": "B",
+      "runs": 2093,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "disjoint",
+      "policy": "owner_merge",
+      "first": "A",
+      "runs": 2072,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "merged",
+            "revision": 2,
+            "stored": {
+              "CACHE": true,
+              "RETRY": true
+            }
+          }
+        ],
+        "pending_review": false
+      }
+    },
+    {
+      "case": "disjoint",
+      "policy": "owner_merge",
+      "first": "B",
+      "runs": 2024,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "RETRY": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "merged",
+            "revision": 2,
+            "stored": {
+              "CACHE": true,
+              "RETRY": true
+            }
+          }
+        ],
+        "pending_review": false
+      }
+    },
+    {
+      "case": "identical",
+      "policy": "fenced",
+      "first": "A",
+      "runs": 2077,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "identical",
+      "policy": "fenced",
+      "first": "B",
+      "runs": 2019,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "identical",
+      "policy": "owner_merge",
+      "first": "A",
+      "runs": 2080,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "already_applied",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": false
+      }
+    },
+    {
+      "case": "identical",
+      "policy": "owner_merge",
+      "first": "B",
+      "runs": 2016,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "already_applied",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": false
+      }
+    },
+    {
+      "case": "opposite",
+      "policy": "fenced",
+      "first": "A",
+      "runs": 2094,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "opposite",
+      "policy": "fenced",
+      "first": "B",
+      "runs": 2002,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "opposite",
+      "policy": "owner_merge",
+      "first": "A",
+      "runs": 2016,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "key_conflict",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "opposite",
+      "policy": "owner_merge",
+      "first": "B",
+      "runs": 2080,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "key_conflict",
+            "revision": 1,
+            "stored": {
+              "CACHE": false
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "delete_edit",
+      "policy": "fenced",
+      "first": "A",
+      "runs": 2057,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "delete_edit",
+      "policy": "fenced",
+      "first": "B",
+      "runs": 2039,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "delete_edit",
+      "policy": "owner_merge",
+      "first": "A",
+      "runs": 2081,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "key_conflict",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "delete_edit",
+      "policy": "owner_merge",
+      "first": "B",
+      "runs": 2015,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {
+              "CACHE": false
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "key_conflict",
+            "revision": 1,
+            "stored": {
+              "CACHE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "exclusive",
+      "policy": "fenced",
+      "first": "A",
+      "runs": 2044,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "exclusive",
+      "policy": "fenced",
+      "first": "B",
+      "runs": 2052,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "exclusive",
+      "policy": "owner_merge",
+      "first": "A",
+      "runs": 2039,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "rule_conflict",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    },
+    {
+      "case": "exclusive",
+      "policy": "owner_merge",
+      "first": "B",
+      "runs": 2057,
+      "example": {
+        "events": [
+          {
+            "worker": "A",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "claim",
+            "revision": 0,
+            "stored": {}
+          },
+          {
+            "worker": "B",
+            "operation": "committed",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          },
+          {
+            "worker": "A",
+            "operation": "staged",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          },
+          {
+            "worker": "B",
+            "operation": "rule_conflict",
+            "revision": 1,
+            "stored": {
+              "SAFE": true
+            }
+          }
+        ],
+        "pending_review": true
+      }
+    }
+  ]
+}

@@ -21,12 +21,12 @@ import film as art  # shared drawing, voice and caption helpers from the first r
 
 CACHE = HERE / ".film"
 STEM = HERE / "two-green-checks"
-MOVIE_TITLE = "Two goroutines, one shared file | Queue-aware coding agents"
+MOVIE_TITLE = "Can the current owner merge the patch? | Queue-aware coding agents"
 FPS = art.FPS
 T, G, R = "q07-timeout", "q07-fenced", "q10-timeout"
 # In the trace scenes a cue advances to the indicated tick, then pauses.
 CUES = [
-    ("hook", 0, "Two coding agents, two successful saves. | Why did one edit disappear, even with a lock on the file?"),
+    ("hook", 0, "Can two coding agents keep both edits, | without asking a person to review every handoff?"),
     ("intro", 0, "We ran each simulated agent in its own goroutine. | Both edit private copies of the same settings file."),
     ("intro", 1, "A lock lets only one writer save at a time. | But it can still let an old copy replace a newer one."),
     (T, 1, "Agent A claims the file to enable caching. | On the right, Agent B wants to enable retries."),
@@ -54,8 +54,16 @@ CUES = [
     ("handoff", 1, "If the save wins, the new owner copies the updated file. | Both edits survive, even with a simple timeout."),
     ("handoff", 2, "If ownership changes first, both copies start empty. | The guard diverts the old owner's patch to review."),
     ("rates", 0, "The scheduler favored one order on this machine. | Compare what happened within each order, not just the totals."),
-    ("finish", 0, "A clean race detector doesn't rule out a lost edit. | Check the claim and file version together when committing."),
-    ("finish", 1, "Track three outcomes: what disappeared, who waited, | and which patches still need a person to review them."),
+    ("merge", 0, "Can we clear those four thousand ninety six reviews? | Keep the guard. Let the current owner inspect the saved patch."),
+    ("merge", 1, "The old writer still cannot publish. | Its patch says what changed from the original, empty file."),
+    ("merge", 2, "The current owner already saved the retry setting. | Adding the cache setting leaves that change intact."),
+    ("merge", 3, "Under the lock, check ownership and revision again. | Both settings now survive, with nothing left for a person to review."),
+    ("outcomes", 0, "Across both lock orders, every separate key merged. | No accepted change disappeared in any of these trials."),
+    ("outcomes", 1, "When both agents requested the same value, | the owner closed the patch without writing a second time."),
+    ("conflict", 0, "But if the agents disagree about the cache setting, | the owner keeps its value and sends the conflict to review."),
+    ("conflict", 1, "Different names are not enough. In this example, | a rule forbids turning on fast mode and safe mode together."),
+    ("outcomes", 2, "All three conflict cases stayed in review. | This test used small settings files, not arbitrary source code."),
+    ("outcomes", 3, "We replaced human review with an automatic check on clean edits. | We did not measure the time saved or the cost of that check."),
 ]
 # Make the letter A audible as /eɪ/ rather than an unstressed article.
 # Only the synthetic voice uses this spelling; captions retain the IDs.
@@ -152,9 +160,9 @@ def mark(x,y,c=GREEN):
 
 
 def hero(lesson=False):
-    title("Two goroutines. One lost edit." if not lesson else
+    title("Can we merge without losing an edit?" if not lesson else
           "Check what changed, not just what returned.", "GO    /    CONCURRENT WRITERS",
-          ("24,576 stress runs",BLUE,ICE) if not lesson else None)
+          ("40,960 merge trials",GREEN,MINT) if not lesson else None)
     for j,k in enumerate("AB"):
         x=65+911*j
         c,shade=[(BLUE,ICE),(PLUM,VIOLET)][j]
@@ -445,7 +453,122 @@ def order_counts():
     text(66,805,"The split can change on rerun. These counts are not production failure rates.",36,INK,"b")
 
 
+MERGE_RUN = json.loads((HERE/"merge/runs.json").read_bytes())
+MERGE = {(c["case"],c["policy"],c["first"]):c for c in MERGE_RUN["orders"]}
+TASKS = {c["name"]:c for c in MERGE_RUN["scenarios"]}
+EDIT_LABELS = {"disjoint":"Separate keys","identical":"Same value","opposite":"Opposite values",
+               "delete_edit":"Delete vs. edit","exclusive":"Shared rule"}
+
+
+def totals(name,policy):
+    return {k:sum(int(r[k]) for r in MERGE_ROWS if r["case"]==name and r["policy"]==policy)
+            for k in ("runs","staged","auto_checks","merged","already_applied","pending_review",
+                      "lost_accepted_edits","both_intents_present","rule_violations")}
+
+
+with (HERE/"merge/orders.csv").open(encoding="utf8") as f:
+    MERGE_ROWS=list(csv.DictReader(f))
+
+
+def verify_merge():
+    assert MERGE_RUN["repetitions_per_cell"]==N and len(MERGE)==len(MERGE_ROWS)==20
+    for row in MERGE_ROWS:
+        cell=MERGE[row["case"],row["policy"],row["first"]]
+        assert int(row["runs"])==cell["runs"]>0
+        trace=cell["example"]
+        assert int(row["pending_review"])==cell["runs"]*trace["pending_review"]
+        assert trace["events"][2]["worker"]==cell["first"]
+    for name in EDIT_LABELS:
+        base,auto=(totals(name,k) for k in ("fenced","owner_merge"))
+        assert base["runs"]==auto["runs"]==auto["auto_checks"]==base["pending_review"]==N
+        assert not auto["lost_accepted_edits"] and not auto["rule_violations"]
+        clear=name in ("disjoint","identical")
+        assert auto["pending_review"]==(0 if clear else N)
+        assert auto["both_intents_present"]==(N if clear else 0)
+    assert totals("disjoint","owner_merge")["merged"]==totals("identical","owner_merge")["already_applied"]==N
+
+
+def settings_text(file):
+    return [f"{k} = {file[k]}" for k in sorted(file)] or ["# empty"]
+
+
+def merge_scene(step):
+    c=TASKS["disjoint"]
+    events=MERGE["disjoint","owner_merge","A"]["example"]["events"]
+    title(["What if the owner can merge?","Keep the stale write out. Keep its patch.",
+           "Does the patch touch B's setting?","B commits the combined settings."][step],
+          "GO    /    OWNER-MEDIATED MERGE",("Disjoint keys",GREEN,MINT))
+    for i,(h,code,col,shade) in enumerate([
+            ("Base at checkout",settings_text(c["base"])[0],GRAY,PAPER),
+            ("A's staged patch","+ "+settings_text(c["proposed_a"])[0],BLUE,ICE),
+            ("B's current file",settings_text(events[3]["stored"])[0],PLUM,VIOLET)]):
+        x=67+i*602
+        on=i==step if step<3 else False
+        rect(x,241,580,221,shade if on else WHITE,12,col if on else RULE,4 if on else 2)
+        text(x+36,299,h,32,col,"b")
+        text(x+36,389,code,41,INK,"c")
+    for i in range(3):
+        x=357+602*i
+        line(x,463,x,512,958,512,958,558,color=GRAY,width=3)
+    rect(66,557,1788,272,INK,14)
+    text(110,620,"settings.py    /    revision "+str(events[4 if step==3 else 3]["revision"]),31,MUTE,"c")
+    for i,s in enumerate(settings_text(events[4 if step==3 else 3]["stored"])):
+        text(110,705+i*65,s,44,art.AQUA,"c")
+    line(768,593,768,788,color="#486379",width=2)
+    text(831,638,["HUMAN REVIEW QUEUE","PATCH STAGED","CHECK BOTH KEYS","OWNER AND REVISION RECHECKED"][step],
+         28,art.AQUA if step==3 else art.ORANGE,"b")
+    text(831,731,["4,096 pending before automation","A cannot write with claim 1","CACHE is absent; RETRY is unchanged",
+                    "Both edits present. No review."][step],40,WHITE,"b",width=957)
+    text(67,864,"The merge is an extra operation by B. Its service time is not modeled.",26,GRAY)
+
+
+def conflict_scene(step):
+    name=["opposite","exclusive"][step]
+    c=TASKS[name]
+    trace=MERGE[name,"owner_merge","A"]["example"]
+    title(["One key. Two incompatible values.","Different keys can still conflict."][step],
+          "GO    /    NEGATIVE CONTROL",("Human review",ORANGE,GOLD))
+    for j,k in enumerate("AB"):
+        x=66+j*915
+        col=BLUE if j==0 else PLUM
+        rect(x,240,871,242,WHITE,12,RULE)
+        art.robot(x+110,360,k,1.1)
+        text(x+218,312,["A proposes","B has committed"][j],33,col,"b")
+        text(x+218,412,settings_text(c["proposed_"+k.lower()])[0],46,INK,"c")
+    rect(66,524,1786,119,GOLD,12)
+    text(960,583,["Both changed CACHE from absent to different values.",
+                  "Example rule: FAST and SAFE cannot both be true."][step],39,ORANGE,"b","mm")
+    rect(66,684,1786,156,INK,12)
+    text(122,759,"File unchanged:",35,MUTE,"b")
+    text(468,759,settings_text(trace["events"][-1]["stored"])[0],41,art.AQUA,"c")
+    text(1794,759,"A's patch stays in review",39,art.ORANGE,"b","rm")
+
+
+def merge_table(step):
+    title(["Separate keys: 4,096 reviews cleared","Same value: no second write needed",
+           "Three kinds of conflict still need review","What did the automatic check buy?"][step],
+          "GO    /    FINAL OUTCOMES",("4,096 per cell",BLUE,ICE))
+    for i,(x,h) in enumerate(zip((92,722,1090,1422,1740),
+                    ("EDIT TYPE","REVIEWS BEFORE","REVIEWS AFTER","BOTH PRESENT","LOST"))):
+        text(x,248,h,26,GRAY,"b","lm" if not i else "mm")
+    for j,(k,h) in enumerate(EDIT_LABELS.items()):
+        y=336+91*j
+        selected=(step==j and step<2) or (step==2 and j>=2)
+        rect(66,y-40,1788,81,(MINT if j<2 else GOLD) if selected else WHITE,9,RULE)
+        text(93,y,h,34,INK,"b")
+        base,auto=(totals(k,p) for p in ("fenced","owner_merge"))
+        for x,val,col in [(722,base["pending_review"],GRAY),(1090,auto["pending_review"],ORANGE if j>1 else GREEN),
+                          (1422,auto["both_intents_present"],INK),(1740,auto["lost_accepted_edits"],GREEN)]:
+            text(x,y,f"{val:,}",40,col,"h","mm")
+    text(67,791,["Both edits survived in every separate-key trial. No human reviews remained.",
+                 "The file already had the requested value. Its revision did not change.",
+                 "The guard rejects A's write first. A conflict leaves the file intact.",
+                 "One extra check per patch. No estimate of labor or latency saved."][step],35,INK,"b")
+    text(67,855,"Both present = both requested settings satisfied. Lost = accepted changes later erased.",27,GRAY)
+
+
 def verify():
+    verify_merge()
     assert STUDY["matched"]==art.DATA["runs"] and len(ORDERS)==10 and N==4096
     with (HERE/"contention/orders.csv").open(encoding="utf8") as f:
         rows=list(csv.DictReader(f))
@@ -484,14 +607,14 @@ def base(idx,tick):
     img=art.canvas()
     if scene in RUN:
         playback(RUN[scene],tick,idx)
-    elif scene in ("hook","finish"):
-        hero(scene=="finish")
-        if scene=="finish":
-            rect(65,633,1789,209,INK,14)
-            text(961,696,"Lost edits    /    Queue wait    /    Pending review" if step else
-                 "go test -race   :   PASS",42,art.AQUA,"b","mm")
-            text(961,775,"Who still has work to do?" if step else
-                 "At commit: check ownership and revision together.",44,WHITE,"b","mm")
+    elif scene=="hook":
+        hero()
+    elif scene=="merge":
+        merge_scene(step)
+    elif scene=="conflict":
+        conflict_scene(step)
+    elif scene=="outcomes":
+        merge_table(step)
     elif scene=="intro":
         explain(step)
     elif scene=="join":
@@ -563,6 +686,14 @@ def frame(idx,t,global_pos):
                 dot(x,575+22*(t*3%1),8,BLUE if j==0 else PLUM)
         if scene in ("publish","matched"):
             dot(80,370+139*min(2,int(art.smooth(t)*3)),9,BLUE)
+        if scene=="merge" and end<3:
+            start=357+602*end
+            col=(GRAY,BLUE,PLUM)[end]
+            s=art.smooth(t/.7)
+            x=start+(958-start)*max(0,min(1,(s-.2)/.6))
+            y=463+49*min(1,s/.2)+46*max(0,(s-.8)/.2)
+            dot(x,y,12,col)
+            dot(x,y,5,WHITE)
     rect(0,1072,global_pos*1920,8,art.AQUA)
     return img
 
@@ -587,7 +718,13 @@ def produce(preview):
         sheet.save(CACHE/"overview.png")
         return
     STEM.with_suffix(".srt").write_bytes(("\n\n".join(subs)+"\n").encode())
-    frame(0,.4,0).crop((0,0,1920,900)).resize((1280,600),Image.Resampling.LANCZOS).save(STEM.with_suffix(".png"))
+    poster=art.canvas()
+    merge_scene(3)
+    rect(0,0,1920,216,PAPER)
+    text(66,61,"GO    /    TWO CONCURRENT CODING AGENTS",28,BLUE,"b")
+    text(66,151,"4,096 pending reviews to zero",62,INK,"h")
+    label(1390,149,"DISJOINT KEYS ONLY",GREEN,MINT,456)
+    poster.crop((0,0,1920,900)).resize((1280,600),Image.Resampling.LANCZOS).save(STEM.with_suffix(".png"))
     start=time.perf_counter()
     cmd=["ffmpeg","-v","error","-nostdin","-y","-f","rawvideo","-pix_fmt","rgb24",
          "-s","1920x1080","-r",str(FPS),"-i","-","-i",str(CACHE/"voice.wav"),
