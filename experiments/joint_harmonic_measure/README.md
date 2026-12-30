@@ -8,6 +8,10 @@
 
 ## Follow-up: which boundary matters most?
 
+**New: [Can delayed plasma telemetry warn in time?](plasma/)** In a separate CUDA two-stream simulation, age-aware voting gave timely warnings for 39.1% of crossings versus 34.4% for delay-blind voting at noise correlation 0.5. A simpler fixed numerical forecast reached 68.1%. These are simulated field thresholds, not reactor disruption forecasts. [Watch the narrated film (1:42)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/plasma/results/plasma.mp4).
+
+[![Play the GPU plasma experiment](plasma/results/poster.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/plasma/results/plasma.mp4)
+
 [Four gate speeds, last-passage queues and black noise](PASSAGE.md) · [Figure](results/passage.pdf) · Exploratory, separate from the primary test.
 
 Using the fastest-moving gate instead of the mean gave no clear forecast gain on any task, even near a gate. In a separate 512-job tandem queue, resampling 10% of service times changed the finish by only 0.53% on average, but the old and new critical paths shared just 35% of their operations. The note explains what Yair Minsky's product metric suggests, how to resolve small exit shifts and why finite path sensitivity does not establish black noise.

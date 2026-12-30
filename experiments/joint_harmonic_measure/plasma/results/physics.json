@@ -1,0 +1,56 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.12.0.dev20260408+cu128",
+  "cuda": "12.8",
+  "dt": 0.05,
+  "cells": 64,
+  "particles": 2048,
+  "sample_every": 10,
+  "ticks": 80,
+  "limit": 0.12,
+  "dev": [
+    811201,
+    811202
+  ],
+  "test": [
+    814301,
+    814302,
+    814303,
+    814304,
+    814305,
+    814306,
+    814307,
+    814308
+  ],
+  "per_seed": 512,
+  "dispersion_checks": [
+    {
+      "cells": 64,
+      "particles": 2048,
+      "dt": 0.05,
+      "rate": 0.3530605866940911,
+      "expected": 0.3535533905932738,
+      "stable_peak": 9.991939325932978e-05
+    },
+    {
+      "cells": 128,
+      "particles": 4096,
+      "dt": 0.025,
+      "rate": 0.3533589965921394,
+      "expected": 0.3535533905932738,
+      "stable_peak": 9.997984343029743e-05
+    }
+  ],
+  "energy_relative_peak_quantiles": [
+    0.00016958503114450352,
+    0.0014168711640653586,
+    0.003804960138984681
+  ],
+  "mean_velocity_abs_max": 3.4076474281219404e-16,
+  "refinement_n": 64,
+  "label_disagreements": 0,
+  "events_both": 37,
+  "crossing_abs_diff_ticks_mean": 0.08108108108108109,
+  "gpu_peak_mib": 91.19970703125,
+  "seconds": 11.537107199896127
+}

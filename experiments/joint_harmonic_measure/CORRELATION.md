@@ -8,6 +8,8 @@
 
 ## One report, different amounts of shared noise
 
+**Next experiment:** [32 alarms on a delayed plasma diagnostic](plasma/) tests the same question on simulated electron trajectories with a real FIFO packet backlog and a four-tick warning target. [Narrated film (1:42)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/experiments/joint_harmonic_measure/plasma/results/plasma.mp4).
+
 The [original experiment](RESONANCE.md) already gave all 32 alarms the **same** partly stale forecast. This follow-up changes the correlation of the noise added **before** each alarm thresholds that forecast. It does not add noise to service times or change the physical queue.
 
 We kept noise SD at 2 time units from the earlier study. Each row uses the same 8,192 new test queues. We calibrated the hold rule separately for each condition to target a 10% false alarm rate on 2,048 development queues. The test rates differ slightly. The comparator uses the same calibration with no added noise, not an unrestricted hold every time a forecast exceeds the deadline.

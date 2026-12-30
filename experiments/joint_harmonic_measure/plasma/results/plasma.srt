@@ -1,0 +1,91 @@
+1
+00:00:00,350 --> 00:00:03,200
+Two beams of electrons are moving in opposite directions.
+
+2
+00:00:03,750 --> 00:00:07,050
+Watch the electric field grow as the beams interact.
+
+3
+00:00:07,500 --> 00:00:11,650
+The red line marks the event we want to predict.
+
+4
+00:00:12,200 --> 00:00:15,200
+Can we get a warning while there is still time to act?
+
+5
+00:00:16,350 --> 00:00:19,100
+The monitor cannot see the live electric field.
+
+6
+00:00:19,420 --> 00:00:22,200
+It sees a noisy measurement that waited in a queue.
+
+7
+00:00:22,800 --> 00:00:25,280
+One monitor treats that reading as current.
+
+8
+00:00:25,800 --> 00:00:30,700
+The other checks its age and projects the recent trend forward.
+
+9
+00:00:31,850 --> 00:00:36,050
+Now we send one estimate to thirty two alarms.
+
+10
+00:00:36,350 --> 00:00:40,950
+We add noise to the alarms, never to the plasma.
+
+11
+00:00:41,250 --> 00:00:46,200
+Independent draws can turn a weak signal into a handful of votes.
+
+12
+00:00:46,550 --> 00:00:51,300
+When everyone gets the same noise, all agree.
+
+13
+00:00:51,750 --> 00:00:53,980
+Here is the test with partly shared noise.
+
+14
+00:00:55,400 --> 00:01:00,300
+The blue bars show how often the warning arrived in time.
+
+15
+00:01:00,600 --> 00:01:05,000
+Using the age of the report helped, even with fewer false alarms.
+
+16
+00:01:05,300 --> 00:01:10,150
+But almost two thirds of the events still lacked a timely warning.
+
+17
+00:01:11,400 --> 00:01:13,520
+A little noise helped the simple switches.
+
+18
+00:01:14,400 --> 00:01:16,860
+Too much noise made the votes less useful.
+
+19
+00:01:18,100 --> 00:01:21,600
+We got better results by keeping the full numerical estimate.
+
+20
+00:01:22,400 --> 00:01:26,700
+That lets us adjust the threshold without throwing information away.
+
+21
+00:01:27,900 --> 00:01:30,500
+The biggest surprise was how well a simple forecast worked.
+
+22
+00:01:30,890 --> 00:01:34,570
+It always looked four samples ahead, regardless of the delay.
+
+23
+00:01:35,750 --> 00:01:41,250
+This is an early warning experiment, not a test of reactor control.
