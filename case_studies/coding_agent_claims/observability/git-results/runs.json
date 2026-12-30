@@ -1,0 +1,1605 @@
+{
+  "go": "go1.27.5",
+  "git": "git version 2.55.0.windows.5",
+  "platform": "windows/amd64",
+  "cases": [
+    {
+      "pair": {
+        "name": "separate_files",
+        "a": {
+          "file": "policy.go",
+          "before": "return 2",
+          "after": "return 3",
+          "intent": "Attempts() == 3"
+        },
+        "b": {
+          "file": "route.go",
+          "before": "return customer",
+          "after": "if customer == \"vip\" { return \"priority\" }; return customer",
+          "intent": "Route(\"vip\") == \"priority\""
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "A",
+        "B"
+      ],
+      "branches": [
+        {
+          "commit": "521253f8155b3afba40c9e87e7fc138433be78e0",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Attempts() == 3"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Route(\"vip\") == \"priority\""
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "3889368b88e687d24be949732a2c2519d3188734",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "3889368b88e687d24be949732a2c2519d3188734",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "3889368b88e687d24be949732a2c2519d3188734",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "3889368b88e687d24be949732a2c2519d3188734",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "3889368b88e687d24be949732a2c2519d3188734",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "separate_functions",
+        "a": {
+          "file": "policy.go",
+          "before": "return 4",
+          "after": "return 6",
+          "intent": "Workers() == 6"
+        },
+        "b": {
+          "file": "policy.go",
+          "before": "return 30",
+          "after": "return 40",
+          "intent": "TimeoutMS() == 40"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "B",
+        "A"
+      ],
+      "branches": [
+        {
+          "commit": "88ca79ecb95cbb88efcdcafd0c5af774b811e280",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Workers() == 6"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected TimeoutMS() == 40"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "f0d0279c818cd870b00c04023674ba234f385e70",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "f0d0279c818cd870b00c04023674ba234f385e70",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "f0d0279c818cd870b00c04023674ba234f385e70",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "f0d0279c818cd870b00c04023674ba234f385e70",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "f0d0279c818cd870b00c04023674ba234f385e70",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "same_change",
+        "a": {
+          "file": "policy.go",
+          "before": "return 16",
+          "after": "return 20",
+          "intent": "Capacity() == 20"
+        },
+        "b": {
+          "file": "policy.go",
+          "before": "return 16",
+          "after": "return 20",
+          "intent": "Capacity() == 20"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "A",
+        "B"
+      ],
+      "branches": [
+        {
+          "commit": "ac3c44ddfdc592d5959876c62bd65c4401f513b6",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Capacity() == 20"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "a3b4a1a7826b92cd493827fff20ff54ef384dc84",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Capacity() == 20"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "3361d72649f8b997062dd7cdc530d9dbd92aa08e",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "a3b4a1a7826b92cd493827fff20ff54ef384dc84",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "3361d72649f8b997062dd7cdc530d9dbd92aa08e",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "3361d72649f8b997062dd7cdc530d9dbd92aa08e",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "3361d72649f8b997062dd7cdc530d9dbd92aa08e",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "3361d72649f8b997062dd7cdc530d9dbd92aa08e",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "new_helpers",
+        "a": {
+          "file": "backoff.go",
+          "before": "",
+          "after": "func Backoff(n int) int { return n*n }",
+          "intent": "Backoff(3) == 9"
+        },
+        "b": {
+          "file": "jitter.go",
+          "before": "",
+          "after": "func Jitter(n int) int { return n%7 }",
+          "intent": "Jitter(17) == 3"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "B",
+        "A"
+      ],
+      "branches": [
+        {
+          "commit": "290172588ce3c38c9ce5fdbcf5cc2dc20c88aeca",
+          "base_with_intent": {
+            "builds": false,
+            "tests": {},
+            "notes": [
+              "undefined: Backoff"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "b1e2bce86efbd68db3086769a473c564948e1fc0",
+          "base_with_intent": {
+            "builds": false,
+            "tests": {},
+            "notes": [
+              "undefined: Jitter"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "3d8a213d46078ce055741cdab69e30ff23fa73f0",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "b1e2bce86efbd68db3086769a473c564948e1fc0",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "3d8a213d46078ce055741cdab69e30ff23fa73f0",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "3d8a213d46078ce055741cdab69e30ff23fa73f0",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "3d8a213d46078ce055741cdab69e30ff23fa73f0",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "3d8a213d46078ce055741cdab69e30ff23fa73f0",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "compatible_routes",
+        "a": {
+          "file": "route.go",
+          "before": "return Label(customer)",
+          "after": "if customer == \"\" {return \"default\"}; return Label(customer)",
+          "intent": "Route(\"\") == \"default\""
+        },
+        "b": {
+          "file": "route.go",
+          "before": "return customer",
+          "after": "if customer == \"vip\" { return \"priority\" }; return customer",
+          "intent": "Route(\"vip\") == \"priority\""
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "A",
+        "B"
+      ],
+      "branches": [
+        {
+          "commit": "65fe6c734cb6389785f44158db0870a0dd91984c",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Route(\"\") == \"default\""
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Route(\"vip\") == \"priority\""
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "ef3f87efe87d6de4d7076c8b49548a85b595f2bc",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "ef3f87efe87d6de4d7076c8b49548a85b595f2bc",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "ef3f87efe87d6de4d7076c8b49548a85b595f2bc",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "ef3f87efe87d6de4d7076c8b49548a85b595f2bc",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "ef3f87efe87d6de4d7076c8b49548a85b595f2bc",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "same_line",
+        "a": {
+          "file": "policy.go",
+          "before": "return 2",
+          "after": "return 3",
+          "intent": "Attempts() == 3"
+        },
+        "b": {
+          "file": "policy.go",
+          "before": "return 2",
+          "after": "return 1",
+          "intent": "Attempts() == 1"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "B",
+        "A"
+      ],
+      "branches": [
+        {
+          "commit": "521253f8155b3afba40c9e87e7fc138433be78e0",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Attempts() == 3"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Attempts() == 1"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "conflict": [
+        "policy.go"
+      ],
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "review": true,
+          "reason": "text_conflict",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "review": true,
+          "reason": "text_conflict",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "review": true,
+          "reason": "text_conflict",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "a86a24bb7b31c22675a6c18c9c64d944fb7ccbeb",
+          "review": true,
+          "reason": "text_conflict",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "duplicate_symbol",
+        "a": {
+          "file": "left.go",
+          "before": "",
+          "after": "func Limit() int {return 10}",
+          "intent": "Limit() == 10"
+        },
+        "b": {
+          "file": "right.go",
+          "before": "",
+          "after": "func Limit() int {return 11}",
+          "intent": "Limit() == 11"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "A",
+        "B"
+      ],
+      "branches": [
+        {
+          "commit": "4fead7f3a937f8686cc13f0f5c60c60b89cf7441",
+          "base_with_intent": {
+            "builds": false,
+            "tests": {},
+            "notes": [
+              "undefined: Limit"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "1f8f1dd3ee2ce58ba0db0702d7ffa461d912cee9",
+          "base_with_intent": {
+            "builds": false,
+            "tests": {},
+            "notes": [
+              "undefined: Limit"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "29cbd348775c0d39f00215a5d2c7bb18e4af5502",
+      "candidate": {
+        "builds": false,
+        "tests": {},
+        "notes": [
+          "Limit redeclared in this block"
+        ]
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": false,
+        "tests": {},
+        "notes": [
+          "Limit redeclared in this block"
+        ]
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "1f8f1dd3ee2ce58ba0db0702d7ffa461d912cee9",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "29cbd348775c0d39f00215a5d2c7bb18e4af5502",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": true,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "1f8f1dd3ee2ce58ba0db0702d7ffa461d912cee9",
+          "review": true,
+          "reason": "build",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "1f8f1dd3ee2ce58ba0db0702d7ffa461d912cee9",
+          "review": true,
+          "reason": "build",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "1f8f1dd3ee2ce58ba0db0702d7ffa461d912cee9",
+          "review": true,
+          "reason": "build",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "retry_budget",
+        "a": {
+          "file": "policy.go",
+          "before": "return 2",
+          "after": "return 3",
+          "intent": "Attempts() == 3"
+        },
+        "b": {
+          "file": "policy.go",
+          "before": "return 30",
+          "after": "return 40",
+          "intent": "TimeoutMS() == 40"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "B",
+        "A"
+      ],
+      "branches": [
+        {
+          "commit": "521253f8155b3afba40c9e87e7fc138433be78e0",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Attempts() == 3"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected TimeoutMS() == 40"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "9cd20ee994a040d773112079ff6f32ae775bd73f",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": false
+        },
+        "notes": [
+          "dispatch_test.go:7: retry budget: 120 ms, expected 1..100"
+        ]
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": false
+        },
+        "notes": [
+          "dispatch_test.go:7: retry budget: 120 ms, expected 1..100"
+        ]
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "9cd20ee994a040d773112079ff6f32ae775bd73f",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": true,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "suite",
+          "published": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "review": true,
+          "reason": "suite",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "intents",
+          "published": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "review": true,
+          "reason": "suite",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "7a6a6ed4f856fd071b1ec5a63ce7e9aa6f9473b8",
+          "review": true,
+          "reason": "suite",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "bypassed_route",
+        "a": {
+          "file": "route.go",
+          "before": "return Label(customer)",
+          "after": "if customer == \"\" {return \"default\"}; return customer",
+          "intent": "Route(\"\") == \"default\""
+        },
+        "b": {
+          "file": "route.go",
+          "before": "return customer",
+          "after": "if customer == \"vip\" { return \"priority\" }; return customer",
+          "intent": "Route(\"vip\") == \"priority\""
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "A",
+        "B"
+      ],
+      "branches": [
+        {
+          "commit": "80e99c9cebeb2fd51c5d22c52e91bb2dafba7e53",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected Route(\"\") == \"default\""
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Route(\"vip\") == \"priority\""
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "ce68e74b7d197b1c2ae653cf7ce188942140ce38",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": false,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        },
+        "notes": [
+          "intent_B_test.go:3: expected Route(\"vip\") == \"priority\""
+        ]
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentA": true,
+          "TestIntentB": false,
+          "TestNonemptyRoutes": false,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        },
+        "notes": [
+          "holdout_test.go:17: route disagrees with label for \"vip\"",
+          "intent_B_test.go:3: expected Route(\"vip\") == \"priority\""
+        ]
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "ce68e74b7d197b1c2ae653cf7ce188942140ce38",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": true,
+          "accepted_patch_unmet": false,
+          "holdout_failed": true
+        },
+        {
+          "policy": "suite",
+          "published": "ce68e74b7d197b1c2ae653cf7ce188942140ce38",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": true,
+          "accepted_patch_unmet": false,
+          "holdout_failed": true
+        },
+        {
+          "policy": "intents",
+          "published": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "review": true,
+          "reason": "intent",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "contract",
+          "published": "955b4e5b6fd93f10b7f9f03ebefb2d9ee4916e0d",
+          "review": true,
+          "reason": "intent",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    },
+    {
+      "pair": {
+        "name": "fast_path",
+        "a": {
+          "file": "policy.go",
+          "before": "return depth \u003c Capacity()",
+          "after": "if depth \u003c 0 {return false}; if depth \u003c 12 {return true}; return depth \u003c Capacity()",
+          "intent": "!CanStart(-1)"
+        },
+        "b": {
+          "file": "policy.go",
+          "before": "return 16",
+          "after": "return 8",
+          "intent": "Capacity() == 8"
+        }
+      },
+      "base": "58e2c6a108a68f1c30247fc576c001687dc850dc",
+      "submission_order": [
+        "B",
+        "A"
+      ],
+      "branches": [
+        {
+          "commit": "6b270c22f65a70442094bc25dd8f569f98e0cb7d",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentA": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_A_test.go:3: expected !CanStart(-1)"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentA": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        },
+        {
+          "commit": "c6082015d5b7ada3b385caf174152f3c5722bac4",
+          "base_with_intent": {
+            "builds": true,
+            "tests": {
+              "TestIntentB": false,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            },
+            "notes": [
+              "intent_B_test.go:3: expected Capacity() == 8"
+            ]
+          },
+          "checks": {
+            "builds": true,
+            "tests": {
+              "TestFullQueue": true,
+              "TestIntentB": true,
+              "TestOrdinaryRoute": true,
+              "TestQueue": true,
+              "TestRetryBudget": true
+            }
+          }
+        }
+      ],
+      "merge": "dc49a09c73aee1210f8ab2789f50fe683615cd97",
+      "candidate": {
+        "builds": true,
+        "tests": {
+          "TestFullQueue": false,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        },
+        "notes": [
+          "contract_test.go:8: full queue accepted another request"
+        ]
+      },
+      "owner_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": true,
+          "TestFullQueue": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        }
+      },
+      "merge_audit": {
+        "builds": true,
+        "tests": {
+          "TestDepthBoundary": false,
+          "TestFullQueue": false,
+          "TestIntentA": true,
+          "TestIntentB": true,
+          "TestNonemptyRoutes": true,
+          "TestOrdinaryRoute": true,
+          "TestQueue": true,
+          "TestRetryBudget": true
+        },
+        "notes": [
+          "contract_test.go:8: full queue accepted another request",
+          "holdout_test.go:9: depth 8 disagrees with capacity 8"
+        ]
+      },
+      "decisions": [
+        {
+          "policy": "review",
+          "published": "c6082015d5b7ada3b385caf174152f3c5722bac4",
+          "review": true,
+          "reason": "manual",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        },
+        {
+          "policy": "git_only",
+          "published": "dc49a09c73aee1210f8ab2789f50fe683615cd97",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": true
+        },
+        {
+          "policy": "suite",
+          "published": "dc49a09c73aee1210f8ab2789f50fe683615cd97",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": true
+        },
+        {
+          "policy": "intents",
+          "published": "dc49a09c73aee1210f8ab2789f50fe683615cd97",
+          "review": false,
+          "reason": "merge",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": true
+        },
+        {
+          "policy": "contract",
+          "published": "c6082015d5b7ada3b385caf174152f3c5722bac4",
+          "review": true,
+          "reason": "contract",
+          "build_or_suite_failure": false,
+          "lost_owner_behavior": false,
+          "accepted_patch_unmet": false,
+          "holdout_failed": false
+        }
+      ]
+    }
+  ]
+}

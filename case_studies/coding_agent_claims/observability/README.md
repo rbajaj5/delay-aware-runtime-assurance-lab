@@ -1,18 +1,61 @@
 # When both coding agents report success, did both changes survive?
 
-**[Run the merge experiment](go/README.md#automatic-merge)** · [One write or two?](#one-write-or-two)
-· [Harbor ATIF adapter checks](evidence/README.md)
+**[Run the Git experiment](go/README.md#git-source-experiment)** · [Policy results](git-results/summary.csv)
+· [Commit and test records](git-results/runs.json) · [ATIF adapter checks](evidence/README.md)
 
-[![Two goroutines editing different keys: 4,096 pending reviews to zero. Watch the narrated Go merge test and ATIF replay.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+[![Play the narrated Git experiment: both edits survive in the source, but a priority request goes to the wrong queue.](two-green-checks.png)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
 
-**[Watch: Can the current owner merge the patch? (4:23)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
-· [English captions](two-green-checks.srt) · [Video source](trajectory_film.py)
+**[Watch: A clean Git merge can lose behavior (2:39)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/main/case_studies/coding_agent_claims/observability/two-green-checks.mp4)**
+· [English captions](two-green-checks.srt) · [Video source](git_film.py)
 
-**Skip to 3:13 for the new merge test** or **3:53 for the conflicts**.
-Earlier: **0:47** lost edit · **1:00** ATIF evidence · **1:28** guard
-· **2:05** simultaneous saves · **2:45** ownership handoff.
+**0:08** Parallel branches · **0:36** Retry budget · **0:58** Lost routing behavior
+· **1:28** Full queue · **1:56** Policy comparison · **2:24** Decision log
 
-## Can the guard clear the review queue?
+## Can we reduce reviews without losing an edit?
+
+**Five of ten pairs merged automatically. All five built, passed the existing
+tests, preserved both writers' tested behaviors and passed the later audit.**
+The other five went to review. Git alone would have accepted nine, including
+four with detectable problems.
+
+Two goroutines edited the same [Go dispatch service](go/testdata/dispatch/)
+in separate Git worktrees. All 20 branches passed alone. After writer A's
+claim expired, A could submit a commit but only the current owner, B, could
+publish a merge. Each policy saw the same [ten pairs](go/git_cases.go).
+Review kept B's commit and left A's patch unresolved.
+
+| Acceptance rule | Auto-merged | Reviews | Build or existing suite failed | B's behavior lost | Later audit failed |
+|---|---:|---:|---:|---:|---:|
+| Review all | 0 | 10 | 0 | 0 | 0 |
+| Clean Git merge | 9 | 1 | 2 | 1 | 2 |
+| + Build and existing tests | 7 | 3 | 0 | 1 | 2 |
+| + Both writers' assertions | 6 | 4 | 0 | 0 | 1 |
+| + Full-queue rule | 5 | 5 | 0 | 0 | 0 |
+
+Each **+** adds a requirement. Failures count the commits selected by each
+policy, not rejected candidates. Columns overlap: the lost behavior also
+failed the audit. A build failure has no runtime verdict. No runnable
+accepted patch failed A's assertion.
+
+* **Git caught one same-line conflict.** It did not catch two files defining
+  the same function or a combined retry budget of 3 × 40 ms exceeding 100 ms.
+* **The existing tests missed a lost edit.** A returned the customer name
+  directly. B's `Label` function still appeared in the code, but `Route("vip")`
+  no longer called it. B's assertion expected `"priority"` and got `"vip"`.
+* **Even both assertions missed an interaction.** A shortcut admitted jobs
+  below depth 12. B lowered capacity to 8. The [shared rule](go/testdata/dispatch/contract_test.go)
+  rejected a ninth job. A [separate audit](go/testdata/dispatch/holdout_test.go)
+  checked depths 0 through 100 and four routes only after decisions were fixed.
+
+Ownership prevents stale writes; the tests decide whether combining the
+edits preserves the behavior we checked. The five accepted pairs included
+four distinct compatible changes and one identical edit. These are
+constructed examples, not an estimate of production reliability or labor saved.
+
+## Earlier experiment: Boolean settings
+
+[Watch the earlier ATIF and settings replay (4:23)](https://raw.githubusercontent.com/rbajaj5/delay-aware-runtime-assurance-lab/684a47e0ef5018563d419dcf5ca71f0e7c3a504d/case_studies/coding_agent_claims/observability/two-green-checks.mp4)
+· [Run the settings experiment](go/README.md#automatic-merge) · [One write or two?](#one-write-or-two)
 
 **For separate settings, yes: 4,096 pending reviews became zero.**
 Both `CACHE = True` and `RETRY = True` survived every run. The expired
@@ -270,26 +313,23 @@ writer was meant to delete a line. The schedules are not a prevalence estimate.
 
 ### Reproduce the narrated replay
 
-The [film](trajectory_film.py) reads the consolidated case files, checks
-the original batch against the concurrent replay and uses the saved
-[contention results](contention/runs.json) for the two gate experiments.
-The final section uses the [merge histories](merge/runs.json) and
-[per-order counts](merge/orders.csv). The new merge events are separate
-Go records, not built-in ATIF operations.
-It reuses the first video's drawing and local speech helpers. Each case
-pauses the simulated clock for narration.
-The film is an illustration of these records, not a recording from a live
-observability service. The agent names and voice are synthetic.
+The [Git film](git_film.py) reads the [saved outcomes](git-results/runs.json)
+and [policy table](git-results/summary.csv). It illustrates the experiments
+with code excerpts, diagrams and locally synthesized narration. The commits
+are real, but the edits are scripted; this is not a live agent recording.
+The Go decision records are separate from the earlier ATIF replay.
+The [previous film script](trajectory_film.py) supplies shared rendering
+helpers. Both scripts target the same output filenames.
 
 With the [original film dependencies](../README.md#rebuild-the-video),
 run from this directory:
 
 ```sh
-python trajectory_film.py --voice PATH_TO_KOKORO_ASSETS
-python trajectory_film.py --preview
-python trajectory_film.py --render
+python git_film.py --voice PATH_TO_KOKORO_ASSETS
+python git_film.py --preview
+python git_film.py --render
 ```
 
 Outputs: a 1920 x 1080 H.264/AAC MP4 at 24 fps with burned-in English
 captions, a separate SRT, and a PNG poster. Rendering and muxing the
-6,304 frames took 85.49 s, excluding simulation and speech synthesis.
+3,808 frames took 47.77 s, excluding simulation and speech synthesis.

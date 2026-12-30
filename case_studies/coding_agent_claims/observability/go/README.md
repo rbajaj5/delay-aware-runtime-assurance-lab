@@ -70,6 +70,66 @@ benchmark or evidence that a passing Go race check prevents lost updates.
 The [instrumented run](../contention/race/orders.csv) is a separate
 cross-check, not pooled with the [film's run](../contention/orders.csv).
 
+## Git source experiment
+
+This mode requires Git on PATH and a local Go toolchain. No network access,
+external packages, user checkout or API keys are needed. From this directory:
+
+```sh
+go run . -git-study -out my-source-run
+go test -count=1 ./...
+go vet ./...
+go run -race . -git-study -out my-instrumented-source-run
+```
+
+Use new output directories. The instrumented command needs cgo and a
+supported C compiler. It checks the orchestration process, not Git or the
+separately launched fixture tests. Results: [policy table](../git-results/summary.csv)
+and [commit IDs, edits, outcomes and failure messages](../git-results/runs.json).
+Use Git 2.28+ with worktree support. Run only on the bundled, trusted
+[dispatch code](testdata/dispatch/); this is not a sandbox for third-party code.
+
+### Protocol
+
+1. [Initialize](git_study.go) a temporary repository per pair, commit
+   the baseline service and tests, verify the baseline, then create two
+   worktrees at that commit. Two persistent Go workers start together,
+   apply [scripted edits](git_cases.go), create two actual commits and
+   [run the tests](git_fixture.go) with caching disabled. Each writer's
+   assertion must first fail on the base. A missing symbol is expected for
+   a new function. Both branches must pass alone. Tests added by the runner
+   are untracked so they do not influence Git conflict resolution.
+2. Advance the modeled claim from A to B. Release both submissions together.
+   A's commit is staged; only B can publish. Each policy starts with its own
+   private decision ref pointing at B. Run `git merge --no-ff --no-edit`
+   from a detached checkout of B. Only unmerged index entries count as
+   text conflicts. For clean merges check that both parents are present.
+3. Evaluate all rules against that same candidate. A successful promotion
+   requires B's epoch under the coordinator lock and `git update-ref` with
+   B's expected commit. Read back each selected ref. Review leaves B in
+   place. A Git failure or a changed ref stops the experiment.
+4. After all five decisions, install [separate checks](testdata/dispatch/holdout_test.go)
+   for depths 0 through 100 and four nonempty routing inputs. Re-run tests
+   on each distinct selected tree. The behavior checks are not an independent
+   validation corpus: they were designed for this fixture. A build failure
+   counts in the build/suite column; runtime checks are unavailable, not passes.
+
+The policy rows are matched decisions, not independent runs. Each uses
+only the signals named in the table even though the harness measures all
+of them. Compare the same pairs; do not infer timing or labor savings from
+test invocation counts. An edit is considered preserved only with respect
+to its declared assertion. Ref retention, compilation and passing an
+assertion are distinct. A reviewed patch is unresolved, not merged.
+SHA values in the report identify the disposable experiment's commits,
+not commits on GitHub. Re-run to reconstruct them; the temporary repositories
+are removed after each case. The outer scheduler and the held-out scoring
+are lab code, not built-in Git or ATIF features.
+
+With Go 1.27.5 and Git 2.55.0.windows.5, the ordinary and race-instrumented
+experiments produced the same summary and selected commits. Two submission
+orders differed. No race was reported. This is a cross-check of the same
+ten inputs, not ten additional cases.
+
 ## Automatic merge
 
 ```sh

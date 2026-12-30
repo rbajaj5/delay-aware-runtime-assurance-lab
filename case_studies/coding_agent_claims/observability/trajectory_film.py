@@ -698,33 +698,36 @@ def frame(idx,t,global_pos):
     return img
 
 
-def produce(preview):
-    verify()
-    spans=art.soundtrack()
-    total=spans[-1][1]
-    print("frames",total,"seconds",total/FPS,flush=True)
-    subs=[]
-    for i,(start,end) in enumerate(spans):
-        name,step,words=CUES[i]
-        print(i,name,art.stamp(start),flush=True)
-        subs.append(f"{i+1}\n{art.stamp(start)} --> {art.stamp(end)}\n"+words.replace(" | ","\n"))
-    if preview:
-        sheet=Image.new("RGB",(1600,225*math.ceil(len(spans)/4)),WHITE)
-        for i,(a,b) in enumerate(spans):
-            for t in [.01,.22,.92]:
-                im=frame(i,t,(a+(b-a)*t)/total)
-            im.save(CACHE/f"still{i}.png")
-            sheet.paste(im.resize((400,225),Image.Resampling.LANCZOS),((i%4)*400,(i//4)*225))
-        sheet.save(CACHE/"overview.png")
-        return
-    STEM.with_suffix(".srt").write_bytes(("\n\n".join(subs)+"\n").encode())
+def settings_poster():
     poster=art.canvas()
     merge_scene(3)
     rect(0,0,1920,216,PAPER)
     text(66,61,"GO    /    TWO CONCURRENT CODING AGENTS",28,BLUE,"b")
     text(66,151,"4,096 pending reviews to zero",62,INK,"h")
     label(1390,149,"DISJOINT KEYS ONLY",GREEN,MINT,456)
-    poster.crop((0,0,1920,900)).resize((1280,600),Image.Resampling.LANCZOS).save(STEM.with_suffix(".png"))
+    return poster
+
+
+def render_movie(preview, cues, draw, poster, title):
+    spans=art.soundtrack()
+    total=spans[-1][1]
+    print("frames",total,"seconds",total/FPS,flush=True)
+    subs=[]
+    for i,(start,end) in enumerate(spans):
+        name,step,words=cues[i]
+        print(i,name,art.stamp(start),flush=True)
+        subs.append(f"{i+1}\n{art.stamp(start)} --> {art.stamp(end)}\n"+words.replace(" | ","\n"))
+    if preview:
+        sheet=Image.new("RGB",(1600,225*math.ceil(len(spans)/4)),WHITE)
+        for i,(a,b) in enumerate(spans):
+            for t in [.01,.22,.92]:
+                im=draw(i,t,(a+(b-a)*t)/total)
+            im.save(CACHE/f"still{i}.png")
+            sheet.paste(im.resize((400,225),Image.Resampling.LANCZOS),((i%4)*400,(i//4)*225))
+        sheet.save(CACHE/"overview.png")
+        return
+    STEM.with_suffix(".srt").write_bytes(("\n\n".join(subs)+"\n").encode())
+    poster().crop((0,0,1920,900)).resize((1280,600),Image.Resampling.LANCZOS).save(STEM.with_suffix(".png"))
     start=time.perf_counter()
     cmd=["ffmpeg","-v","error","-nostdin","-y","-f","rawvideo","-pix_fmt","rgb24",
          "-s","1920x1080","-r",str(FPS),"-i","-","-i",str(CACHE/"voice.wav"),
@@ -732,11 +735,11 @@ def produce(preview):
          "-crf","17","-g","48","-c:a","aac","-b:a","144k","-af",
          f"loudnorm=I=-16:LRA=8:TP=-1.5,aresample=48000,atrim=end_sample={total*48000//FPS}",
          "-ar","48000","-t",f"{total/FPS:.8f}","-movflags","+faststart","-metadata",
-         "title="+MOVIE_TITLE,str(STEM.with_suffix(".mp4"))]
+         "title="+title,str(STEM.with_suffix(".mp4"))]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for i,(a,b) in enumerate(spans):
             for f in range(a,b):
-                proc.stdin.write(frame(i,(f-a)/(b-a),f/total).tobytes())
+                proc.stdin.write(draw(i,(f-a)/(b-a),f/total).tobytes())
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("FFmpeg failed")
@@ -754,7 +757,8 @@ def main():
     if args.voice:
         art.synthesize(args.voice)
     else:
-        produce(args.preview)
+        verify()
+        render_movie(args.preview,CUES,frame,settings_poster,MOVIE_TITLE)
 
 
 if __name__ == "__main__":

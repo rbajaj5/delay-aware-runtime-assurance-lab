@@ -1,189 +1,109 @@
 1
-00:00:00,000 --> 00:00:06,083
-Can two coding agents keep both edits,
-without asking a person to review every handoff?
+00:00:00,000 --> 00:00:07,583
+Both writers passed their tests. Git merged their code.
+So why did a VIP request miss the priority queue?
 
 2
-00:00:06,083 --> 00:00:13,417
-We ran each simulated agent in its own goroutine.
-Both edit private copies of the same settings file.
+00:00:07,583 --> 00:00:14,417
+We built a small dispatch service in Go.
+Two goroutines edit separate Git worktrees from one starting commit.
 
 3
-00:00:13,417 --> 00:00:20,042
-A lock lets only one writer save at a time.
-But it can still let an old copy replace a newer one.
+00:00:14,417 --> 00:00:22,083
+The first writer's claim expires. The second takes ownership.
+The old commit can be reviewed, but it cannot publish itself.
 
 4
-00:00:20,042 --> 00:00:26,375
-Agent A claims the file to enable caching.
-On the right, Agent B wants to enable retries.
+00:00:22,083 --> 00:00:29,625
+The owner tries a real Git merge in an isolated checkout.
+We compare five rules for deciding whether to accept it.
 
 5
-00:00:26,375 --> 00:00:33,583
-At tick five, the timer runs out. Agent B gets claim two.
-Both agents started from the same empty file.
+00:00:29,625 --> 00:00:36,375
+We tested ten deliberately chosen pairs of edits.
+Each of the twenty branches passed on its own.
 
 6
-00:00:33,583 --> 00:00:40,208
-Agent A writes first. The tool reports success.
-Watch the cache line appear in the shared file below.
+00:00:36,375 --> 00:00:42,083
+Here's one pair. The original code allows two attempts,
+each lasting thirty milliseconds.
 
 7
-00:00:40,208 --> 00:00:47,375
-Here's the subtle part. Agent A had the right file revision,
-but the wrong claim. Agent B already owned the file.
+00:00:42,083 --> 00:00:49,625
+One writer adds a third attempt. The other raises the timeout.
+Each change alone stays within a hundred milliseconds.
 
 8
-00:00:47,375 --> 00:00:53,917
-Now Agent B saves its own copy. That succeeds too.
-The retry line replaces the cache line.
+00:00:49,625 --> 00:00:58,000
+Git accepts both edits. Together, they allow a hundred and twenty
+milliseconds. The existing test catches that regression.
 
 9
-00:00:53,917 --> 00:00:59,625
-Both agents see success. Neither sees the lost edit.
-How would you find it in a trace?
+00:00:58,000 --> 00:01:05,125
+Now look at the priority customer. One writer handles empty names,
+but returns every other name directly.
 
 10
-00:00:59,625 --> 00:01:06,917
-We linked each tool call to a record from the shared file,
-using the session, trajectory and action identifiers.
+00:01:05,125 --> 00:01:12,875
+The other writer adds a priority label for VIP requests.
+Git keeps both functions. The existing tests pass.
 
 11
-00:01:06,917 --> 00:01:13,875
-These extra records show what the file actually stored.
-We added them to the trace. They aren't automatic.
+00:01:12,875 --> 00:01:21,000
+Follow the call. It returns VIP without consulting the label.
+The code is still there, but its behavior has disappeared.
 
 12
-00:01:13,875 --> 00:01:19,958
-Reverse the write order. This time Agent B publishes first.
-Its retry setting is in the file.
+00:01:21,000 --> 00:01:28,125
+We added a test for what each writer meant to change.
+This one fails, so the proposed merge goes to review.
 
 13
-00:01:19,958 --> 00:01:28,083
-Agent A's late write removes it. The same two success messages,
-but now it's the other agent's change that disappears.
+00:01:28,125 --> 00:01:35,167
+Even those checks missed a different interaction.
+One writer introduced a shortcut for queues below twelve jobs.
 
 14
-00:01:28,083 --> 00:01:34,208
-Return to the first schedule. Keep the timer,
-but check ownership and revision together at the file.
+00:01:35,167 --> 00:01:40,667
+The other reduced capacity to eight.
+At eight jobs, the shortcut would admit one more.
 
 15
-00:01:34,208 --> 00:01:41,958
-Agent A tries to write with claim one. Claim two is current.
-The guard rejects the write and saves the patch for review.
+00:01:40,667 --> 00:01:47,917
+We gave the owner one more rule. A full queue must reject a job.
+That rule blocks the merge before publication.
 
 16
-00:01:41,958 --> 00:01:49,500
-Agent B can still publish. Agent A sees an error,
-but the system hasn't silently erased an accepted edit.
+00:01:47,917 --> 00:01:55,875
+After each decision, separate tests checked routing and queue depths
+from zero through one hundred. They did not choose the commit.
 
 17
-00:01:49,500 --> 00:01:56,917
-The two workers reproduced all thirty nine original traces.
-With timeouts, six accepted edits disappeared.
+00:01:55,875 --> 00:02:02,250
+Sending everything to review meant ten reviews.
+Accepting every clean Git merge left only one.
 
 18
-00:01:56,917 --> 00:02:04,917
-Waiting for proof lost none, but left five writers blocked.
-The guard kept the queue moving and sent six patches to review.
+00:02:02,250 --> 00:02:09,583
+But two of those merges broke the build or existing tests.
+Two others passed those tests and failed the later audit.
 
 19
-00:02:04,917 --> 00:02:11,375
-Now let Go choose the order. At tick seven,
-both writers are ready to save. We release them together.
+00:02:09,583 --> 00:02:15,708
+Checking both writers' intentions caught the routing mistake.
+The full queue rule caught the other failure.
 
 20
-00:02:11,375 --> 00:02:17,792
-With just the timer, whoever writes second wins.
-Watch the file change as each writer gets the lock.
+00:02:15,708 --> 00:02:23,500
+In the end, five pairs merged automatically and five needed review.
+No published result failed the checks we ran.
 
 21
-00:02:17,792 --> 00:02:23,167
-Reverse the order and the other line survives.
-Both histories occurred in the experiment.
+00:02:23,500 --> 00:02:30,833
+These are ten constructed examples, not a production success rate.
+One pair even made the same change twice.
 
 22
-00:02:23,167 --> 00:02:30,667
-With the guard, only the current owner can save.
-The old patch goes to review, whichever writer gets the lock first.
-
-23
-00:02:30,667 --> 00:02:37,667
-In all four thousand ninety six simultaneous save trials,
-timeout lost an edit. The guard lost none.
-
-24
-00:02:37,667 --> 00:02:45,458
-But every guarded trial needed review. Waiting for proof
-kept both lines, at the cost of two extra ticks in the queue.
-
-25
-00:02:45,458 --> 00:02:51,375
-What if the race happens earlier? At tick five,
-a save competes with the transfer of ownership.
-
-26
-00:02:51,375 --> 00:02:58,583
-If the save wins, the new owner copies the updated file.
-Both edits survive, even with a simple timeout.
-
-27
-00:02:58,583 --> 00:03:05,708
-If ownership changes first, both copies start empty.
-The guard diverts the old owner's patch to review.
-
-28
-00:03:05,708 --> 00:03:12,542
-The scheduler favored one order on this machine.
-Compare what happened within each order, not just the totals.
-
-29
-00:03:12,542 --> 00:03:19,583
-Can we clear those four thousand ninety six reviews?
-Keep the guard. Let the current owner inspect the saved patch.
-
-30
-00:03:19,583 --> 00:03:25,750
-The old writer still cannot publish.
-Its patch says what changed from the original, empty file.
-
-31
-00:03:25,750 --> 00:03:31,750
-The current owner already saved the retry setting.
-Adding the cache setting leaves that change intact.
-
-32
-00:03:31,750 --> 00:03:39,583
-Under the lock, check ownership and revision again.
-Both settings now survive, with nothing left for a person to review.
-
-33
-00:03:39,583 --> 00:03:46,792
-Across both lock orders, every separate key merged.
-No accepted change disappeared in any of these trials.
-
-34
-00:03:46,792 --> 00:03:53,042
-When both agents requested the same value,
-the owner closed the patch without writing a second time.
-
-35
-00:03:53,042 --> 00:03:59,625
-But if the agents disagree about the cache setting,
-the owner keeps its value and sends the conflict to review.
-
-36
-00:03:59,625 --> 00:04:06,917
-Different names are not enough. In this example,
-a rule forbids turning on fast mode and safe mode together.
-
-37
-00:04:06,917 --> 00:04:14,000
-All three conflict cases stayed in review.
-This test used small settings files, not arbitrary source code.
-
-38
-00:04:14,000 --> 00:04:22,667
-We replaced human review with an automatic check on clean edits.
-We did not measure the time saved or the cost of that check.
+00:02:30,833 --> 00:02:38,667
+The lesson is to check what the program still does.
+A clean merge alone cannot tell you which behavior survived.

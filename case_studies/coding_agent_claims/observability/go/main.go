@@ -173,13 +173,16 @@ func main() {
 	trace := flag.String("audit", "", "audit one lab event or consolidated JSONL file, without simulation")
 	trials := flag.Int("concurrent", 0, "run two goroutines; repetitions per contention test and policy")
 	merges := flag.Int("merge", 0, "compare the guard with owner-mediated three-way merge; runs per edit type and policy")
+	source := flag.Bool("git-study", false, "run concurrent edits, Git merges and executable Go tests in temporary repositories")
 	flag.Parse()
-	if flag.NArg() != 0 || *trials < 0 || *merges < 0 || (*merges > 0 && *trials > 0) || ((*trials > 0 || *merges > 0) && *trace != "") {
+	if flag.NArg() != 0 || *trials < 0 || *merges < 0 || indicator(*trials > 0)+indicator(*merges > 0)+indicator(*source)+indicator(*trace != "") > 1 {
 		flag.Usage()
 		os.Exit(2)
 	}
 	var err error
-	if *merges > 0 {
+	if *source {
+		err = runGitStudy(*out)
+	} else if *merges > 0 {
 		err = runMergeStudy(*merges, *out)
 	} else if *trials > 0 {
 		err = runConcurrent(*trials, *out)

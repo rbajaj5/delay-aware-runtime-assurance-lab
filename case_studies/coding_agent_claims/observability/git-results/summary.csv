@@ -1,0 +1,6 @@
+policy,cases,reviews,merged,build_or_suite_failure,owner_behavior_lost,merged_intent_unmet,holdout_failed
+review,10,10,0,0,0,0,0
+git_only,10,1,9,2,1,0,2
+suite,10,3,7,0,1,0,2
+intents,10,4,6,0,0,0,1
+contract,10,5,5,0,0,0,0
