@@ -1,0 +1,7 @@
+cache/
+smoke/
+*.pt
+*.npz
+*.tmp
+__pycache__/
+*.log

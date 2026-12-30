@@ -1,0 +1,48 @@
+{
+  "hashes": {
+    "learn.py": "cb0d5c0332ace67a15b723d2a128dc889310700fc07aeb82c816b5f737a004ea",
+    "geometry.py": "d77828323d245793b1d144717d8a820ee2efc4da2e8ef3abcec834b2827535d0",
+    "forecast.py": "fb0192f3f0392adc7256ea4a72c68afdd3f76df1c00d6b2ea52b300aedc6c35d",
+    "FOLLOWUP.md": "43354ae6e9cc63a60ffea9a11f1f2a235bd37d2bffa61a6918a6c7fdd284032b",
+    "followup.py": "26945c568e89b61147495bac0761bd4b6ec50a00f6b45c2c8f3b568947fdc9cf"
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "files": {
+    "dev_moons_2_normal.csv": {
+      "seconds": 1.657023600069806,
+      "sha256": "003f6b4e90caf404eecefbbf123d601e9e94d1824ed705b9468f870ccfb3cf63",
+      "seed_start": 60000,
+      "mc_seed": 4060000,
+      "ratio_seed": 8060000
+    },
+    "dev_circles_2_normal.csv": {
+      "seconds": 0.9018709999509156,
+      "sha256": "3d35b1d564791c11c1cd50c9ebde75037faeb5a68239d4bdacb1544d4d04397b",
+      "seed_start": 61000,
+      "mc_seed": 4061000,
+      "ratio_seed": 8061000
+    },
+    "test_moons_2_normal.csv": {
+      "seconds": 0.9464042000472546,
+      "sha256": "b98e419506811a539342119ec87fb819a047367d64feae1ea267e2ed6b8e63a3",
+      "seed_start": 70000,
+      "mc_seed": 4070000,
+      "ratio_seed": 8070000
+    },
+    "test_circles_2_normal.csv": {
+      "seconds": 0.9686261001043022,
+      "sha256": "35d2b52d6914ef79e3aacc9f2616b0927ee6e6dd28c3fedbd8a6a21bd07f50c7",
+      "seed_start": 71000,
+      "mc_seed": 4071000,
+      "ratio_seed": 8071000
+    },
+    "test_mixture_2_normal.csv": {
+      "seconds": 0.974889799952507,
+      "sha256": "65a5867ce1b89e382152eab306cea1894fac13d69a7e04ab09d1a90e5070e027",
+      "seed_start": 72000,
+      "mc_seed": 4072000,
+      "ratio_seed": 8072000
+    }
+  },
+  "driver": "610.91"
+}
